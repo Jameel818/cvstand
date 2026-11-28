@@ -21,6 +21,7 @@ from pathlib import Path
 
 from .. import registry
 from ..config import UPLOADS_DIR, WORD_MASTERS_DIR
+from .photo import photo_file
 from ..schema import DOT_TOTAL, dots_for, lang_of, normalize
 from . import docx_design, docx_font_embed, docx_layout, docx_theme
 
@@ -106,10 +107,8 @@ def _photo(doc, photo_url: str):
     Only the Modern master calls this. No ATS template has a photo slot (images
     defeat resume parsers), and the Word family mirrors that.
     """
-    if not photo_url:
-        return ""
-    path = UPLOADS_DIR / Path(photo_url).name
-    if not path.exists():
+    path = _photo_path(photo_url)
+    if path is None:
         return ""
     try:
         from docx.shared import Mm
@@ -147,10 +146,8 @@ def _context(data: dict, doc=None, template_key: str | None = None) -> dict:
 def _layout_photo(doc, photo_url: str, template_key: str, lang: str):
     """The photo at its template's size and shape (round where the PDF's is),
     or "" - the same guard as _photo."""
-    if not photo_url:
-        return ""
-    path = UPLOADS_DIR / Path(photo_url).name
-    if not path.exists():
+    path = _photo_path(photo_url)
+    if path is None:
         return ""
     try:
         return docx_layout.photo_image(doc, path, template_key, lang)
@@ -247,10 +244,8 @@ def _render_docx(data: dict, template_key: str, part: str = "cv") -> bytes:
 
 
 def _photo_path(photo_url: str) -> Path | None:
-    if not photo_url:
-        return None
-    path = UPLOADS_DIR / Path(photo_url).name
-    return path if path.exists() else None
+    """The uploaded photo's file - the one rule the PDF shares (exporters/photo.py)."""
+    return photo_file(photo_url, UPLOADS_DIR)
 
 
 def _render_design(data: dict, template_key: str, part: str = "cv") -> bytes:

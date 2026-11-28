@@ -1,12 +1,12 @@
 {
  "_meta": {
-  "approved": "baseline: the word-audit approved state (feature/word-audit 12d9908), owner task 2026-11-25",
-  "based_on": "12d9908",
-  "date": "2026-11-25"
+  "approved": "owner, 2026-11-27, photo consistency fixes",
+  "based_on": "2aeccb7 + working tree",
+  "date": "2026-11-28"
  },
  "downloads": {
   "demo~ar~a4~both": {
-   "docx": "69a5ca1dd965e378c765cc94",
+   "docx": "0999c02ec994d8b56a40342b",
    "docx_parts": {
     "[Content_Types].xml": "27751d7b374ebe3c686804b1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -15,7 +15,7 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "d262485d35fbca69bd1852cc",
     "word/_rels/fontTable.xml.rels": "337c3d5a615dcddb8ef8b7a8",
-    "word/document.xml": "8511f1576eb118d1fca69d17",
+    "word/document.xml": "6174fb682fd0f7a645a57f40",
     "word/fontTable.xml": "27f9c08631300e9c3903cab7",
     "word/fonts/font1.odttf": "c38b880981fe3ed13cc3d371",
     "word/fonts/font2.odttf": "6f611412270a132bbac838da",
@@ -23,8 +23,8 @@
     "word/fonts/font4.odttf": "1a9158458d55f4bb7e2e7797",
     "word/footer1.xml": "7820c40aa35805396d2764a5",
     "word/header1.xml": "b8dd365662592ed205689853",
-    "word/header2.xml": "654eb61c72bf744d24e1a572",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/header2.xml": "1d3badbf09373409dc598d61",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "41c011eaa59a1fb2b5c2d378",
@@ -38,12 +38,12 @@
     "6fe73b210189b0f73e1043a3"
    ],
    "word_png": [
-    "e98c9bbdd0810c3ce87ccab0",
-    "0f13e5afa46106190848dc73"
+    "6a747b8521e80af8d9da0c9d",
+    "04494a601fc8fc2bb27f483d"
    ]
   },
   "demo~ar~a4~cv": {
-   "docx": "17b10fff28274ff21c053024",
+   "docx": "89f360649413c484d11059a2",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -52,14 +52,14 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "337c3d5a615dcddb8ef8b7a8",
-    "word/document.xml": "081cd5cbe20274ff42c74ca4",
+    "word/document.xml": "a1d82b6b0df27f20a0cc8828",
     "word/fontTable.xml": "27f9c08631300e9c3903cab7",
     "word/fonts/font1.odttf": "c38b880981fe3ed13cc3d371",
     "word/fonts/font2.odttf": "6f611412270a132bbac838da",
     "word/fonts/font3.odttf": "691e0c891a38637ae6bbdb69",
     "word/fonts/font4.odttf": "1a9158458d55f4bb7e2e7797",
     "word/header1.xml": "b8dd365662592ed205689853",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "41c011eaa59a1fb2b5c2d378",
@@ -72,11 +72,11 @@
     "a7588be99513f63a0fd25552"
    ],
    "word_png": [
-    "e98c9bbdd0810c3ce87ccab0"
+    "6a747b8521e80af8d9da0c9d"
    ]
   },
   "demo~ar~a4~letter": {
-   "docx": "679a82e26d7f205f96bcfdec",
+   "docx": "1a9a57c089755237d48383c0",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -85,14 +85,14 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "337c3d5a615dcddb8ef8b7a8",
-    "word/document.xml": "0be56aaf541f185a04fdac2f",
+    "word/document.xml": "c9ed161ed4e787e389678955",
     "word/fontTable.xml": "27f9c08631300e9c3903cab7",
     "word/fonts/font1.odttf": "c38b880981fe3ed13cc3d371",
     "word/fonts/font2.odttf": "6f611412270a132bbac838da",
     "word/fonts/font3.odttf": "691e0c891a38637ae6bbdb69",
     "word/fonts/font4.odttf": "1a9158458d55f4bb7e2e7797",
-    "word/header1.xml": "b69caeb719f8a6edf8dee1d5",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/header1.xml": "f63ab93e7fc4b921c0a3e44e",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "41c011eaa59a1fb2b5c2d378",
@@ -105,11 +105,11 @@
     "6fe73b210189b0f73e1043a3"
    ],
    "word_png": [
-    "0f13e5afa46106190848dc73"
+    "04494a601fc8fc2bb27f483d"
    ]
   },
   "demo~ar~letter~both": {
-   "docx": "5e7eb6ef9a43b62f0771ebd5",
+   "docx": "78d3923f50a29cb30f5296fb",
    "docx_parts": {
     "[Content_Types].xml": "27751d7b374ebe3c686804b1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -118,7 +118,7 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "d262485d35fbca69bd1852cc",
     "word/_rels/fontTable.xml.rels": "337c3d5a615dcddb8ef8b7a8",
-    "word/document.xml": "81e71095c810202c1dac9e51",
+    "word/document.xml": "7923abd76770b967f1c22802",
     "word/fontTable.xml": "27f9c08631300e9c3903cab7",
     "word/fonts/font1.odttf": "c38b880981fe3ed13cc3d371",
     "word/fonts/font2.odttf": "6f611412270a132bbac838da",
@@ -126,8 +126,8 @@
     "word/fonts/font4.odttf": "1a9158458d55f4bb7e2e7797",
     "word/footer1.xml": "7820c40aa35805396d2764a5",
     "word/header1.xml": "393883c6994d0fcf37f28e57",
-    "word/header2.xml": "176cc149aa4f7c0476cce442",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/header2.xml": "862ad877289ccdfbd5fb9112",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "41c011eaa59a1fb2b5c2d378",
@@ -141,12 +141,12 @@
     "91b3ac39a090373e6edce90e"
    ],
    "word_png": [
-    "e81c7641ef72b28562d89298",
-    "c9511dec0694e3db6f52dafd"
+    "7442455d468c30c5bf6f3df5",
+    "eae4c19108483a29d3e85301"
    ]
   },
   "demo~ar~letter~cv": {
-   "docx": "ccb64d5717c653fc74b97148",
+   "docx": "d68c3efe4868d441b4db1e16",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -155,14 +155,14 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "337c3d5a615dcddb8ef8b7a8",
-    "word/document.xml": "5c9cc95fb763d5ed26366d31",
+    "word/document.xml": "acbe64aa705a35c9d00f8fa2",
     "word/fontTable.xml": "27f9c08631300e9c3903cab7",
     "word/fonts/font1.odttf": "c38b880981fe3ed13cc3d371",
     "word/fonts/font2.odttf": "6f611412270a132bbac838da",
     "word/fonts/font3.odttf": "691e0c891a38637ae6bbdb69",
     "word/fonts/font4.odttf": "1a9158458d55f4bb7e2e7797",
     "word/header1.xml": "393883c6994d0fcf37f28e57",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "41c011eaa59a1fb2b5c2d378",
@@ -175,11 +175,11 @@
     "071ecb2cfafe7962c4a3e53a"
    ],
    "word_png": [
-    "e81c7641ef72b28562d89298"
+    "7442455d468c30c5bf6f3df5"
    ]
   },
   "demo~ar~letter~letter": {
-   "docx": "4273e874ad4f7c5393519a9c",
+   "docx": "5a7b25e2c5a99528564bff81",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -188,14 +188,14 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "337c3d5a615dcddb8ef8b7a8",
-    "word/document.xml": "326e8a7e62b2344c784cbfdc",
+    "word/document.xml": "ad476f1dff95ec46ff097af0",
     "word/fontTable.xml": "27f9c08631300e9c3903cab7",
     "word/fonts/font1.odttf": "c38b880981fe3ed13cc3d371",
     "word/fonts/font2.odttf": "6f611412270a132bbac838da",
     "word/fonts/font3.odttf": "691e0c891a38637ae6bbdb69",
     "word/fonts/font4.odttf": "1a9158458d55f4bb7e2e7797",
-    "word/header1.xml": "10f9a2aef6f2c1bcb7d94d5f",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/header1.xml": "00258a147d5b7efa55163406",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "41c011eaa59a1fb2b5c2d378",
@@ -208,11 +208,11 @@
     "91b3ac39a090373e6edce90e"
    ],
    "word_png": [
-    "c9511dec0694e3db6f52dafd"
+    "eae4c19108483a29d3e85301"
    ]
   },
   "demo~en~a4~both": {
-   "docx": "c87600a261b39045899b9830",
+   "docx": "64f7e53dffcee450d01c8fd6",
    "docx_parts": {
     "[Content_Types].xml": "27751d7b374ebe3c686804b1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -221,15 +221,15 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "d262485d35fbca69bd1852cc",
     "word/_rels/fontTable.xml.rels": "8bcff760bdf6e946f796d4bd",
-    "word/document.xml": "beb8c9bced13298c64b0aaf3",
+    "word/document.xml": "62a65526beef67d885198734",
     "word/fontTable.xml": "84b853d6bc5e87443fc99375",
     "word/fonts/font1.odttf": "0ed39497ca2797d4dda219a7",
     "word/fonts/font2.odttf": "393fb5b878ceed04aebc34b0",
     "word/fonts/font3.odttf": "7109021766e915ecd9721e28",
     "word/footer1.xml": "7820c40aa35805396d2764a5",
-    "word/header1.xml": "45ea8178e10dace246b1381d",
-    "word/header2.xml": "ef2df4ad890485c7afe539ba",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/header1.xml": "802d548f894d2f4bba5de789",
+    "word/header2.xml": "387c9297c1a02b35f21b7099",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "88c9da1fdd6fa354f95b2757",
@@ -243,12 +243,12 @@
     "38287cc1668b14a6a07bf8c4"
    ],
    "word_png": [
-    "e5552722a4c27c7c5a4cba57",
-    "41923ce54fc538220009add1"
+    "7e743d76809f8fc352d7af05",
+    "a3de8f2c338257e3be584a6d"
    ]
   },
   "demo~en~a4~cv": {
-   "docx": "42aa7ddd8eef4f44042841a0",
+   "docx": "fdbe7646feec33e84d24e4f8",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -257,13 +257,13 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "8bcff760bdf6e946f796d4bd",
-    "word/document.xml": "aa7e632f3edb531f6aafd7a6",
+    "word/document.xml": "cb06218085d0d6dc02c80262",
     "word/fontTable.xml": "84b853d6bc5e87443fc99375",
     "word/fonts/font1.odttf": "0ed39497ca2797d4dda219a7",
     "word/fonts/font2.odttf": "393fb5b878ceed04aebc34b0",
     "word/fonts/font3.odttf": "7109021766e915ecd9721e28",
-    "word/header1.xml": "45ea8178e10dace246b1381d",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/header1.xml": "802d548f894d2f4bba5de789",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "88c9da1fdd6fa354f95b2757",
@@ -276,11 +276,11 @@
     "2653c42ec7636bb056fc2679"
    ],
    "word_png": [
-    "e5552722a4c27c7c5a4cba57"
+    "7e743d76809f8fc352d7af05"
    ]
   },
   "demo~en~a4~letter": {
-   "docx": "5cfe394de31bae48a31b9a73",
+   "docx": "c6a490975412caed2de8b528",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -289,13 +289,13 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "8bcff760bdf6e946f796d4bd",
-    "word/document.xml": "09098d29edbdb186d8ac39ab",
+    "word/document.xml": "24df19c4d85e4577e6944db3",
     "word/fontTable.xml": "84b853d6bc5e87443fc99375",
     "word/fonts/font1.odttf": "0ed39497ca2797d4dda219a7",
     "word/fonts/font2.odttf": "393fb5b878ceed04aebc34b0",
     "word/fonts/font3.odttf": "7109021766e915ecd9721e28",
-    "word/header1.xml": "4e6b1bc81345cd254e62c036",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/header1.xml": "d85e29d6dc52ffc5332df2f6",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "88c9da1fdd6fa354f95b2757",
@@ -308,11 +308,11 @@
     "38287cc1668b14a6a07bf8c4"
    ],
    "word_png": [
-    "41923ce54fc538220009add1"
+    "a3de8f2c338257e3be584a6d"
    ]
   },
   "demo~en~letter~both": {
-   "docx": "1b1b4fb876a30fe5484a2d2a",
+   "docx": "1992692513cfa72482b3f944",
    "docx_parts": {
     "[Content_Types].xml": "27751d7b374ebe3c686804b1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -321,15 +321,15 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "d262485d35fbca69bd1852cc",
     "word/_rels/fontTable.xml.rels": "8bcff760bdf6e946f796d4bd",
-    "word/document.xml": "ff95c11194ec2062d58e9fe6",
+    "word/document.xml": "9a1edb77946f61601f5b8878",
     "word/fontTable.xml": "84b853d6bc5e87443fc99375",
     "word/fonts/font1.odttf": "0ed39497ca2797d4dda219a7",
     "word/fonts/font2.odttf": "393fb5b878ceed04aebc34b0",
     "word/fonts/font3.odttf": "7109021766e915ecd9721e28",
     "word/footer1.xml": "7820c40aa35805396d2764a5",
     "word/header1.xml": "bcfc82834a29e50b6cd82536",
-    "word/header2.xml": "99f7c773af677edee68f8033",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/header2.xml": "ec895cd33a767db066d35094",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "88c9da1fdd6fa354f95b2757",
@@ -343,12 +343,12 @@
     "dd493c7408858ae829371e51"
    ],
    "word_png": [
-    "4c92bbbdc561b5cdacef700f",
-    "79831f95672b52795d6f112e"
+    "8ddd7c0f2df81a18c938e635",
+    "e9a8edb31fdd1262ed2fe21f"
    ]
   },
   "demo~en~letter~cv": {
-   "docx": "b4a5aa77cb7b80ebee434651",
+   "docx": "5252f1b9aa381ad47ce9651f",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -357,13 +357,13 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "8bcff760bdf6e946f796d4bd",
-    "word/document.xml": "2450bdcf79fa891fefd6051c",
+    "word/document.xml": "09eb709c823d1a8cb5d1fcd9",
     "word/fontTable.xml": "84b853d6bc5e87443fc99375",
     "word/fonts/font1.odttf": "0ed39497ca2797d4dda219a7",
     "word/fonts/font2.odttf": "393fb5b878ceed04aebc34b0",
     "word/fonts/font3.odttf": "7109021766e915ecd9721e28",
     "word/header1.xml": "bcfc82834a29e50b6cd82536",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "88c9da1fdd6fa354f95b2757",
@@ -376,11 +376,11 @@
     "4cd8c529d8882b9c2781cbee"
    ],
    "word_png": [
-    "4c92bbbdc561b5cdacef700f"
+    "8ddd7c0f2df81a18c938e635"
    ]
   },
   "demo~en~letter~letter": {
-   "docx": "89e4b7ae2c94ce7c29fcfde0",
+   "docx": "5df106d5942348f1ea18936b",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -389,13 +389,13 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "8bcff760bdf6e946f796d4bd",
-    "word/document.xml": "9b1b8f95fe0873e39261a350",
+    "word/document.xml": "b4e9ad9999932fbfb9eba561",
     "word/fontTable.xml": "84b853d6bc5e87443fc99375",
     "word/fonts/font1.odttf": "0ed39497ca2797d4dda219a7",
     "word/fonts/font2.odttf": "393fb5b878ceed04aebc34b0",
     "word/fonts/font3.odttf": "7109021766e915ecd9721e28",
-    "word/header1.xml": "1395fedaca5545fd590a1193",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/header1.xml": "85b0dd6b6037f55013045782",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "88c9da1fdd6fa354f95b2757",
@@ -408,11 +408,11 @@
     "dd493c7408858ae829371e51"
    ],
    "word_png": [
-    "79831f95672b52795d6f112e"
+    "e9a8edb31fdd1262ed2fe21f"
    ]
   },
   "photo~ar~a4~both": {
-   "docx": "3ecf3999a43b4cb8d68d9c3a",
+   "docx": "39648172611a95169aad7344",
    "docx_parts": {
     "[Content_Types].xml": "27751d7b374ebe3c686804b1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -421,7 +421,7 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "d262485d35fbca69bd1852cc",
     "word/_rels/fontTable.xml.rels": "337c3d5a615dcddb8ef8b7a8",
-    "word/document.xml": "8511f1576eb118d1fca69d17",
+    "word/document.xml": "6174fb682fd0f7a645a57f40",
     "word/fontTable.xml": "27f9c08631300e9c3903cab7",
     "word/fonts/font1.odttf": "c38b880981fe3ed13cc3d371",
     "word/fonts/font2.odttf": "6f611412270a132bbac838da",
@@ -429,8 +429,8 @@
     "word/fonts/font4.odttf": "1a9158458d55f4bb7e2e7797",
     "word/footer1.xml": "7820c40aa35805396d2764a5",
     "word/header1.xml": "b8dd365662592ed205689853",
-    "word/header2.xml": "654eb61c72bf744d24e1a572",
-    "word/media/image1.png": "6c496d9f864eb7bc27fe0a6c",
+    "word/header2.xml": "1d3badbf09373409dc598d61",
+    "word/media/image1.png": "be76de9ab65edf1540ebb873",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "41c011eaa59a1fb2b5c2d378",
@@ -444,12 +444,12 @@
     "e5c7925b0b8dc09a4210c5b5"
    ],
    "word_png": [
-    "219f7fd4a3add0b77aae01c2",
-    "cefc3fbc559c6d4ad717a4b9"
+    "6a515f7b73b7d084383dbb94",
+    "05102b831a55a2b3f2809897"
    ]
   },
   "photo~ar~a4~cv": {
-   "docx": "c746b420c0b270414b86ac98",
+   "docx": "7b9d02e7d1728692dade9af8",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -458,14 +458,14 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "337c3d5a615dcddb8ef8b7a8",
-    "word/document.xml": "081cd5cbe20274ff42c74ca4",
+    "word/document.xml": "a1d82b6b0df27f20a0cc8828",
     "word/fontTable.xml": "27f9c08631300e9c3903cab7",
     "word/fonts/font1.odttf": "c38b880981fe3ed13cc3d371",
     "word/fonts/font2.odttf": "6f611412270a132bbac838da",
     "word/fonts/font3.odttf": "691e0c891a38637ae6bbdb69",
     "word/fonts/font4.odttf": "1a9158458d55f4bb7e2e7797",
     "word/header1.xml": "b8dd365662592ed205689853",
-    "word/media/image1.png": "6c496d9f864eb7bc27fe0a6c",
+    "word/media/image1.png": "be76de9ab65edf1540ebb873",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "41c011eaa59a1fb2b5c2d378",
@@ -478,11 +478,11 @@
     "15c73e950545d8dd864e8e89"
    ],
    "word_png": [
-    "219f7fd4a3add0b77aae01c2"
+    "6a515f7b73b7d084383dbb94"
    ]
   },
   "photo~ar~a4~letter": {
-   "docx": "0e3fdc8874dc5e0f147ed083",
+   "docx": "0796b16071c60037c8c61d53",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -491,14 +491,14 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "337c3d5a615dcddb8ef8b7a8",
-    "word/document.xml": "0be56aaf541f185a04fdac2f",
+    "word/document.xml": "c9ed161ed4e787e389678955",
     "word/fontTable.xml": "27f9c08631300e9c3903cab7",
     "word/fonts/font1.odttf": "c38b880981fe3ed13cc3d371",
     "word/fonts/font2.odttf": "6f611412270a132bbac838da",
     "word/fonts/font3.odttf": "691e0c891a38637ae6bbdb69",
     "word/fonts/font4.odttf": "1a9158458d55f4bb7e2e7797",
-    "word/header1.xml": "b69caeb719f8a6edf8dee1d5",
-    "word/media/image1.png": "6c496d9f864eb7bc27fe0a6c",
+    "word/header1.xml": "f63ab93e7fc4b921c0a3e44e",
+    "word/media/image1.png": "be76de9ab65edf1540ebb873",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "41c011eaa59a1fb2b5c2d378",
@@ -511,11 +511,11 @@
     "e5c7925b0b8dc09a4210c5b5"
    ],
    "word_png": [
-    "cefc3fbc559c6d4ad717a4b9"
+    "05102b831a55a2b3f2809897"
    ]
   },
   "photo~ar~letter~both": {
-   "docx": "cc469687e91ac21fc52732a4",
+   "docx": "b6b9ca07fe8310bdde88d98f",
    "docx_parts": {
     "[Content_Types].xml": "27751d7b374ebe3c686804b1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -524,7 +524,7 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "d262485d35fbca69bd1852cc",
     "word/_rels/fontTable.xml.rels": "337c3d5a615dcddb8ef8b7a8",
-    "word/document.xml": "81e71095c810202c1dac9e51",
+    "word/document.xml": "7923abd76770b967f1c22802",
     "word/fontTable.xml": "27f9c08631300e9c3903cab7",
     "word/fonts/font1.odttf": "c38b880981fe3ed13cc3d371",
     "word/fonts/font2.odttf": "6f611412270a132bbac838da",
@@ -532,8 +532,8 @@
     "word/fonts/font4.odttf": "1a9158458d55f4bb7e2e7797",
     "word/footer1.xml": "7820c40aa35805396d2764a5",
     "word/header1.xml": "393883c6994d0fcf37f28e57",
-    "word/header2.xml": "176cc149aa4f7c0476cce442",
-    "word/media/image1.png": "6c496d9f864eb7bc27fe0a6c",
+    "word/header2.xml": "862ad877289ccdfbd5fb9112",
+    "word/media/image1.png": "be76de9ab65edf1540ebb873",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "41c011eaa59a1fb2b5c2d378",
@@ -547,12 +547,12 @@
     "6eef03a435fa8b66458efefd"
    ],
    "word_png": [
-    "7c69d3fea99da6fd45e2a6a8",
-    "df3cdc4544ff5ba032a63ad4"
+    "66c8bbc6a5f15a0d2df69b79",
+    "d6c66e2d0f5f24550f055d18"
    ]
   },
   "photo~ar~letter~cv": {
-   "docx": "1829dc3e17296031fe416029",
+   "docx": "02b0ba435086bc501afbd3f6",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -561,14 +561,14 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "337c3d5a615dcddb8ef8b7a8",
-    "word/document.xml": "5c9cc95fb763d5ed26366d31",
+    "word/document.xml": "acbe64aa705a35c9d00f8fa2",
     "word/fontTable.xml": "27f9c08631300e9c3903cab7",
     "word/fonts/font1.odttf": "c38b880981fe3ed13cc3d371",
     "word/fonts/font2.odttf": "6f611412270a132bbac838da",
     "word/fonts/font3.odttf": "691e0c891a38637ae6bbdb69",
     "word/fonts/font4.odttf": "1a9158458d55f4bb7e2e7797",
     "word/header1.xml": "393883c6994d0fcf37f28e57",
-    "word/media/image1.png": "6c496d9f864eb7bc27fe0a6c",
+    "word/media/image1.png": "be76de9ab65edf1540ebb873",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "41c011eaa59a1fb2b5c2d378",
@@ -581,11 +581,11 @@
     "28c349a881059b92582b7163"
    ],
    "word_png": [
-    "7c69d3fea99da6fd45e2a6a8"
+    "66c8bbc6a5f15a0d2df69b79"
    ]
   },
   "photo~ar~letter~letter": {
-   "docx": "a3964bfdcba267d20ad615d4",
+   "docx": "25b37d94f006a2e56a8ee6db",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -594,14 +594,14 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "337c3d5a615dcddb8ef8b7a8",
-    "word/document.xml": "326e8a7e62b2344c784cbfdc",
+    "word/document.xml": "ad476f1dff95ec46ff097af0",
     "word/fontTable.xml": "27f9c08631300e9c3903cab7",
     "word/fonts/font1.odttf": "c38b880981fe3ed13cc3d371",
     "word/fonts/font2.odttf": "6f611412270a132bbac838da",
     "word/fonts/font3.odttf": "691e0c891a38637ae6bbdb69",
     "word/fonts/font4.odttf": "1a9158458d55f4bb7e2e7797",
-    "word/header1.xml": "10f9a2aef6f2c1bcb7d94d5f",
-    "word/media/image1.png": "6c496d9f864eb7bc27fe0a6c",
+    "word/header1.xml": "00258a147d5b7efa55163406",
+    "word/media/image1.png": "be76de9ab65edf1540ebb873",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "41c011eaa59a1fb2b5c2d378",
@@ -614,11 +614,11 @@
     "6eef03a435fa8b66458efefd"
    ],
    "word_png": [
-    "df3cdc4544ff5ba032a63ad4"
+    "d6c66e2d0f5f24550f055d18"
    ]
   },
   "photo~en~a4~both": {
-   "docx": "7252df990e000b7d436621cb",
+   "docx": "60a376611042a843ddcf450c",
    "docx_parts": {
     "[Content_Types].xml": "27751d7b374ebe3c686804b1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -627,15 +627,15 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "d262485d35fbca69bd1852cc",
     "word/_rels/fontTable.xml.rels": "8bcff760bdf6e946f796d4bd",
-    "word/document.xml": "beb8c9bced13298c64b0aaf3",
+    "word/document.xml": "62a65526beef67d885198734",
     "word/fontTable.xml": "84b853d6bc5e87443fc99375",
     "word/fonts/font1.odttf": "0ed39497ca2797d4dda219a7",
     "word/fonts/font2.odttf": "393fb5b878ceed04aebc34b0",
     "word/fonts/font3.odttf": "7109021766e915ecd9721e28",
     "word/footer1.xml": "7820c40aa35805396d2764a5",
-    "word/header1.xml": "45ea8178e10dace246b1381d",
-    "word/header2.xml": "ef2df4ad890485c7afe539ba",
-    "word/media/image1.png": "6c496d9f864eb7bc27fe0a6c",
+    "word/header1.xml": "802d548f894d2f4bba5de789",
+    "word/header2.xml": "387c9297c1a02b35f21b7099",
+    "word/media/image1.png": "be76de9ab65edf1540ebb873",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "88c9da1fdd6fa354f95b2757",
@@ -649,12 +649,12 @@
     "da6c1fa2fe46a536cfbfc2d0"
    ],
    "word_png": [
-    "0bb75e444fc9d417ab656938",
-    "0e715fd20389c442dcfb93b8"
+    "355fedfcffc6d0242f2cab06",
+    "ca8d7168eef4d9b33c605d63"
    ]
   },
   "photo~en~a4~cv": {
-   "docx": "702cf4e4ca49be7dfbd970bb",
+   "docx": "4a64176f424a371e0ef88f6e",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -663,13 +663,13 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "8bcff760bdf6e946f796d4bd",
-    "word/document.xml": "aa7e632f3edb531f6aafd7a6",
+    "word/document.xml": "cb06218085d0d6dc02c80262",
     "word/fontTable.xml": "84b853d6bc5e87443fc99375",
     "word/fonts/font1.odttf": "0ed39497ca2797d4dda219a7",
     "word/fonts/font2.odttf": "393fb5b878ceed04aebc34b0",
     "word/fonts/font3.odttf": "7109021766e915ecd9721e28",
-    "word/header1.xml": "45ea8178e10dace246b1381d",
-    "word/media/image1.png": "6c496d9f864eb7bc27fe0a6c",
+    "word/header1.xml": "802d548f894d2f4bba5de789",
+    "word/media/image1.png": "be76de9ab65edf1540ebb873",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "88c9da1fdd6fa354f95b2757",
@@ -682,11 +682,11 @@
     "e5356f9a706812f240be5fd1"
    ],
    "word_png": [
-    "0bb75e444fc9d417ab656938"
+    "355fedfcffc6d0242f2cab06"
    ]
   },
   "photo~en~a4~letter": {
-   "docx": "3d41dc16b1c873211ac3dda8",
+   "docx": "605c14899bb9438a6c69d032",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -695,13 +695,13 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "8bcff760bdf6e946f796d4bd",
-    "word/document.xml": "09098d29edbdb186d8ac39ab",
+    "word/document.xml": "24df19c4d85e4577e6944db3",
     "word/fontTable.xml": "84b853d6bc5e87443fc99375",
     "word/fonts/font1.odttf": "0ed39497ca2797d4dda219a7",
     "word/fonts/font2.odttf": "393fb5b878ceed04aebc34b0",
     "word/fonts/font3.odttf": "7109021766e915ecd9721e28",
-    "word/header1.xml": "4e6b1bc81345cd254e62c036",
-    "word/media/image1.png": "6c496d9f864eb7bc27fe0a6c",
+    "word/header1.xml": "d85e29d6dc52ffc5332df2f6",
+    "word/media/image1.png": "be76de9ab65edf1540ebb873",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "88c9da1fdd6fa354f95b2757",
@@ -714,11 +714,11 @@
     "da6c1fa2fe46a536cfbfc2d0"
    ],
    "word_png": [
-    "0e715fd20389c442dcfb93b8"
+    "ca8d7168eef4d9b33c605d63"
    ]
   },
   "photo~en~letter~both": {
-   "docx": "feacbc8da180ed12fbd78cfa",
+   "docx": "74d30d4180e3da71c0de9b3d",
    "docx_parts": {
     "[Content_Types].xml": "27751d7b374ebe3c686804b1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -727,15 +727,15 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "d262485d35fbca69bd1852cc",
     "word/_rels/fontTable.xml.rels": "8bcff760bdf6e946f796d4bd",
-    "word/document.xml": "ff95c11194ec2062d58e9fe6",
+    "word/document.xml": "9a1edb77946f61601f5b8878",
     "word/fontTable.xml": "84b853d6bc5e87443fc99375",
     "word/fonts/font1.odttf": "0ed39497ca2797d4dda219a7",
     "word/fonts/font2.odttf": "393fb5b878ceed04aebc34b0",
     "word/fonts/font3.odttf": "7109021766e915ecd9721e28",
     "word/footer1.xml": "7820c40aa35805396d2764a5",
     "word/header1.xml": "bcfc82834a29e50b6cd82536",
-    "word/header2.xml": "99f7c773af677edee68f8033",
-    "word/media/image1.png": "6c496d9f864eb7bc27fe0a6c",
+    "word/header2.xml": "ec895cd33a767db066d35094",
+    "word/media/image1.png": "be76de9ab65edf1540ebb873",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "88c9da1fdd6fa354f95b2757",
@@ -749,12 +749,12 @@
     "2284a18049f17cf7da9d22a3"
    ],
    "word_png": [
-    "5a90061d57fe8e7471eb80a9",
-    "03f88f91c048f2b74f2a2f49"
+    "e22f5024d01eacd6b9792884",
+    "6de38b2aea03a6c14adb865f"
    ]
   },
   "photo~en~letter~cv": {
-   "docx": "e4616801b60201e78898f5a6",
+   "docx": "8103b561730ca14bffd83e66",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -763,13 +763,13 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "8bcff760bdf6e946f796d4bd",
-    "word/document.xml": "2450bdcf79fa891fefd6051c",
+    "word/document.xml": "09eb709c823d1a8cb5d1fcd9",
     "word/fontTable.xml": "84b853d6bc5e87443fc99375",
     "word/fonts/font1.odttf": "0ed39497ca2797d4dda219a7",
     "word/fonts/font2.odttf": "393fb5b878ceed04aebc34b0",
     "word/fonts/font3.odttf": "7109021766e915ecd9721e28",
     "word/header1.xml": "bcfc82834a29e50b6cd82536",
-    "word/media/image1.png": "6c496d9f864eb7bc27fe0a6c",
+    "word/media/image1.png": "be76de9ab65edf1540ebb873",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "88c9da1fdd6fa354f95b2757",
@@ -782,11 +782,11 @@
     "846f31f3ed603990263c0eef"
    ],
    "word_png": [
-    "5a90061d57fe8e7471eb80a9"
+    "e22f5024d01eacd6b9792884"
    ]
   },
   "photo~en~letter~letter": {
-   "docx": "dd1ad7257d1e90ac335e31e4",
+   "docx": "f58782f926bb202bb44d23ae",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -795,13 +795,13 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "8bcff760bdf6e946f796d4bd",
-    "word/document.xml": "9b1b8f95fe0873e39261a350",
+    "word/document.xml": "b4e9ad9999932fbfb9eba561",
     "word/fontTable.xml": "84b853d6bc5e87443fc99375",
     "word/fonts/font1.odttf": "0ed39497ca2797d4dda219a7",
     "word/fonts/font2.odttf": "393fb5b878ceed04aebc34b0",
     "word/fonts/font3.odttf": "7109021766e915ecd9721e28",
-    "word/header1.xml": "1395fedaca5545fd590a1193",
-    "word/media/image1.png": "6c496d9f864eb7bc27fe0a6c",
+    "word/header1.xml": "85b0dd6b6037f55013045782",
+    "word/media/image1.png": "be76de9ab65edf1540ebb873",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "88c9da1fdd6fa354f95b2757",
@@ -814,11 +814,11 @@
     "2284a18049f17cf7da9d22a3"
    ],
    "word_png": [
-    "03f88f91c048f2b74f2a2f49"
+    "6de38b2aea03a6c14adb865f"
    ]
   },
   "sample~ar~a4~both": {
-   "docx": "4eb1e298c9b1e83df20bf234",
+   "docx": "172a384afa127a9bb9488961",
    "docx_parts": {
     "[Content_Types].xml": "27751d7b374ebe3c686804b1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -827,7 +827,7 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "d262485d35fbca69bd1852cc",
     "word/_rels/fontTable.xml.rels": "337c3d5a615dcddb8ef8b7a8",
-    "word/document.xml": "65c48f9884488b4d9cce0614",
+    "word/document.xml": "830cf49a890fe59f0327c47a",
     "word/fontTable.xml": "27f9c08631300e9c3903cab7",
     "word/fonts/font1.odttf": "c38b880981fe3ed13cc3d371",
     "word/fonts/font2.odttf": "6f611412270a132bbac838da",
@@ -835,8 +835,8 @@
     "word/fonts/font4.odttf": "1a9158458d55f4bb7e2e7797",
     "word/footer1.xml": "7820c40aa35805396d2764a5",
     "word/header1.xml": "b8dd365662592ed205689853",
-    "word/header2.xml": "654eb61c72bf744d24e1a572",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/header2.xml": "ea78f33efddf504a087b6a98",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "41c011eaa59a1fb2b5c2d378",
@@ -850,12 +850,12 @@
     "f67f45fe4136dfe69a0924ac"
    ],
    "word_png": [
-    "4ce9295f76b77e4fa80b6ef8",
-    "aa5afc9f45d254523c72b04e"
+    "f0c07c4d4a4ae214f9f3ff00",
+    "eda72e7c5d44afca2df3f644"
    ]
   },
   "sample~ar~a4~cv": {
-   "docx": "9b52dda70f79c7ae361e7583",
+   "docx": "97cd5b84cd247b57b67c299b",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -864,14 +864,14 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "337c3d5a615dcddb8ef8b7a8",
-    "word/document.xml": "ef6a73b434449213cd6fe57c",
+    "word/document.xml": "2c63ca0e6dcd64594a232d3d",
     "word/fontTable.xml": "27f9c08631300e9c3903cab7",
     "word/fonts/font1.odttf": "c38b880981fe3ed13cc3d371",
     "word/fonts/font2.odttf": "6f611412270a132bbac838da",
     "word/fonts/font3.odttf": "691e0c891a38637ae6bbdb69",
     "word/fonts/font4.odttf": "1a9158458d55f4bb7e2e7797",
     "word/header1.xml": "b8dd365662592ed205689853",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "41c011eaa59a1fb2b5c2d378",
@@ -884,11 +884,11 @@
     "75a58fd10e0283971f008549"
    ],
    "word_png": [
-    "4ce9295f76b77e4fa80b6ef8"
+    "f0c07c4d4a4ae214f9f3ff00"
    ]
   },
   "sample~ar~a4~letter": {
-   "docx": "62b677cca17c4f4779a1a559",
+   "docx": "577cac0a0ab0f31c6c6b74ac",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -897,14 +897,14 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "337c3d5a615dcddb8ef8b7a8",
-    "word/document.xml": "8a45214d5053727f78a0b0bc",
+    "word/document.xml": "7ec8ad6c0ae2c5aaeeec4e50",
     "word/fontTable.xml": "27f9c08631300e9c3903cab7",
     "word/fonts/font1.odttf": "c38b880981fe3ed13cc3d371",
     "word/fonts/font2.odttf": "6f611412270a132bbac838da",
     "word/fonts/font3.odttf": "691e0c891a38637ae6bbdb69",
     "word/fonts/font4.odttf": "1a9158458d55f4bb7e2e7797",
-    "word/header1.xml": "b69caeb719f8a6edf8dee1d5",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/header1.xml": "15a6e14eace87ae60740fee8",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "41c011eaa59a1fb2b5c2d378",
@@ -917,11 +917,11 @@
     "f67f45fe4136dfe69a0924ac"
    ],
    "word_png": [
-    "aa5afc9f45d254523c72b04e"
+    "eda72e7c5d44afca2df3f644"
    ]
   },
   "sample~ar~letter~both": {
-   "docx": "0f02cdd63ec0fc5934a15832",
+   "docx": "c23412af3ceb80820b1e8587",
    "docx_parts": {
     "[Content_Types].xml": "27751d7b374ebe3c686804b1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -930,7 +930,7 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "d262485d35fbca69bd1852cc",
     "word/_rels/fontTable.xml.rels": "337c3d5a615dcddb8ef8b7a8",
-    "word/document.xml": "13579dff95f7868775f716c2",
+    "word/document.xml": "a7fcfa4b6e747067799b8223",
     "word/fontTable.xml": "27f9c08631300e9c3903cab7",
     "word/fonts/font1.odttf": "c38b880981fe3ed13cc3d371",
     "word/fonts/font2.odttf": "6f611412270a132bbac838da",
@@ -938,8 +938,8 @@
     "word/fonts/font4.odttf": "1a9158458d55f4bb7e2e7797",
     "word/footer1.xml": "7820c40aa35805396d2764a5",
     "word/header1.xml": "393883c6994d0fcf37f28e57",
-    "word/header2.xml": "176cc149aa4f7c0476cce442",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/header2.xml": "c34d041de39e217200d2c5f5",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "41c011eaa59a1fb2b5c2d378",
@@ -953,12 +953,12 @@
     "5ffd4db97356d55e7cd4aca9"
    ],
    "word_png": [
-    "6629397ee1ba43d30cd99a02",
-    "9ae28fa1aeae920571a1449b"
+    "8a9ea29aff14780a984f863f",
+    "8ec7fcf5eb181639f5d1a3f5"
    ]
   },
   "sample~ar~letter~cv": {
-   "docx": "ff6457843c511c5a3602e0b6",
+   "docx": "55858dfcc59b247a4100988c",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -967,14 +967,14 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "337c3d5a615dcddb8ef8b7a8",
-    "word/document.xml": "a4a9f04435f726461f7a808a",
+    "word/document.xml": "6b11818db39d32de2480465a",
     "word/fontTable.xml": "27f9c08631300e9c3903cab7",
     "word/fonts/font1.odttf": "c38b880981fe3ed13cc3d371",
     "word/fonts/font2.odttf": "6f611412270a132bbac838da",
     "word/fonts/font3.odttf": "691e0c891a38637ae6bbdb69",
     "word/fonts/font4.odttf": "1a9158458d55f4bb7e2e7797",
     "word/header1.xml": "393883c6994d0fcf37f28e57",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "41c011eaa59a1fb2b5c2d378",
@@ -987,11 +987,11 @@
     "a5697b6a94583a58c2ae1498"
    ],
    "word_png": [
-    "6629397ee1ba43d30cd99a02"
+    "8a9ea29aff14780a984f863f"
    ]
   },
   "sample~ar~letter~letter": {
-   "docx": "216815a36dc9a4f484ce5eec",
+   "docx": "36128749d190155992297e05",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -1000,14 +1000,14 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "337c3d5a615dcddb8ef8b7a8",
-    "word/document.xml": "a60a891cee0a8f4019fe1f4a",
+    "word/document.xml": "c7ffdd5a9ab488748cf559ea",
     "word/fontTable.xml": "27f9c08631300e9c3903cab7",
     "word/fonts/font1.odttf": "c38b880981fe3ed13cc3d371",
     "word/fonts/font2.odttf": "6f611412270a132bbac838da",
     "word/fonts/font3.odttf": "691e0c891a38637ae6bbdb69",
     "word/fonts/font4.odttf": "1a9158458d55f4bb7e2e7797",
-    "word/header1.xml": "10f9a2aef6f2c1bcb7d94d5f",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/header1.xml": "986a951e233f861cb42c43d9",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "41c011eaa59a1fb2b5c2d378",
@@ -1020,11 +1020,11 @@
     "5ffd4db97356d55e7cd4aca9"
    ],
    "word_png": [
-    "9ae28fa1aeae920571a1449b"
+    "8ec7fcf5eb181639f5d1a3f5"
    ]
   },
   "sample~en~a4~both": {
-   "docx": "fa32cf0d65b65a2f2f4c7663",
+   "docx": "5c7ad58cc4f02759b3933617",
    "docx_parts": {
     "[Content_Types].xml": "27751d7b374ebe3c686804b1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -1033,15 +1033,15 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "d262485d35fbca69bd1852cc",
     "word/_rels/fontTable.xml.rels": "8bcff760bdf6e946f796d4bd",
-    "word/document.xml": "8177f166037f302d677238df",
+    "word/document.xml": "ae1630dcbbb7d0987d11a931",
     "word/fontTable.xml": "84b853d6bc5e87443fc99375",
     "word/fonts/font1.odttf": "0ed39497ca2797d4dda219a7",
     "word/fonts/font2.odttf": "393fb5b878ceed04aebc34b0",
     "word/fonts/font3.odttf": "7109021766e915ecd9721e28",
     "word/footer1.xml": "7820c40aa35805396d2764a5",
-    "word/header1.xml": "45ea8178e10dace246b1381d",
-    "word/header2.xml": "ef2df4ad890485c7afe539ba",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/header1.xml": "802d548f894d2f4bba5de789",
+    "word/header2.xml": "387c9297c1a02b35f21b7099",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "88c9da1fdd6fa354f95b2757",
@@ -1055,12 +1055,12 @@
     "b39584f19b2261f22ce0f145"
    ],
    "word_png": [
-    "6bb86cbbd70e5b39e3353c42",
-    "e1d8eaac551b2ea9f23337df"
+    "8892cfb6d85026a9134be973",
+    "0c758e377b8df3261ea8b3ed"
    ]
   },
   "sample~en~a4~cv": {
-   "docx": "0082ba84e184d12fd5c8413f",
+   "docx": "9bd27b65591dd789139d6ba4",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -1069,13 +1069,13 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "8bcff760bdf6e946f796d4bd",
-    "word/document.xml": "ed65c84fd42385310c920fbe",
+    "word/document.xml": "3ae5b3980802714104c6be24",
     "word/fontTable.xml": "84b853d6bc5e87443fc99375",
     "word/fonts/font1.odttf": "0ed39497ca2797d4dda219a7",
     "word/fonts/font2.odttf": "393fb5b878ceed04aebc34b0",
     "word/fonts/font3.odttf": "7109021766e915ecd9721e28",
-    "word/header1.xml": "45ea8178e10dace246b1381d",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/header1.xml": "802d548f894d2f4bba5de789",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "88c9da1fdd6fa354f95b2757",
@@ -1088,11 +1088,11 @@
     "c31b0d0e035a37fa0fe152d1"
    ],
    "word_png": [
-    "6bb86cbbd70e5b39e3353c42"
+    "8892cfb6d85026a9134be973"
    ]
   },
   "sample~en~a4~letter": {
-   "docx": "e2f39528c6d19071e9b86190",
+   "docx": "f785d4cb75fd12e6413502e7",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -1101,13 +1101,13 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "8bcff760bdf6e946f796d4bd",
-    "word/document.xml": "3101f21353b62aaeeff6f81e",
+    "word/document.xml": "0e2e5a887dd9c473bffedc05",
     "word/fontTable.xml": "84b853d6bc5e87443fc99375",
     "word/fonts/font1.odttf": "0ed39497ca2797d4dda219a7",
     "word/fonts/font2.odttf": "393fb5b878ceed04aebc34b0",
     "word/fonts/font3.odttf": "7109021766e915ecd9721e28",
-    "word/header1.xml": "4e6b1bc81345cd254e62c036",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/header1.xml": "d85e29d6dc52ffc5332df2f6",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "88c9da1fdd6fa354f95b2757",
@@ -1120,11 +1120,11 @@
     "b39584f19b2261f22ce0f145"
    ],
    "word_png": [
-    "e1d8eaac551b2ea9f23337df"
+    "0c758e377b8df3261ea8b3ed"
    ]
   },
   "sample~en~letter~both": {
-   "docx": "bb617b686606042296c27a23",
+   "docx": "ff3149c16c0bb9dd09dbbcd8",
    "docx_parts": {
     "[Content_Types].xml": "27751d7b374ebe3c686804b1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -1133,15 +1133,15 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "d262485d35fbca69bd1852cc",
     "word/_rels/fontTable.xml.rels": "8bcff760bdf6e946f796d4bd",
-    "word/document.xml": "90f82bca69134c9c6b338fab",
+    "word/document.xml": "d624b6e6e7b83a4d3b14ba8a",
     "word/fontTable.xml": "84b853d6bc5e87443fc99375",
     "word/fonts/font1.odttf": "0ed39497ca2797d4dda219a7",
     "word/fonts/font2.odttf": "393fb5b878ceed04aebc34b0",
     "word/fonts/font3.odttf": "7109021766e915ecd9721e28",
     "word/footer1.xml": "7820c40aa35805396d2764a5",
     "word/header1.xml": "bcfc82834a29e50b6cd82536",
-    "word/header2.xml": "99f7c773af677edee68f8033",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/header2.xml": "c750188794138ce485917653",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "88c9da1fdd6fa354f95b2757",
@@ -1155,12 +1155,12 @@
     "8f9d9197bde1c52c9cc8e031"
    ],
    "word_png": [
-    "33d9d6bfc27c380b6430c252",
-    "b17e4d31cdadedc8ae917d01"
+    "bf43877284cc0e9425bbdd0c",
+    "685699b4babd66e4d99cea52"
    ]
   },
   "sample~en~letter~cv": {
-   "docx": "62e4582b27c7d71a44ee8596",
+   "docx": "5241cc900b793fcffc93d91c",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -1169,13 +1169,13 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "8bcff760bdf6e946f796d4bd",
-    "word/document.xml": "416b47f966e08a16684b6f10",
+    "word/document.xml": "8656af5ad099617288f5fcbf",
     "word/fontTable.xml": "84b853d6bc5e87443fc99375",
     "word/fonts/font1.odttf": "0ed39497ca2797d4dda219a7",
     "word/fonts/font2.odttf": "393fb5b878ceed04aebc34b0",
     "word/fonts/font3.odttf": "7109021766e915ecd9721e28",
     "word/header1.xml": "bcfc82834a29e50b6cd82536",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "88c9da1fdd6fa354f95b2757",
@@ -1188,11 +1188,11 @@
     "c757231f72640f1f7f4e4f4e"
    ],
    "word_png": [
-    "33d9d6bfc27c380b6430c252"
+    "bf43877284cc0e9425bbdd0c"
    ]
   },
   "sample~en~letter~letter": {
-   "docx": "174832d8c31b77836c101288",
+   "docx": "b36321ec775deed106231d58",
    "docx_parts": {
     "[Content_Types].xml": "3acecb9d8b1cb1b436ddafa1",
     "_rels/.rels": "a9ae57efe9186f07d48303bc",
@@ -1201,13 +1201,13 @@
     "customXml/itemProps1.xml": "c542307b13ec29a8b546217b",
     "word/_rels/document.xml.rels": "92f8f3a4c4525b344574f82c",
     "word/_rels/fontTable.xml.rels": "8bcff760bdf6e946f796d4bd",
-    "word/document.xml": "3274e2a382575a6277f97c1a",
+    "word/document.xml": "a707d9eceff652e4f890cab0",
     "word/fontTable.xml": "84b853d6bc5e87443fc99375",
     "word/fonts/font1.odttf": "0ed39497ca2797d4dda219a7",
     "word/fonts/font2.odttf": "393fb5b878ceed04aebc34b0",
     "word/fonts/font3.odttf": "7109021766e915ecd9721e28",
-    "word/header1.xml": "1395fedaca5545fd590a1193",
-    "word/media/image1.png": "4c8ffc38d84fd6584f63e4d7",
+    "word/header1.xml": "588de5f01e3ff8e25c59e1fb",
+    "word/media/image1.png": "7f1eb44681c684249af8c2d6",
     "word/numbering.xml": "70976f19cbcd896e51890859",
     "word/settings.xml": "d91a9f195b31b03b132aad58",
     "word/styles.xml": "88c9da1fdd6fa354f95b2757",
@@ -1220,7 +1220,7 @@
     "8f9d9197bde1c52c9cc8e031"
    ],
    "word_png": [
-    "b17e4d31cdadedc8ae917d01"
+    "685699b4babd66e4d99cea52"
    ]
   }
  }

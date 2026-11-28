@@ -48,6 +48,7 @@ Approved downloads are locked. A change may only touch templates the task names.
   background runs get stopped for low memory.- Update ONLY with the owner's approval, ONLY the templates the task names (max 5, never all):
   `venv/Scripts/python tools/lock_downloads.py update <t1,t2> --approved "<who approved what, when>"`.
 - Review sheets (preview | PDF | Word): `venv/Scripts/python tools/lock_downloads.py sheets`.
+- Any photo change: check ALL 16 photo templates with a real upload, `tools/photo_audit.py stage WORK gen|raster|word I/4|report` (guide §18).
 - The lock is the current state, not perfect: docs/KNOWN_TEMPLATE_ISSUES.md.
 
 ## Persistent user preferences

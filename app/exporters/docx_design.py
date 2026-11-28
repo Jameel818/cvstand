@@ -790,6 +790,39 @@ def page_ovals(ctx: Ctx, ovals: list) -> None:
                                               rel_v="page", z=z, in_cell=False)))
 
 
+def anchor_picture(r, *, x_pt: float, y_pt: float, name: str, w_pt: float | None = None,
+                   h_pt: float | None = None) -> None:
+    """Turn the inline picture of run `r` into one anchored to the PAGE at
+    (x_pt, y_pt), physical from the top-left, behind the text and behind table
+    cell fills (behindDoc) - where the PDF draws a positioned box under
+    another (modern-t14's photo under the orange panel). The extent is the
+    picture's own unless w_pt/h_pt are given."""
+    inline = r._r.find(".//" + qn("wp:inline"))
+    drawing = inline.getparent()
+    from .docx_dml import EMU, _next_id
+    ext = inline.find(qn("wp:extent"))
+    cx = int(round(w_pt * EMU)) if w_pt is not None else int(ext.get("cx"))
+    cy = int(round(h_pt * EMU)) if h_pt is not None else int(ext.get("cy"))
+    anchor = parse_xml(
+        '<wp:anchor xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" '
+        'distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251700000" '
+        'behindDoc="1" locked="1" layoutInCell="0" allowOverlap="1">'
+        '<wp:simplePos x="0" y="0"/>'
+        f'<wp:positionH relativeFrom="page"><wp:posOffset>{int(round(x_pt * EMU))}'
+        '</wp:posOffset></wp:positionH>'
+        f'<wp:positionV relativeFrom="page"><wp:posOffset>{int(round(y_pt * EMU))}'
+        '</wp:posOffset></wp:positionV>'
+        f'<wp:extent cx="{cx}" cy="{cy}"/>'
+        '<wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/>'
+        f'<wp:docPr id="{_next_id()}" name="{name}"/>'
+        '<wp:cNvGraphicFramePr><a:graphicFrameLocks '
+        'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>'
+        '</wp:cNvGraphicFramePr></wp:anchor>')
+    anchor.append(inline.find(qn("a:graphic")))
+    drawing.remove(inline)
+    drawing.append(anchor)
+
+
 def header_picture(ctx: Ctx, path, *, x_pt: float, y_pt: float, w_pt: float, h_pt: float,
                    name: str) -> None:
     """A picture on every page, anchored to the PAGE in the header, behind the
@@ -803,27 +836,7 @@ def header_picture(ctx: Ctx, path, *, x_pt: float, y_pt: float, w_pt: float, h_p
         para.paragraph_format.space_after = 0
         r = para.add_run()
         r.add_picture(str(path), width=Pt(w_pt), height=Pt(h_pt))
-        inline = r._r.find(".//" + qn("wp:inline"))
-        drawing = inline.getparent()
-        from .docx_dml import EMU, _next_id
-        anchor = parse_xml(
-            '<wp:anchor xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" '
-            'distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251700000" '
-            'behindDoc="1" locked="1" layoutInCell="0" allowOverlap="1">'
-            '<wp:simplePos x="0" y="0"/>'
-            f'<wp:positionH relativeFrom="page"><wp:posOffset>{int(round(x_pt * EMU))}'
-            '</wp:posOffset></wp:positionH>'
-            f'<wp:positionV relativeFrom="page"><wp:posOffset>{int(round(y_pt * EMU))}'
-            '</wp:posOffset></wp:positionV>'
-            f'<wp:extent cx="{int(round(w_pt * EMU))}" cy="{int(round(h_pt * EMU))}"/>'
-            '<wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/>'
-            f'<wp:docPr id="{_next_id()}" name="{name}"/>'
-            '<wp:cNvGraphicFramePr><a:graphicFrameLocks '
-            'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>'
-            '</wp:cNvGraphicFramePr></wp:anchor>')
-        anchor.append(inline.find(qn("a:graphic")))
-        drawing.remove(inline)
-        drawing.append(anchor)
+        anchor_picture(r, x_pt=x_pt, y_pt=y_pt, name=name, w_pt=w_pt, h_pt=h_pt)
 
 
 def vml_anchored(para, *, x_pt: float, y_pt: float, w_pt: float, h_pt: float, fill: str,

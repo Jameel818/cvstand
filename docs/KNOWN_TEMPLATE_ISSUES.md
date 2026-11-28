@@ -19,14 +19,11 @@ Sources: RESUME_HERE.md (feature/word-audit, word-pages and defects entries) and
 | # | Template | Language | Paper | PDF / Word | What is wrong | Source |
 |---|---|---|---|---|---|---|
 | 1 | modern-t5, modern-t8 | EN + AR | both | PDF letter vs Word letter | The PDF cover letter drops the side "Contact" heading that the CV shows. The Word letter keeps it, matching the CV header. **The owner must decide which is right**; then the other one is changed. | word-audit STATUS.md |
-| 2 | modern-t20 | AR | Letter | PDF vs Word (CV, photo CV) | The PDF squeezes the flex photo to a 6px strip. Word stops at 22px: a thinner picture saves no height, because its paragraph keeps a text line. | word-audit |
-| 3 | modern-t14 | EN + AR | both | Word | The photo is partly under the orange panel in the PDF. Word shows the visible part beside the panel (a documented simplification in `t14.py`). The panel edge differs by a few px in the Arabic letter. | word-audit |
 | 4 | modern-t18 | EN + AR | both | Word | The navy rail starts under the photo's white frame (334px), not beside it at 312px (a documented simplification in `t18.py`). | word-audit |
 | 5 | modern-t11 | EN + AR | both | PDF (letter) | The PDF cover letter keeps a stray accent dash from the hidden summary. Word does not draw it, and the quirk is not copied. | word-audit |
 | 6 | modern-t16 | EN + AR | both | PDF (letter) vs Word | With no photo, the PDF letter drops the empty photo placeholder; the Word letter keeps it. | word-audit |
 | 7 | modern-t8 | AR | both | PDF + Word (letter) | The Arabic letter body runs to the page edge, in the PDF as well as in Word. | word-audit |
 | 8 | modern-t8 | AR | both | Word | A 1px white hairline under the top strip. | word-audit |
-| 9 | all with a photo slot | EN + AR | both | PDF | A photo the user uploads never prints in the PDF: `set_content()` has no base URL, so `/uploads/...` does not load. The audit and the lock inline their test photo, so the lock does not show this. | word-audit; memory pdf-render-base-url |
 | 10 | all | EN + AR | both | Word | One page in Word for content much longer than the demo and sample CVs still depends on the page estimate. The reserves were measured on demo + sample only. | word-pages |
 | 11 | modern-t22, modern-t4 | EN | both | PDF text layer | The PDF's text layer glues words (t4's name and "Contact"), and t22's rail word is a picture in Word. Nothing is visible on the page; copy/paste and ATS text extraction are affected. | word-audit ACCEPTED |
 
@@ -39,4 +36,7 @@ is in `tests/test_word_audit_real.py` ACCEPTED.
 
 | Date | Branch | Template | Issue # | Lock updated with approval |
 |---|---|---|---|---|
-| | | | | |
+| 2026-11-28 | feature/photos | modern-t20 | 2 | Yes: "owner, 2026-11-27, photo consistency fixes". The photo is a fixed 160px everywhere (owner's choice of 4 options, 2026-11-28); the Arabic CV auto-fits. |
+| 2026-11-27 | feature/photos | modern-t14 | 3 | Yes, same note. In Word the photo lies under the orange panel (anchored to the page, behindDoc), at the PDF's place. |
+| 2026-11-27 | feature/photos | all 16 with a photo slot | 9 | No lock change: an uploaded photo is inlined for the PDF (`app/exporters/photo.py`); the lock's photos were already inline. |
+| 2026-11-27 | feature/photos | modern-t15 | (owner review) | Yes, same note. In Word the amber band runs behind the circle, as in the PDF (it stopped at the green column). |

@@ -180,7 +180,7 @@ def test_an_unrated_skill_has_no_graphic(key):
 V = "{urn:schemas-microsoft-com:vml}"
 
 
-def _fill_behind(run, side_fill: str | None) -> str:
+def _fill_behind(run, side_fill: str | None, column_fill: str | None = None) -> str:
     for a in run.iterancestors():
         if a.tag == f"{W}p":
             shd = a.find(f"{W}pPr/{W}shd")
@@ -197,7 +197,18 @@ def _fill_behind(run, side_fill: str | None) -> str:
                 return shd.get(f"{W}fill")
             if a.find(f"{W}tcPr/{W}vMerge") is not None and side_fill:
                 return side_fill
+    # no fill of its own: the side column drawn as a page shape, when the run
+    # is in the page table's FIRST cell (the side, in both directions)
+    tcs = [a for a in run.iterancestors() if a.tag == f"{W}tc"]
+    if column_fill and tcs and tcs[-1].getparent().find(f"{W}tc") is tcs[-1]:
+        return column_fill
     return "FFFFFF"
+
+
+#: Side columns drawn as a page shape, the side cell left unfilled: a cell
+#: fill is drawn over every shape behind the text, and modern-t15's amber band
+#: runs ACROSS its green column behind the photo (2026-11-27, feature/photos).
+PAGE_COLUMN_FILL = {"modern-t15": "1A3F22"}
 
 
 #: Colours a template's own PDF draws below 3:1, kept for fidelity: only for
@@ -216,7 +227,7 @@ def test_every_run_reads_on_its_fill(exports, key, lang):
         col = r.find(f"{W}rPr/{W}color")
         if not txt or col is None or set(txt) <= set("●○"):
             continue                 # the dots are the graphic, drawn as in the PDF
-        bg = _fill_behind(r, None)
+        bg = _fill_behind(r, None, PAGE_COLUMN_FILL.get(key))
         sz = r.find(f"{W}rPr/{W}sz")
         if (col.get(f"{W}val") in PDF_OWN_LOW_CONTRAST.get(key, ()) and sz is not None
                 and int(sz.get(f"{W}val")) >= 36 and contrast(col.get(f"{W}val"), bg) >= 2.8):

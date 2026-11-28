@@ -20,7 +20,11 @@
         blocks (the reference has only References there).
      5. `.tpl` is a plain flex two-column; sidebar gap 26->18 and body gap
         22->16 to seat the shared sample. Rail-dot offset trimmed so the nodes
-        do not cross the page edge. #}
+        do not cross the page edge.
+     6. The portrait is a FIXED 160px (flex-shrink:0), the same in English and
+        Arabic, Letter and A4, CV and letter, PDF and Word (owner, 2026-11-28).
+        It used to be 214px and shrink with the column - down to nothing on the
+        Arabic Letter CV. A full column now auto-fits instead. #}
 {% import "_macros.j2" as m %}
 {% set SH = "font-size:21px; font-weight:400; color:#1B1717; letter-spacing:3px; margin-bottom:12px;" %}
 {% set KICK = "font-size:9.5px; color:#810100; letter-spacing:1.5px; font-weight:700;" %}
@@ -30,7 +34,7 @@
 <div class="tpl cv-sections-taj" style="box-sizing:border-box; width:850px; height:{{ page.h }}px; display:flex; background:#ffffff; font-family:Archivo,sans-serif;">
 
   <div style="width:322px; flex-shrink:0; background:#EDEBDD; padding:32px 30px; display:flex; flex-direction:column; gap:18px; box-sizing:border-box;">
-    <div class="cv-photo" style="width:100%; height:214px; background:#dcd9c8; border:1px solid #cfcbb6; overflow:hidden; display:flex; align-items:center; justify-content:center; text-align:center; font-size:11px; color:#6a6455; letter-spacing:1px;">
+    <div style="width:100%; height:160px; flex-shrink:0; background:#dcd9c8; border:1px solid #cfcbb6; overflow:hidden; display:flex; align-items:center; justify-content:center; text-align:center; font-size:11px; color:#6a6455; letter-spacing:1px;">
       {% if r.photo_url %}<img src="{{ r.photo_url }}" alt="" style="width:100%; height:100%; object-fit:cover; display:block;">{% else %}{{ t('PORTRAIT<br>PLACEHOLDER') }}{% endif %}
     </div>
 

@@ -1,3 +1,35 @@
+# RESUME HERE - 2026-11-28 feature/photos (from feature/download-lock 2aeccb7; pushed; NOT merged; main untouched)
+TASK: the photo has the SAME size, shape and position in preview, PDF and Word, CV + letter, EN + AR, A4 + Letter.
+UPLOADED PHOTO IN PDFs (KNOWN #9, all 16 photo templates): render_pdf -> app/exporters/photo.py inline_photo turns
+  /uploads/<name> into a data: URI (set_content has no base URL). Only /uploads/<secure name> inside UPLOADS_DIR or an
+  inline data:image/ may print; http:, file:, ../ print nothing. Word uses the same rule (photo_file). Lock-neutral:
+  fast lock test 0 differences after this step (the lock's photos are already data: URIs).
+AUDIT (new): tools/photo_audit.py stage WORK gen I/4 | raster | word I/4 | report | quick (guide §18). A REAL upload
+  (POST /api/photo) of a 4-quadrant JPEG; preview (app origin, letter pinned to the CV's fit) is the reference; 4px.
+  Before the fix: no PDF had the photo. After: 512/512 images match (C:\Users\User\cvstand-photo-audit\report.md).
+OWNER'S LIST vs MEASURED: t14 Word (photo beside the panel) REAL -> fixed. t20 squeezed REAL (AR Letter: 0px PDF, 22px
+  Word; EN Letter shrank too) -> fixed. t15: circle matched within 2px; the amber band stopped at the green column in
+  Word -> fixed. t7/t8 letters, t11 EN PDF, t18 AR Word: the photo WAS there with the lock's inline photo; it was the
+  upload bug (every PDF lost an uploaded photo).
+FIXES: modern-t14 Word: photo = page-anchored behindDoc picture (docx_design.anchor_picture) at the PDF's 420,35
+  336x290, in the paragraph AFTER the header table (an anchor in a table cell is placed from the cell: EN went off
+  the page). modern-t15 Word: side_fill=None (the green column is the page rect; a cell fill hid the band).
+  modern-t20: OWNER CHOSE (2026-11-28, of 4 options) a FIXED 160px photo (flex-shrink:0, no cv-photo mark) in HTML
+  and Word; the Arabic CV now auto-fits (Letter 0.85/0.9, A4 0.94/1) in PDF and Word alike; letters fit.
+LOCK: update modern-t14 / modern-t15 / modern-t20 (one call each) --approved "owner, 2026-11-27, photo consistency
+  fixes": t14 36 Word, t15 36 Word, t20 36 PDF + 36 Word downloads changed. Every other lock file byte-identical to
+  the pre-change snapshot. HTML goldens: modern-t20 only (5 files).
+TIER 2 FULL (staged, 1 Chromium, C:\Users\User\cvstand-stage-photos): tier1 0 differences; 912 PDFs, 1368 Word files
+  (own Word, none left running); compare: "every page of every download matches". CLEAN.
+TESTS: tests/test_photos.py (new, 57 incl. a real-upload browser check ~2.5 min); test_word_audit_docx (cv-photo test
+  replaced), test_docx_designs (contrast test knows t15's page-shape column), test_docx_run7_fixes (t20 AR fit).
+  Fast suite in 4 foreground chunks: 1552(+fixed 1)/1379/2363/1341 passed; 1 FAIL PRE-EXISTING (fails on 2aeccb7 too):
+  test_showcase_language::test_without_the_flag_the_route_still_renders_the_stored_resume. Word test files (20):
+  2270 passed, 52 skipped.
+REVIEW: Desktop\review-photos-2026-11-27 (index.html: before/after sheets, side-by-side for t14/t15/t20, audit report).
+LEFT ON DISK (safe to delete): C:\Users\User\cvstand-photo-audit*, C:\Users\User\cvstand-photo-quick,
+  C:\Users\User\cvstand-stage-photos.
+
 # RESUME HERE - 2026-11-27 feature/download-lock (pushed; NOT merged; main untouched): deterministic PDF rasteriser
 OWNER DECISION (a), 2026-11-27: PDF page images rasterised by Playwright Chromium's PDF viewer, not tools/pdf_raster.ps1.
 ONE-TIME EXCEPTION approved by the owner ("rasteriser change only, no download content changed"): the locked PDF page

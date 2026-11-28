@@ -7,15 +7,17 @@ column: Anton heads over a grey hairline, education and experience on a thin
 timeline with white nodes (title, place + dates at the end, a justified
 paragraph), Recognition with a run-in Tools line. From modern/t14.j2.
 
-Simplified in Word (overlapping positioned boxes): the header is its own
-table - the orange panel a real cell, the photo beside it showing the part the
-panel does not cover (483-761px)."""
+In Word the header is its own table - the orange panel a real cell - and the
+photo is a picture anchored to the PAGE behind it, at the PDF's place and size
+(its 336x290 inside the 5px navy frame, 420px in, 35px down): the panel covers
+its start edge exactly as in the PDF. (Until 2026-11-27 the photo stood beside
+the panel, cut to the part the panel does not cover - KNOWN_TEMPLATE_ISSUES #3.)"""
 from __future__ import annotations
 
 from docx.shared import Pt
 
 from ..docx_design import (
-    page_h_px, px_pt, Box, Ctx, design, dots_shape, fmt_cell, fmt_p, fmt_table, page_rects, photo_run, pt,
+    anchor_picture, page_h_px, px_pt, Box, Ctx, design, dots_shape, fmt_cell, fmt_p, fmt_table, page_rects, photo_run, pt,
     row_height, run, tiny, tw, vmerge, vml_anchored, vml_oval,
 )
 from docx.oxml.ns import qn
@@ -25,6 +27,8 @@ from .common import Timeline, SidebarPage, Stack, block, date_range, joined, sin
 CREAM, NAVY, ORANGE, PHOTO = "F7F4EC", "0E2B53", "B93E12", "2A4570"
 INK, LVL, DOT_OFF, RULE = "2E2C28", "6F6A5E", "BEB9A6", "8A8A93"
 SIDE_PX, PANEL_W, HEAD_PX = 366, 483, 346
+# the photo frame: 346x300 at 415px in, 30px down, a 5px navy border (t14.j2)
+PHOTO_X, PHOTO_Y, PHOTO_W, PHOTO_H = 415 + 5, 30 + 5, 346 - 10, 300 - 10
 
 
 @design("modern-t14")
@@ -50,8 +54,6 @@ def build(ctx: Ctx) -> None:
     gap = pc.paragraphs[0]
     pp = pc.add_paragraph()
     fmt_p(ctx, pp, line=1.0)
-    photo_run(ctx, pp, size_px=761 - PANEL_W, height_px=300, shape="rect",
-              placeholder=PHOTO)
     panel = head.rows[1].cells[0]
     fmt_cell(ctx, panel, fill=ORANGE, pad=(0, 50, 0, 34))
     nb = Box(ctx, panel, 0, pad_top=22, pad_bottom=24)
@@ -87,6 +89,14 @@ def build(ctx: Ctx) -> None:
     ctx.after_lines.append(size_head)
     spacer = ctx.doc.add_paragraph()
     tiny(spacer)
+    # the photo under the panel, as the PDF: the frame's inside, anchored to
+    # the page behind the text and behind the panel's orange cell fill. In
+    # THIS paragraph, after the header table: an anchor inside a table cell
+    # is placed from the CELL whatever relativeFrom says (English: 483+420px,
+    # off the page - measured in real Word, 2026-11-27)
+    ph = photo_run(ctx, spacer, size_px=PHOTO_W, height_px=PHOTO_H, shape="rect", placeholder=PHOTO)
+    x = PHOTO_X if not ctx.rtl else 850 - PHOTO_X - PHOTO_W
+    anchor_picture(ph, x_pt=pt(x), y_pt=pt(PHOTO_Y), name="cvstand_photo")
 
     page = SidebarPage(ctx, SIDE_PX, side_fill=CREAM, side_pad=(14, 0, 24, 0),
                        main_pad_x=(44, 40), full_height_fill=False)

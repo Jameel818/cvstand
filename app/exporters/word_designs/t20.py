@@ -28,20 +28,10 @@ def build(ctx: Ctx) -> None:
     side = page.side
     W = SIDE_PX - 60
     p = side.p()
-    photo = photo_run(ctx, p, size_px=W, height_px=214, shape="rect", placeholder="DCD9C8",
-                      ring_px=1, ring="CFCBB6")
-    # flex-shrink in the PDF: a full column takes height from the photo block,
-    # down to nothing (overflow:hidden = min-height 0): with the column full it
-    # is a thin strip there; a 40px floor left a beige block in Word (run 7).
-    # Not below 22px: the picture's paragraph keeps its own text line (~16pt),
-    # so a thinner picture saves nothing and the estimate ran short (an empty
-    # page 2)
-    # reserve -2.5pt: at the default 4 the Word photo came out 9px shorter
-    # than the PDF's (A4 Arabic 99 vs 108, Letter English 164 vs 173 - the
-    # side column's estimate runs ~6.5pt long here; feature/word-audit,
-    # measured in real Word). The letter copies this frame (docx_letter
-    # _photo_like_cv), as the PDF letter keeps the CV's (letter.py, cv-photo)
-    page.shrink_side_photo(photo, min_px=22, reserve_pt=-2.5)
+    # a FIXED 160px, as the PDF (t20.j2 note 6, owner 2026-11-28): it used to
+    # shrink with the column (shrink_side_photo), to a 22px strip in Arabic
+    photo_run(ctx, p, size_px=W, height_px=160, shape="rect", placeholder="DCD9C8",
+              ring_px=1, ring="CFCBB6")
 
     heads = []
 

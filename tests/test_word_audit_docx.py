@@ -8,7 +8,7 @@ the code before that run (033c791).
     HEADERS     a header takes no room: no default header paragraph pushes a
                 full-bleed band off the paper's top (modern-t13: 17-21px)
     PHOTO       the photo's frame (extent and crop) is the same in the CV and
-                the cover letter (modern-t20), and in the PDF's letter
+                the cover letter, and in the PDF's letter (tests/test_photos.py)
     ATS RULES   section rules stop with their section (ats-t18), a div rule
                 keeps the gap above it and its own width (ats-t14, t10), a
                 box drawn by its borders is drawn (ats-t9)
@@ -152,17 +152,15 @@ def test_photo_frame_is_the_cvs_in_the_letter(key, lang, paper, tmp_path, monkey
     assert cv is not None and cv == letter, (key, lang, paper, cv, letter)
 
 
-def test_pdf_letter_keeps_a_shrinking_photos_column_in_place():
-    """modern-t20's photo SHRINKS with its column's content: the PDF letter
-    keeps that column hidden in place, so the photo is the CV's size."""
+def test_no_template_marks_a_shrinking_photo_any_more():
+    """modern-t20's photo used to SHRINK with its column (class="cv-photo",
+    its column kept hidden in place in the PDF letter). Since 2026-11-28 it is
+    a fixed 160px (owner): nothing shrinks, so nothing is marked - a mark left
+    behind would keep the letter's side column in place and overflow it.
+    (letter.py keeps the mechanism for a future shrinking photo; §8.16.)"""
     from app import letter as L
-    import lxml.html as LH
     for lang in ("en", "ar"):
-        tpl = LH.fromstring(L.document_html(_data(lang, "a4"), "modern-t20", for_pdf=True))
-        photo = next(e for e in tpl.iter() if "cv-photo" in (e.get("class") or ""))
-        col = photo.getparent()
-        hidden = [e for e in col.iter() if "visibility:hidden" in (e.get("style") or "").replace(" ", "")]
-        assert hidden, lang
+        assert "cv-photo" not in L.document_html(_data(lang, "a4"), "modern-t20", for_pdf=True)
 
 
 # ---------------------------------------------------------------- ATS RULES

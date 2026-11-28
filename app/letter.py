@@ -424,9 +424,9 @@ def letterhead_canvas(data: dict[str, Any], template_key: str,
                                 or any(a is name_col for a in body.iterancestors())):
         name_col = tpl           # the body is in the name's column: what follows the name may go
     keep_place = [x for x in (band, None if name_col is tpl else name_col) if x is not None]
-    # a photo that SHRINKS with its column's content (flex-shrink, modern-t20:
-    # 108px tall on the A4 Arabic CV, its full 214 once the side column was
-    # emptied) keeps the CV's frame: its column is hidden in place too. Marked
+    # a photo that SHRINKS with its column's content (flex-shrink; modern-t20
+    # until 2026-11-28, when it became a fixed 160px: no template uses this
+    # now) keeps the CV's frame: its column is hidden in place too. Marked
     # in the template (.cv-photo); a fixed-size photo needs no mark
     photo = next((e for e in tpl.iter() if isinstance(e.tag, str) and "cv-photo" in _classes(e)), None)
     if photo is not None:

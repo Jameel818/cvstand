@@ -22,7 +22,11 @@ def build(ctx: Ctx) -> None:
     sec = ctx.doc.sections[0]
     sec.top_margin = Pt(0.1)
     sec.bottom_margin = Pt(pt(30))
-    page = SidebarPage(ctx, SIDE_PX, side_fill=GREEN, side_pad=(40, 30, 30, 30),
+    # the column's green is the page rect below, not a cell fill: a cell fill
+    # is drawn over everything behind the text, and it cut the amber band off
+    # at the column's edge - the PDF's band runs across the page behind the
+    # photo (the circle looked set apart from it; 2026-11-27)
+    page = SidebarPage(ctx, SIDE_PX, side_fill=None, side_pad=(40, 30, 30, 30),
                        main_pad_x=(38, 40), full_height_fill=False)
     # the green column on every page; the amber band across page 1 (in front)
     page_rects(ctx, [(0, SIDE_PX + 1, 0, page_h_px(), GREEN)], [(0, 850, 74, 186, AMBER)])

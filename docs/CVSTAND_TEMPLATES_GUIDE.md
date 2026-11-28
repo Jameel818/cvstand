@@ -299,10 +299,12 @@ These are the techniques that worked in runs 4–14 and the defects / word-pages
 
 ### 8.16 The photo frame is identical in CV, letter and PDF ✅
 - Same size, shape, crop and position as the PDF, and **the same in the CV and the cover letter**.
-- A photo that **shrinks with its column** (flex-shrink, modern-t20) is a different size on every CV:
-  - **HTML:** mark it `class="cv-photo"`. `app/letter.py` keeps its column hidden in place, so the PDF letter's photo is the CV's size; it used to be full size in the letter.
-  - **Word:** the letter copies the CV's frame (`docx_letter._photo_like_cv`). `shrink_side_photo`'s reserve is measured per template in real Word.
-- A photo partly covered by another box (modern-t14's orange panel) is a documented simplification. Write it in the design's docstring.
+- **Give the photo a fixed size** (`flex-shrink:0`). The same size in EN and AR, on Letter and A4, in the CV and the letter. A photo that shrinks with its column gives every CV a different photo. modern-t20's shrank to nothing on the Arabic Letter CV, and since 2026-11-28 it is a fixed 160px (owner). A full column auto-fits instead.
+  - The old mechanism is still there for a shrinking photo. **HTML:** `class="cv-photo"`, and `app/letter.py` keeps its column hidden in place. **Word:** `docx_letter._photo_like_cv` and `shrink_side_photo`. No template uses it now; a leftover mark overflows the letter.
+- **A photo partly covered by another box is drawn under it in Word too.** For modern-t14's orange panel, `docx_design.anchor_picture` anchors the picture to the page, behindDoc, behind the panel's cell fill. Put that anchor in a paragraph **outside** any table. Word places an anchor inside a cell from the cell, whatever `relativeFrom` says: English t14's photo landed at 483+420px, off the page.
+- **A band across the side column and behind the photo:** draw the column as a page shape (`page_rects`) and leave the side cell unfilled (`side_fill=None`, modern-t15). A cell fill is drawn over every shape behind the text, so it cut the band off at the column.
+- **An uploaded photo prints because `render_pdf` inlines it** (`app/exporters/photo.py`). It is never a URL in the PDF. Only `/uploads/<name>` inside UPLOADS_DIR, or an inline `data:image/`, may print.
+- **Check:** `tools/photo_audit.py` (§18) and `tests/test_photos.py`.
 
 ### 8.17 The cover letter (Word) matches the PDF letter ✅
 - The PDF letter hides CV content in place in the band and in the name's column (`keep_place`). The Word letter does the same with `_blank`.
@@ -548,7 +550,7 @@ branch (non-interactive form) → git ls-remote → git status clean. Do NOT pus
 | 22 | Sidebar / card / divider stops short (often only in the letter) | Cell shading or cell border | Page-anchored shape to the foot, every page, CV and letter (§8.15) |
 | 23 | Band starts ~15–20px below the paper's top | A header part created by accident (default 14pt paragraph) | Check `is_linked_to_previous`; `tiny()` header paragraphs (§8.15) |
 | 24 | English Word CV spills to page 2 (PDF is 1 page) | Word page estimate runs short | Per-template reserve, measured by a real-Word sweep (§8.18) |
-| 25 | Photo a different size in the letter (or vs the PDF) | Flex-shrinking photo, letter re-laid out | `cv-photo` + `keep_place` (PDF), `_photo_like_cv` (Word) (§8.16) |
+| 25 | Photo a different size in the letter (or vs the PDF) | Flex-shrinking photo, letter re-laid out | A fixed photo size (§8.16); `tools/photo_audit.py` (§18) |
 | 26 | Section side bars join into one long bar (ATS) | Left/right borders run through paragraph spacing | Gap in an unbordered paragraph (§8.12) |
 | 27 | Rule hugs the line above / runs full width (ATS) | `tiny()` reset the gap; CSS width ignored | `tiny(before_px=...)`; keep the rule's width (§8.12) |
 | 28 | Top of a big name clipped in Word | Line spacing multiple < 1 | ≥ 1.0 (§8.12) |
@@ -627,6 +629,28 @@ each template's json (a scratch git worktree), and reports how many page sets ma
 **Contact sheets for approval:** `python tools/lock_downloads.py sheets [OUT] [--keys ...]`. It makes one PNG per
 template: rows = CV / language / paper, columns = preview | PDF | Word for the CV, the letter and CV + letter
 (default `Desktop\review-download-lock-<date>\`).
+
+## 18. The photo: one size, shape and place everywhere (feature/photos, 2026-11-27)
+
+**Rule:** the photo a user uploads has the same size, shape and position in the preview, the PDF and Word: CV, cover letter and CV + letter, EN and AR, Letter and A4. Check all 16 photo templates (`wa.PHOTO_KEYS`), not only the one you changed.
+
+**Uploaded photo in PDFs.** Until 2026-11-27 no PDF showed an uploaded photo. `set_content()` has no base URL, so `/uploads/x.jpg` loaded nothing. The lock and the word audit inline their own test photo, so they never showed this. Now `render_pdf` → `exporters/photo.inline_photo` turns the upload into a `data:` URI. The Word exporter uses the same path rule (`photo_file`).
+
+**The audit:** `tools/photo_audit.py` runs as foreground stages (`CVSTAND_LOCK_PDF_JOBS=1`):
+`stage WORK gen I/4` (preview PNGs, PDFs through `render_pdf`, .docx) → `raster` → `word I/4` (real Word, own process) → `report` (WORK/report.md; exit 1 on a miss). Each step is about 2-4 min.
+- **The upload:** a real one, through `POST /api/photo` into the run's own data dir. The photo is a 900×600 JPEG of four colour quadrants, so a squeezed, stretched or mirrored photo shows. A one-colour square cannot show that.
+- **The reference:** the builder's preview, served from the app's origin, with the letter pinned to the CV's fit as `builder.js` does.
+- **Tolerance:** 4px (850px units), fill ±0.04, quadrant order kept.
+- 2026-11-28: 512/512 images match.
+- `stage WORK quick`: the fast suite's subset (`tests/test_photos.py`, ~2.5 min).
+
+**Found and fixed (2026-11-27/28):**
+- the upload in every PDF;
+- modern-t14 Word: the photo was beside the panel, now under it as in the PDF;
+- modern-t15 Word: the amber band now runs behind the circle;
+- modern-t20: a fixed 160px photo (owner's choice). The Arabic CV now auto-fits (Letter 0.85/0.9, A4 0.94); PDF and Word agree.
+
+The owner's other reports (t7/t8 letters, t11 EN PDF, t18 AR Word) were the missing upload in PDFs. Their Word and inline-photo downloads already matched.
 
 ---
 

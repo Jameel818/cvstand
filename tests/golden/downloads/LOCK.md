@@ -40,14 +40,14 @@ PDF page images: Chromium PDF viewer (PDFium), zoom 104%, calibrated crop. Word 
 | modern-t11 | 2026-11-25 | 12d9908 | baseline: the word-audit approved state (feature/word-audit 12d9908), owner task 2026-11-25 |
 | modern-t12 | 2026-11-25 | 12d9908 | baseline: the word-audit approved state (feature/word-audit 12d9908), owner task 2026-11-25 |
 | modern-t13 | 2026-11-25 | 12d9908 | baseline: the word-audit approved state (feature/word-audit 12d9908), owner task 2026-11-25 |
-| modern-t14 | 2026-11-25 | 12d9908 | baseline: the word-audit approved state (feature/word-audit 12d9908), owner task 2026-11-25 |
-| modern-t15 | 2026-11-25 | 12d9908 | baseline: the word-audit approved state (feature/word-audit 12d9908), owner task 2026-11-25 |
+| modern-t14 | 2026-11-28 | 2aeccb7 + working tree | owner, 2026-11-27, photo consistency fixes |
+| modern-t15 | 2026-11-28 | 2aeccb7 + working tree | owner, 2026-11-27, photo consistency fixes |
 | modern-t16 | 2026-11-25 | 12d9908 | baseline: the word-audit approved state (feature/word-audit 12d9908), owner task 2026-11-25 |
 | modern-t17 | 2026-11-25 | 12d9908 | baseline: the word-audit approved state (feature/word-audit 12d9908), owner task 2026-11-25 |
 | modern-t18 | 2026-11-25 | 12d9908 | baseline: the word-audit approved state (feature/word-audit 12d9908), owner task 2026-11-25 |
 | modern-t19 | 2026-11-25 | 12d9908 | baseline: the word-audit approved state (feature/word-audit 12d9908), owner task 2026-11-25 |
 | modern-t2 | 2026-11-25 | 12d9908 | baseline: the word-audit approved state (feature/word-audit 12d9908), owner task 2026-11-25 |
-| modern-t20 | 2026-11-25 | 12d9908 | baseline: the word-audit approved state (feature/word-audit 12d9908), owner task 2026-11-25 |
+| modern-t20 | 2026-11-28 | 2aeccb7 + working tree | owner, 2026-11-27, photo consistency fixes |
 | modern-t21 | 2026-11-25 | 12d9908 | baseline: the word-audit approved state (feature/word-audit 12d9908), owner task 2026-11-25 |
 | modern-t22 | 2026-11-25 | 12d9908 | baseline: the word-audit approved state (feature/word-audit 12d9908), owner task 2026-11-25 |
 | modern-t23 | 2026-11-25 | 12d9908 | baseline: the word-audit approved state (feature/word-audit 12d9908), owner task 2026-11-25 |

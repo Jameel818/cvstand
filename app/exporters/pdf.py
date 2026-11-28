@@ -119,6 +119,11 @@ def render_pdf(data: dict, template_id: str, part: str = "cv") -> bytes:
     # and Chromium would silently fall back to a default face.
     if part not in ("cv", "letter", "both"):
         raise PdfExportError(f"unknown export part {part!r}")
+    # the uploaded photo the same way: /uploads/... would not load from
+    # about:blank either, and every photo template printed its empty slot
+    # (exporters/photo.py). A data: photo is kept as is (the lock's photos).
+    from .photo import inline_photo
+    data = inline_photo(data)
     # (html, or a function of the previous page's auto-fit; print it?)
     docs: list = [(document_html(data, template_id, for_pdf=True), part != "letter")]
     if part != "cv":

@@ -61,9 +61,13 @@ def test_default_demo_is_not_fitted(key, lang):
     rescaled. Exceptions: t16 Arabic's estimate runs 7pt long, it takes a gap
     step only, never type; t1 Arabic counts its side-gap squeeze as overflow
     since run 8 (its sections keep the PDF's spacing), a mild fit - Word
-    measured 6.6% strict, one page."""
+    measured 6.6% strict, one page. t20 Arabic: its photo is a fixed 160px
+    since 2026-11-28 (owner; it used to shrink to nothing), so its full side
+    column fits as the PDF does on Letter: (0.85, 0.9)."""
     doc, _ = docx_design.render(_data(lang), key, None)
-    if (key, lang) == ("modern-t16", "ar"):
+    if (key, lang) == ("modern-t20", "ar"):
+        assert doc.cvstand_fit == (0.85, 0.9)
+    elif (key, lang) == ("modern-t16", "ar"):
         assert doc.cvstand_fit is None or doc.cvstand_fit[1] == 1.0
     elif (key, lang) == ("modern-t1", "ar"):
         assert doc.cvstand_fit is None or (doc.cvstand_fit[0] >= 0.85
