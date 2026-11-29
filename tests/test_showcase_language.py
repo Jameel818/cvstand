@@ -107,13 +107,29 @@ def test_the_showcase_follows_the_interface_language(client, lang, expect_dir):
 
 
 def test_without_the_flag_the_route_still_renders_the_stored_resume(client):
-    """The builder's half of the contract. `data/resume.json` is English here
-    (the session's temp data dir seeds from the English sample), so an Arabic
-    interface must NOT change what the builder previews."""
-    client.set_cookie(COOKIE, "ar")
-    body = client.get("/preview?template_key=ats-t1").get_data(as_text=True)
-    assert 'dir="ltr"' in body
-    assert "Ashworth" in body
+    """The builder's half of the contract: an EXISTING English document stays
+    English under an Arabic interface.
+
+    The test stores that English document itself. It used to assume an earlier
+    test had already seeded `resume.json` in English; since `load_resume()`
+    seeds a MISSING file in the reader's language (d125c58, by design, see
+    tests/test_builder_seed_language.py), run first with an Arabic cookie it
+    got the Arabic sample and failed for a reason unrelated to this contract."""
+    from app.config import RESUME_PATH
+    from app.store import save_resume, seed_resume
+
+    previous = RESUME_PATH.read_text(encoding="utf-8") if RESUME_PATH.exists() else None
+    try:
+        save_resume(seed_resume("en"))
+        client.set_cookie(COOKIE, "ar")
+        body = client.get("/preview?template_key=ats-t1").get_data(as_text=True)
+        assert 'dir="ltr"' in body
+        assert "Ashworth" in body
+    finally:
+        if previous is None:
+            RESUME_PATH.unlink(missing_ok=True)
+        else:
+            RESUME_PATH.write_text(previous, encoding="utf-8")
 
 
 def test_an_arabic_document_read_in_english_still_shows_an_english_showcase(client):

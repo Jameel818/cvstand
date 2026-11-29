@@ -1,3 +1,15 @@
+<!-- CURRENT JOB -->
+CURRENT JOB (2026-11-29, feature/photos, base 38cc9c0) - DONE, pushed; main untouched
+GOAL: fix pre-existing showcase test; add Model levels + Handoff & compaction to CLAUDE.md; PreCompact hook.
+DONE: test fixed (test assumption: a missing resume.json now seeds in the reader's language since d125c58;
+  the test now stores its own English resume and restores the file). CLAUDE.md: "Model levels" and
+  "Handoff & compaction". Hook: .claude/settings.json -> tools/hooks/precompact.py -> .claude/handoff-log.md
+  (git-ignored; stdlib, always exits 0; owner approved the hook + settings 2026-11-29).
+NEXT: none for this job. Replace this block when the next job starts.
+DECISIONS: no product change; hook runs on manual AND auto compaction.
+OPEN: none.
+<!-- /CURRENT JOB -->
+
 # RESUME HERE - 2026-11-28 feature/photos (from feature/download-lock 2aeccb7; pushed; NOT merged; main untouched)
 TASK: the photo has the SAME size, shape and position in preview, PDF and Word, CV + letter, EN + AR, A4 + Letter.
 UPLOADED PHOTO IN PDFs (KNOWN #9, all 16 photo templates): render_pdf -> app/exporters/photo.py inline_photo turns

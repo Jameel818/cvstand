@@ -59,3 +59,36 @@ Approved downloads are locked. A change may only touch templates the task names.
 - Deliverable format is coded HTML that Claude Code can port to Jinja2.
 
 Typography feature spec: docs/CVSTAND_FONT_CONTROLS.md. Follow it for any font/weight/size work, and its §9 rules for any git push or merge.
+
+## Model levels
+
+- **OPUS** (critical/hard): planning big jobs; unknown causes; Word/PDF fidelity
+  investigations; changes to SHARED code used by many templates; the download
+  lock; payments; security; merging to main; any job a Sonnet attempt failed
+  or went in circles on.
+- **SONNET** (normal): known-cause fixes; copy/text and CSS changes; page
+  layout; docs and RESUME_HERE updates; running checks/tests and reporting.
+- Rule: **Known problem -> Sonnet. Unknown problem or high risk -> Opus.**
+- At the START of every task, state in one line which level it needs. If the
+  current model is not that level, tell the owner to switch with `/model`
+  BEFORE doing the work.
+- Token savers: short reports (max ~15 lines unless asked); quiet test output
+  (`-q`, failures/summary only); don't re-read files just read; suggest
+  `/clear` between unrelated jobs.
+
+## Handoff & compaction
+
+- `RESUME_HERE.md` is the handoff file. CLAUDE.md stays rules-only.
+- Keep a short **CURRENT JOB** block at the top of RESUME_HERE.md, between the
+  `<!-- CURRENT JOB -->` and `<!-- /CURRENT JOB -->` markers: goal, done, next
+  step, decisions made, open questions, branch/commit. Max ~25 lines. Update
+  it after EVERY finished step, and REPLACE it (don't append) as the job moves.
+- Warning signs: repeating yourself, re-reading the same files, contradicting
+  an earlier decision, losing track of the plan, a very long session. When you
+  see one, update CURRENT JOB first, then tell the owner to run `/compact`
+  (same job) or `/clear` (new job).
+- After any compaction, re-read CURRENT JOB before continuing.
+- A PreCompact hook (`.claude/settings.json` -> `tools/hooks/precompact.py`)
+  appends a timestamped snapshot (trigger, branch, HEAD, `git status --short`,
+  CURRENT JOB) to `.claude/handoff-log.md` (git-ignored), so even an automatic
+  compaction leaves a record.

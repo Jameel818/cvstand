@@ -60,3 +60,6 @@ data/resume.json
 # that includes app/static/fonts/ - every NEW font file there was silently
 # ignored. The shipped fonts were only tracked because they predate the rule.
 /Fonts/
+
+# PreCompact hook output (tools/hooks/precompact.py): local session record only.
+.claude/handoff-log.md
