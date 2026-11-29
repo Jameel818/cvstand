@@ -1,13 +1,15 @@
 <!-- CURRENT JOB -->
-CURRENT JOB (2026-11-29, feature/photos, base 38cc9c0) - DONE, pushed; main untouched
-GOAL: fix pre-existing showcase test; add Model levels + Handoff & compaction to CLAUDE.md; PreCompact hook.
-DONE: test fixed (test assumption: a missing resume.json now seeds in the reader's language since d125c58;
-  the test now stores its own English resume and restores the file). CLAUDE.md: "Model levels" and
-  "Handoff & compaction". Hook: .claude/settings.json -> tools/hooks/precompact.py -> .claude/handoff-log.md
-  (git-ignored; stdlib, always exits 0; owner approved the hook + settings 2026-11-29).
-NEXT: none for this job. Replace this block when the next job starts.
-DECISIONS: no product change; hook runs on manual AND auto compaction.
-OPEN: none.
+CURRENT JOB (2026-11-29, feature/cv-import from feature/photos 2234aba) - CV Import — Stage 1 plan done, waiting for owner approval
+GOAL: rule-based (no AI) CV import from PDF/DOCX/TXT/paste, EN+AR, pre-filling a NEW CV for review.
+PLAN (full: docs/CV_IMPORT_PLAN.md):
+  1. Reuse app/importer.py READ stage (already safe); fix gaps: binary-as-.txt accepted, no parse timeout, no CSRF/origin check, pages 30->6.
+  2. Pluggable Extractor: rules.py (headings EN/AR + regex contact/dates + RTL-PDF digit repair) default; existing Claude path stays behind its own flag.
+  3. Review screen + "Could not place this" box; verbatim_guard on both extractors.
+  4. Flag CVSTAND_CV_IMPORT default off; tests from demo_resume*.json fixtures (EN/AR, sidebar), full security set.
+  5. No template/exporter change -> download lock unaffected.
+DONE: investigation + feasibility (DOCX/TXT perfect; AR PDF letters OK, digit runs misplaced; sidebar = columns in sequence).
+NEXT: owner answers the open questions, then Stage 2 build.
+OPEN: "new CV" vs one-CV-per-language store; login required?; AI path keep/replace; CSRF app-wide?
 <!-- /CURRENT JOB -->
 
 # RESUME HERE - 2026-11-28 feature/photos (from feature/download-lock 2aeccb7; pushed; NOT merged; main untouched)
