@@ -44,3 +44,17 @@ E. Tests: unit per parser part; fixtures generated at test time from data/demo_r
    encrypted, scanned, corrupt, zip bomb, timeout, cross-origin).
 F. Touches importer/routes/builder.js/builder.html/css/labels/config only; no template or exporter
    -> download lock unaffected (hook still runs it).
+
+## Stage 2a — DONE 2026-11-30 (owner decisions of 2026-11-29)
+- Replace = confirm step + backup `cvstand:resume-backup:<lang>` (whole document, browser) + Restore + Undo.
+- Rules reader FREE (no sign-in, no pass): `LIMITS["import_free"]` 10/hour per client address (a session
+  cookie is free to drop, so per-session would be no limit). Claude reader: `CVSTAND_CV_IMPORT_AI` + key + pass.
+- CSRF now: same-origin check on /api/import + `SESSION_COOKIE_SAMESITE=Lax` (no third-party sign-in or
+  payment callback exists, so Lax breaks nothing; sign-up/in/out tested). Whole app = RESUME_HERE LAUNCH TO-DO.
+- Accuracy (tools/cv_import_accuracy.py; test floor 95% per fixture): 696/698 on OUR OWN exports, which the
+  rules were tuned on - real CVs will score lower; Stage 2b needs varied fictional samples.
+- NOT repairable (documented in app/cv_import/textfix.py): two Arabic text boxes glued with no known word at the
+  seam; the item order of a reversed "·" list in an Arabic PDF; a line with more than one number run; text
+  pypdf never returns (the Arabic ats-t1 PDF's contact line loses "دبي").
+- 2b (Sonnet): "Could not place this" box in the review UI (API already returns `could_not_place`); longer
+  heading/level/month lists; stat chips -> achievements; more fictional sample CVs in other layouts.

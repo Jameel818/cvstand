@@ -120,6 +120,7 @@ def test_replace_then_undo(page, deployed_server, lang):
     old_n = page.locator('[data-list="experience"] .entry').count()
     _read(page, lang)
     page.click("#import-replace")
+    page.click("#import-confirm-yes")              # Replace asks first (2026-11-29)
     R = IMPORTED[lang]
     expect(page.locator('[name="name"]')).to_have_value(R["name"])
     expect(page.frame_locator("#preview-frame").locator(".tpl")).to_contain_text(R["experience"][0]["company"])
@@ -192,3 +193,57 @@ def test_ctrl_z_in_the_paste_box_does_not_undo_the_cv(page, deployed_server):
     page.keyboard.press("Control+z")
     page.keyboard.press("Escape")
     expect(page.locator('[name="title"]')).to_have_value("Changed title")
+
+
+def _backup(page) -> dict | None:
+    raw = page.evaluate(
+        "localStorage.getItem('cvstand:resume-backup:' + document.documentElement.lang)")
+    return json.loads(raw) if raw else None
+
+
+@pytest.mark.parametrize("lang,ask", [("en", "This will replace your current CV"),
+                                      ("ar", "سيؤدي هذا إلى استبدال سيرتك الذاتية الحالية")])
+def test_replace_asks_first_and_back_changes_nothing(page, deployed_server, lang, ask):
+    _builder(page, deployed_server, lang)
+    old_name = page.input_value('[name="name"]')
+    _read(page, lang)
+    page.click("#import-replace")
+    expect(page.locator("#import-confirm")).to_be_visible()
+    expect(page.locator("#import-confirm")).to_contain_text(ask)
+    page.click("#import-confirm-back")
+    expect(page.locator("#import-review")).to_be_visible()
+    assert page.input_value('[name="name"]') == old_name and _backup(page) is None
+
+
+@pytest.mark.parametrize("lang", ["en", "ar"])
+def test_replace_backs_up_the_old_cv_and_restore_brings_it_back(page, deployed_server, lang):
+    _builder(page, deployed_server, lang)
+    old_name = page.input_value('[name="name"]')
+    old_n = page.locator('[data-list="experience"] .entry').count()
+    expect(page.locator("#import-restore-row")).to_be_hidden()
+    _read(page, lang)
+    page.click("#import-replace")
+    page.click("#import-confirm-yes")
+    R = IMPORTED[lang]
+    expect(page.locator('[name="name"]')).to_have_value(R["name"])
+    b = _backup(page)
+    assert b and b["resume"]["name"] == old_name and b["saved_at"]
+    # the notice offers Restore straight away
+    expect(page.locator("#import-restore-notice")).to_be_visible()
+    # ... and so does the import screen, after a reload too
+    _settled(page)
+    page.reload()
+    expect(page.locator('[name="name"]')).to_have_value(R["name"])
+    _enable(page)
+    page.click("#import-btn")
+    expect(page.locator("#import-restore-row")).to_be_visible()
+    page.click("#import-restore")
+    expect(page.locator("#import-dlg")).not_to_be_visible()
+    expect(page.locator('[name="name"]')).to_have_value(old_name)
+    expect(page.locator('[data-list="experience"] .entry')).to_have_count(old_n)
+    _settled(page)
+    assert _stored(page)["name"] == old_name
+    # restoring is itself undoable
+    page.click("#resume-form .form-intro")
+    page.keyboard.press("Control+z")
+    expect(page.locator('[name="name"]')).to_have_value(R["name"])

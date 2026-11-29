@@ -76,8 +76,11 @@ def ai(monkeypatch):
     """The server 'has a key' and the model is a fake. Nothing reads or sets
     an environment variable."""
     import app.routes as routes
+    from app import cv_import
     fake = FakeClient()
     monkeypatch.setattr(routes, "assist_configured", lambda: True)
+    # since 2026-11-29 the Claude reader has its own switch (CVSTAND_CV_IMPORT_AI)
+    monkeypatch.setattr(cv_import, "ai_enabled", lambda: True)
     monkeypatch.setattr(importer, "client", lambda: fake)
     return fake
 

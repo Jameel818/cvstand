@@ -162,6 +162,13 @@ LIMITS = {
     # Import my CV: parses an untrusted file AND costs money. A burst guard
     # only - the real ceiling is the per-day count in app/ai_quota.py.
     "import": RateLimit("import", _env_int("CVSTAND_LIMIT_IMPORT", 5), 60),
+    # The FREE rule-based import (2026-11-29): no account and no money, so the
+    # only thing it can cost is CPU on hostile files. 10 an hour per client
+    # is several full tries for a person whose CV reads badly the first time,
+    # and a short burst only (the "import" bucket above still caps a minute).
+    # Per client ADDRESS (client_key), not per session: a session cookie is
+    # free to drop, so a per-session count would be no limit at all.
+    "import_free": RateLimit("import_free", _env_int("CVSTAND_LIMIT_IMPORT_FREE", 10), 3600),
     # Sign-in. Not about machine cost at all — this one bounds GUESSES.
     # scrypt makes each attempt expensive for us as well as for an attacker,
     # so the bucket protects the box and the password equally. Deliberately

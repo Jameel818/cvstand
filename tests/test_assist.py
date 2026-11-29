@@ -552,8 +552,11 @@ def test_off_with_key_present_the_route_refuses_before_any_call(client, monkeypa
 @pytest.mark.parametrize("lang", ["en", "ar"])
 def test_off_with_key_present_the_builder_shows_no_assistant(client, monkeypatch, lang):
     """Nothing on the page offers it or calls it - while Import my CV, the
-    one thing the key is for, is offered."""
+    one thing the key is for, is offered (since 2026-11-29 together with its
+    own switch, CVSTAND_CV_IMPORT_AI: a key alone no longer turns it on)."""
+    from app import cv_import
     monkeypatch.setattr(assist, "ENABLED", False)
+    monkeypatch.setattr(cv_import, "ai_enabled", lambda: True)
     client.get(f"/lang/{lang}")
     page = client.get("/builder").get_data(as_text=True)
     js = client.get("/static/js/builder.js").get_data(as_text=True)

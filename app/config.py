@@ -114,6 +114,18 @@ SITE_INDEXABLE = _flag("CVSTAND_SITE_INDEXABLE", "0")
 PAYMENTS_LIVE = _flag("CVSTAND_PAYMENTS_LIVE", "0")
 
 
+# IMPORT MY CV (app/cv_import/). Two switches, both default OFF, read once at
+# start like the others:
+#   CVSTAND_CV_IMPORT     the rule-based reader: no AI, no key, no cost; free
+#                         for everyone (rate-limited per client, app/limits.py).
+#   CVSTAND_CV_IMPORT_AI  the Claude reader (app/importer.py): also needs a key,
+#                         and keeps the paid-pass gate. A key alone never
+#                         turns it on.
+# With both off the button says "Coming soon" and the route answers 503.
+CV_IMPORT = _flag("CVSTAND_CV_IMPORT", "0")
+CV_IMPORT_AI = _flag("CVSTAND_CV_IMPORT_AI", "0")
+
+
 # The shipped placeholder. `app/__init__.py` refuses to start a DEPLOYMENT
 # that still has it, because the session cookie now carries the signed-in
 # user and a known signing key forges accounts. Named rather than repeated as
@@ -127,3 +139,11 @@ class Config:
     PAYMENTS_LIVE = PAYMENTS_LIVE
     MAX_CONTENT_LENGTH = MAX_UPLOAD_BYTES
     JSON_SORT_KEYS = False
+    # The session cookie carries the signed-in user. Lax: a cross-site POST
+    # (a form on another site, a fetch from another origin) arrives WITHOUT
+    # it, so it cannot act as the user. Top-level GET links still carry it,
+    # so following a link to CVStand keeps you signed in. Every POST this
+    # app receives is same-site (its own forms and fetches); there is no
+    # third-party sign-in or payment callback that would need None.
+    # Flask's default is no SameSite attribute at all (2026-11-29).
+    SESSION_COOKIE_SAMESITE = "Lax"

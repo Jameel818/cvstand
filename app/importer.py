@@ -34,6 +34,8 @@ from __future__ import annotations
 import io
 import json
 import re
+import threading
+import time
 import unicodedata
 import zipfile
 from typing import Any
@@ -44,8 +46,12 @@ MODEL = "claude-haiku-5-5"
 MAX_FILE_BYTES = 5 * 1024 * 1024
 MAX_TEXT_CHARS = 30_000          # ~12 pages of CV; refused, never cut short
 MIN_TEXT_CHARS = 40              # below this a PDF is treated as having no text
-MAX_PDF_PAGES = 30
+# A CV is 1-3 pages; 6 leaves room for a long one and refuses a book
+# (owner's limit, 2026-11-29; it was 30).
+MAX_PDF_PAGES = 6
 MAX_DOCX_UNPACKED = 40 * 1024 * 1024
+# Reading a file gets this long, whichever reader follows (`read_with_deadline`).
+PARSE_SECONDS = 10.0
 MAX_TOKENS = 16_000
 
 # Haiku 5.5, prompts up to 100K tokens (docs/AI_ASSISTANT_PLAN.md §4).
@@ -70,39 +76,144 @@ class ImportUnavailable(RuntimeError):
 
 _PDF_MAGIC = b"%PDF-"
 _ZIP_MAGIC = b"PK\x03\x04"
+# Compound File (OLE2): old .doc, and ALSO a password-protected .docx (Word
+# wraps the encrypted package in one).
+_OLE_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+_RTF_MAGIC = b"{\\rtf"
+# Files that are never text, whatever their name says. Only signatures that
+# contain a byte no text file starts with ("BM", "MZ", "ID3" could begin a
+# real CV line, so they are left to the control-character check).
+_BINARY_MAGIC = (b"\x89PNG", b"\xff\xd8\xff", b"\x7fELF", b"Rar!", b"7z\xbc\xaf", b"\x1f\x8b",
+                 b"II*\x00", b"MM\x00*", b"\x00\x00\x01")
 _W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+
+_MSG_TYPE = "Please choose a PDF, a Word (.docx) or a text (.txt) file."
+_MSG_MACRO = "Word files with macros are not accepted. Save it as .docx first."
+
+
+def _utf16_sniff(blob: bytes) -> str | None:
+    """UTF-16 WITHOUT a byte-order mark: mostly-Latin or mostly-Arabic text
+    puts a zero (or one of a few high bytes) in every other position. Returns
+    the codec, or None."""
+    head = blob[:4096]
+    if len(head) < 16 or len(head) % 2:
+        head = head[: len(head) - (len(head) % 2)]
+    if len(head) < 16:
+        return None
+    even, odd = head[0::2], head[1::2]
+    zeros_even = even.count(0) / len(even)
+    zeros_odd = odd.count(0) / len(odd)
+    if zeros_odd > 0.3 and zeros_even < 0.02:
+        return "utf-16-le"
+    if zeros_even > 0.3 and zeros_odd < 0.02:
+        return "utf-16-be"
+    # Arabic: the high byte is 0x06 (U+0600-06FF) for letters, 0x00 for
+    # spaces and digits. Either way one column is almost all 0x00/0x06.
+    hi_odd = sum(1 for b in odd if b in (0, 6)) / len(odd)
+    hi_even = sum(1 for b in even if b in (0, 6)) / len(even)
+    if hi_odd > 0.9 and zeros_odd > 0.05 and hi_even < 0.5:
+        return "utf-16-le"
+    if hi_even > 0.9 and zeros_even > 0.05 and hi_odd < 0.5:
+        return "utf-16-be"
+    return None
 
 
 def kind_of(filename: str, blob: bytes) -> str:
     """"pdf" | "docx" | "txt" from the BYTES, cross-checked with the name.
-    A renamed file is refused rather than guessed at."""
+    A renamed file is refused rather than guessed at. Formats people DO
+    have (.doc, .rtf, .docm, a password-protected Word file) get their own
+    message saying what to do instead."""
     name = (filename or "").lower()
     ext = name.rsplit(".", 1)[-1] if "." in name else ""
+    if ext in ("docm", "dotm"):
+        raise CVImportError(_MSG_MACRO, 415, "macro")
+    if ext == "doc" or (blob.startswith(_OLE_MAGIC) and ext != "docx"):
+        raise CVImportError("Old Word files (.doc) are not accepted. Open it in Word and save it "
+                            "as .docx first.", 415, "doc")
+    if ext == "rtf" or blob.startswith(_RTF_MAGIC):
+        raise CVImportError("RTF files are not accepted. Save it as .docx or .txt first.",
+                            415, "rtf")
+    if blob.startswith(_OLE_MAGIC):            # named .docx, packed like a protected file
+        raise CVImportError("This Word file is password-protected. Save a copy without the "
+                            "password and try again.", 422, "encrypted")
     if blob.startswith(_PDF_MAGIC):
         kind = "pdf"
     elif blob.startswith(_ZIP_MAGIC):
         kind = "docx"
-    elif b"\x00" not in blob[:4096] or blob[:2] in (b"\xff\xfe", b"\xfe\xff"):
+    elif blob[:2] in (b"\xff\xfe", b"\xfe\xff") or _utf16_sniff(blob):
+        kind = "txt"
+    elif b"\x00" not in blob[:4096] and not blob.startswith(_BINARY_MAGIC):
         kind = "txt"
     else:
         kind = "?"
-    if ext in ("docm", "dotm"):
-        raise CVImportError("Word files with macros are not accepted. Save it as .docx first.",
-                           415, "macro")
     if ext not in ("pdf", "docx", "txt") or kind != ext:
-        raise CVImportError("Please choose a PDF, a Word (.docx) or a text (.txt) file.",
-                           415, "type")
+        raise CVImportError(_MSG_TYPE, 415, "type")
     return kind
 
 
 def extract_text(filename: str, blob: bytes) -> str:
+    return read_upload(filename, blob)[1]
+
+
+def read_upload(filename: str, blob: bytes) -> tuple[str, str]:
+    """(kind, text) - the kind ("pdf" | "docx" | "txt") lets a reader undo
+    what that format does to text (right-to-left PDF lines, app/cv_import)."""
     if not blob:
         raise CVImportError("The file is empty.", 400, "empty")
     if len(blob) > MAX_FILE_BYTES:
         raise CVImportError("The file is larger than 5 MB.", 413, "size")
     kind = kind_of(filename, blob)
     text = {"pdf": _pdf_text, "docx": _docx_text, "txt": _txt_text}[kind](blob)
-    return check_text(text, scanned=kind == "pdf")
+    return kind, check_text(text, scanned=kind == "pdf")
+
+
+# ---- the time limit -------------------------------------------------------------
+#
+# Two layers. COOPERATIVE: the readers check a deadline between pages and
+# paragraphs, so an ordinary slow file stops itself. HARD: the read runs in a
+# worker thread the request waits on for PARSE_SECONDS; past that the user
+# gets an answer even if one pypdf call is stuck inside a page. A thread
+# cannot be killed, so a stuck one keeps its slot until it ends - at most
+# _PARSE_SLOTS of them at once, which is what stops a stream of hostile
+# files from piling up CPU.
+
+_PARSE_SLOTS = threading.BoundedSemaphore(2)
+_deadline = threading.local()
+
+
+def _check_deadline() -> None:
+    end = getattr(_deadline, "at", None)
+    if end is not None and time.monotonic() > end:
+        raise CVImportError("This file took too long to read. Try the Word file, or paste the "
+                            "text.", 422, "timeout")
+
+
+def read_with_deadline(fn, *args, seconds: float | None = None):
+    """fn(*args) in a worker thread, at most `seconds` (PARSE_SECONDS)."""
+    seconds = PARSE_SECONDS if seconds is None else seconds
+    if not _PARSE_SLOTS.acquire(timeout=seconds):
+        raise CVImportError("The reader is busy. Try again in a minute.", 503, "busy")
+    box: dict[str, Any] = {}
+
+    def work():
+        _deadline.at = time.monotonic() + seconds
+        try:
+            box["value"] = fn(*args)
+        except BaseException as exc:  # noqa: BLE001 - handed back to the request
+            box["error"] = exc
+        finally:
+            _deadline.at = None
+            _PARSE_SLOTS.release()
+
+    t = threading.Thread(target=work, name="cv-import-read", daemon=True)
+    t.start()
+    t.join(seconds + 0.5)
+    if t.is_alive():
+        raise CVImportError("This file took too long to read. Try the Word file, or paste the "
+                            "text.", 422, "timeout")
+    if "error" in box:
+        raise box["error"]
+    return box["value"]
 
 
 def check_text(text: str, *, scanned: bool = False) -> str:
@@ -118,8 +229,29 @@ def check_text(text: str, *, scanned: bool = False) -> str:
     return text
 
 
+_ARABIC = re.compile(r"[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]")
+
+
+def _unletterspace(line: str) -> str:
+    """"C R E AT I V E  L E A D" -> "CREATIVE LEAD". Templates letter-space
+    titles; a PDF then stores one letter per word. Words keep the WIDER gap
+    (two spaces or more) the PDF reader leaves between them; without one,
+    a case change ("C r e a t i v e L e a d") marks the word break. Arabic is
+    never letter-spaced (joined letters), so its lines are left alone."""
+    toks = line.split()
+    if len(toks) < 4 or _ARABIC.search(line) or not any(c.isalpha() for c in line):
+        return line
+    if sum(1 for t in toks if len(t) <= 2) / len(toks) < 0.75:
+        return line
+    words = re.split(r"\s{2,}", line.strip())
+    if len(words) > 1:
+        return " ".join(w.replace(" ", "") for w in words)
+    return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", line.replace(" ", "").strip())
+
+
 def _tidy(text: str) -> str:
     text = text.replace("\r\n", "\n").replace("\r", "\n").replace("\x00", "")
+    text = "\n".join(_unletterspace(ln) for ln in text.split("\n"))
     text = re.sub(r"[ \t\f\v]+", " ", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
@@ -132,11 +264,16 @@ def _pdf_text(blob: bytes) -> str:
     try:
         reader = PdfReader(io.BytesIO(blob), strict=False)
         if reader.is_encrypted and reader.decrypt("") == 0:
-            raise CVImportError("This PDF is password-protected.", 422, "encrypted")
+            raise CVImportError("This PDF is password-protected. Save a copy without the password "
+                               "and try again.", 422, "encrypted")
         if len(reader.pages) > MAX_PDF_PAGES:
             raise CVImportError(f"This PDF has more than {MAX_PDF_PAGES} pages - it does not "
                                "look like a CV.", 422, "pages")
-        text = "\n\n".join((p.extract_text() or "") for p in reader.pages)
+        parts = []
+        for p in reader.pages:
+            _check_deadline()
+            parts.append(p.extract_text() or "")
+        text = "\n\n".join(parts)
         # PDFs store Arabic as PRESENTATION FORMS (one code per joined glyph
         # shape, U+FB50-FEFF) and Latin ligatures as single codes ("ﬁ"). NFKC
         # folds them back to ordinary letters, so what reaches Claude - and
@@ -183,7 +320,9 @@ def _docx_text(blob: bytes) -> str:
         raise CVImportError("This Word file could not be read - it may be damaged.", 422,
                            "broken") from exc
     lines = []
-    for p in root.iter(f"{_W}p"):
+    for n, p in enumerate(root.iter(f"{_W}p")):
+        if n % 200 == 0:
+            _check_deadline()
         parts = []
         for el in p.iter(f"{_W}t", f"{_W}tab", f"{_W}br"):
             if el.tag == f"{_W}t":
@@ -195,15 +334,39 @@ def _docx_text(blob: bytes) -> str:
 
 
 def _txt_text(blob: bytes) -> str:
-    if blob[:2] in (b"\xff\xfe", b"\xfe\xff"):
-        return blob.decode("utf-16")
-    for enc in ("utf-8-sig", "cp1256"):          # Arabic Windows files are often cp1256
-        try:
-            return blob.decode(enc)
-        except UnicodeDecodeError:
-            continue
-    raise CVImportError("This text file's encoding is not recognised. Save it as UTF-8.",
-                       415, "encoding")
+    text = None
+    try:
+        if blob[:2] in (b"\xff\xfe", b"\xfe\xff"):
+            text = blob.decode("utf-16")
+        elif (codec := _utf16_sniff(blob)):
+            text = blob.decode(codec)
+    except UnicodeDecodeError:
+        text = None
+    if text is None:
+        # UTF-8 first (a BOM is dropped); then Windows-1256, the code page of
+        # older Arabic Windows files. cp1256 maps EVERY byte to something, so
+        # it can never fail: whatever it "decodes" is judged below instead.
+        for enc in ("utf-8-sig", "cp1256"):
+            try:
+                text = blob.decode(enc)
+                break
+            except UnicodeDecodeError:
+                continue
+    if text is None or _looks_binary(text):
+        raise CVImportError("This does not look like a text file. Choose the CV itself as a "
+                            "PDF, Word (.docx) or text (.txt) file.", 415, "binary")
+    return text
+
+
+def _looks_binary(text: str) -> bool:
+    """Real text has almost no control characters (tab, newline and form
+    feed aside); a binary file renamed .txt has many, whatever codec read it."""
+    sample = text[:20000]
+    if not sample:
+        return False
+    bad = sum(1 for c in sample if (unicodedata.category(c) == "Cc" and c not in "\t\n\r\f")
+              or c == "�")
+    return bad / len(sample) > 0.01
 
 
 # ---- 2. asking Claude ------------------------------------------------------------

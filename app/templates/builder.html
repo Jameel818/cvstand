@@ -153,7 +153,16 @@
     </label>
     <label class="import-paste-label" for="import-text">{{ t('…or paste the text of your CV') }}</label>
     <textarea id="import-text" rows="7" maxlength="30000"></textarea>
+    {% if import_mode == 'rules' %}
+    <p class="import-privacy">{{ t('Your file is read on our server to fill in your CV, then discarded. It is not stored or sent to anyone.') }}</p>
+    {% else %}
     <p class="import-privacy">{{ t('Your CV text is sent to Anthropic to read it; files are not stored.') }}</p>
+    {% endif %}
+    {# Shown by builder.js only when this browser holds the CV that the last
+       "Replace my CV" replaced (cvstand:resume-backup:<lang>). #}
+    <p class="import-restore" id="import-restore-row" hidden>
+      <button type="button" class="btn btn-ghost btn-sm" id="import-restore">{{ t('Restore my CV from before the last import') }}</button>
+    </p>
     <p class="import-error" id="import-error" role="alert" hidden></p>
     <div class="import-actions">
       <button type="button" class="btn btn-ghost btn-sm" data-import="cancel">{{ t('Cancel') }}</button>
@@ -164,10 +173,21 @@
     <h3>{{ t('Check what was found') }}</h3>
     <p class="import-lead" id="import-summary"></p>
     <div class="import-fields" id="import-fields"></div>
+    <p class="import-error" id="import-review-error" role="alert" hidden></p>
     <div class="import-actions">
       <button type="button" class="btn btn-ghost btn-sm" data-import="cancel">{{ t('Cancel') }}</button>
       <button type="button" class="btn btn-sm" id="import-add">{{ t('Add to my CV') }}</button>
       <button type="button" class="btn btn-primary btn-sm" id="import-replace">{{ t('Replace my CV') }}</button>
+    </div>
+  </div>
+  {# Replace asks first (2026-11-29): it is the one choice here that removes
+     content. The old CV is copied to this browser before anything changes. #}
+  <div class="import-step" id="import-confirm" hidden>
+    <h3>{{ t('Replace your current CV?') }}</h3>
+    <p class="import-lead">{{ t('This will replace your current CV with the imported one. A copy of your current CV is kept in this browser first, so you can restore it; Undo (Ctrl+Z) also brings it back.') }}</p>
+    <div class="import-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="import-confirm-back">{{ t('Back') }}</button>
+      <button type="button" class="btn btn-primary btn-sm" id="import-confirm-yes">{{ t('Replace my CV') }}</button>
     </div>
   </div>
 </dialog>

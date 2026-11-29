@@ -27,6 +27,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+from urllib.parse import urlsplit
 
 from flask import (
     Blueprint,
@@ -63,7 +64,8 @@ from .assist import (
     has_ai_access,
 )
 from . import brand
-from .limits import RenderBusy, rate_limited, render_slot
+from .limits import LIMITS, RenderBusy, client_key, rate_limited, render_slot
+from . import cv_import
 from .labels import all_levels, levels_for, ui_catalogue, ui_t
 from .exporters import DocxExportError, PdfExportError, render_docx, render_pdf
 from .rendering import UnknownTemplate, canvas_html, document_html
@@ -267,9 +269,12 @@ def builder():
         # The cover letter: the demo letter a first tick fills in (the
         # DOCUMENT's language) and the schema's caps for the form's maxlength.
         letter={"demo": letter_mod.demo(doc_lang), "limits": letter_mod.limits()},
-        # Import my CV: its AI step runs only when the server has a key; the
-        # button says "Coming soon" otherwise. Never the key itself.
-        import_ready=assist_configured(),
+        # Import my CV: ready when the rule-based reader is switched on, or the
+        # Claude one is (switch + key); "Coming soon" otherwise. Never the key.
+        # `import_mode` picks the privacy line under the form.
+        import_ready=_import_mode() is not None or (cv_import.ai_enabled() and
+                                                    assist_configured()),
+        import_mode=_import_mode() or "ai",
         import_max_mb=importer.MAX_FILE_BYTES // (1024 * 1024),
     )
 
@@ -744,6 +749,50 @@ def _import_error(message: str, code: int, reason: str):
     return jsonify({"ok": False, "error": message, "reason": reason}), code
 
 
+def _same_origin_request() -> bool:
+    """Did this POST come from a CVStand page? (CSRF guard, 2026-11-29.)
+
+    Browsers send `Origin` on every cross-origin POST, and modern ones
+    `Sec-Fetch-Site` too, so a request from another site's page is caught by
+    either. A request with NEITHER header is not a browser acting for a
+    signed-in user (curl, the test client) and has nothing to forge. Only
+    the host is compared, not the scheme: behind Railway's proxy the app can
+    see http while the browser says https.
+    """
+    site = request.headers.get("Sec-Fetch-Site")
+    if site and site not in ("same-origin", "none"):
+        return False
+    host = (request.host or "").lower()
+    origin = request.headers.get("Origin")
+    if origin is not None:
+        return origin != "null" and urlsplit(origin).netloc.lower() == host
+    ref = request.headers.get("Referer")
+    if ref:
+        return urlsplit(ref).netloc.lower() == host
+    return True
+
+
+def _import_mode() -> str | None:
+    """"ai" | "rules" | None, and the error to give when None."""
+    ai_on = cv_import.ai_enabled() and assist_configured()
+    if ai_on and has_ai_access():
+        return "ai"
+    if cv_import.enabled():
+        return "rules"
+    return None
+
+
+def _rules_read(name: str | None, blob: bytes | None, text: str | None, lang: str) -> dict:
+    """Read + extract in ONE deadline (importer.read_with_deadline)."""
+    if blob is not None:
+        kind, text = importer.read_upload(name, blob)
+    else:
+        kind = "paste"
+    out = cv_import.run_rules(text, lang, kind)
+    out["_chars"], out["_kind"] = len(text), kind
+    return out
+
+
 @bp.post("/api/import")
 @rate_limited("import")
 def api_import():
@@ -752,23 +801,41 @@ def api_import():
     writes a résumé: the user chooses Replace / Add / Cancel in the browser,
     and what they keep goes through the ordinary validated path.
 
+    TWO READERS (app/cv_import): the rule-based one (CVSTAND_CV_IMPORT) is
+    free for everyone - no sign-in, no pass - and limited per client to
+    LIMITS["import_free"] an hour; the Claude one (CVSTAND_CV_IMPORT_AI plus a
+    key) keeps its pass, daily quota and monthly budget. Someone with a pass
+    gets Claude when it is on; everyone else gets the rules.
+
     The upload never touches the disk: werkzeug spools a multipart file over
     500 KB to a temporary FILE by default, so this request's file stream is
-    swapped for memory, read once, and dropped. Its text goes to Anthropic
-    only after every check below has passed. Nothing is logged but sizes and
-    counts (app/importer.py).
+    swapped for memory, read once, and dropped. Reading has a 10-second limit.
+    Nothing is logged but sizes, counts and the outcome.
     """
-    if not assist_configured():
+    if not _same_origin_request():
+        return _import_error("This request did not come from CVStand.", 403, "origin")
+    mode = _import_mode()
+    if mode is None:
+        if cv_import.ai_enabled() and assist_configured():
+            return _import_error("Import is part of the paid pass.", 402, "not_entitled")
         return _import_error("Import my CV is coming soon.", 503, "not_configured")
-    if not has_ai_access():
-        return _import_error("Import is part of the paid pass.", 402, "not_entitled")
-    try:
-        ai_quota.check_budget()
-    except ai_quota.BudgetReached:
-        return _import_error("The AI assistant is resting until next month.", 503, "budget")
+    if mode == "ai":
+        try:
+            ai_quota.check_budget()
+        except ai_quota.BudgetReached:
+            if not cv_import.enabled():
+                return _import_error("The AI assistant is resting until next month.", 503,
+                                     "budget")
+            mode = "rules"
+    if mode == "rules":
+        wait = LIMITS["import_free"].check(client_key())
+        if wait:
+            return _import_error("You have imported several CVs this hour. Try again later.",
+                                 429, "hour_limit")
 
     request.max_content_length = importer.MAX_FILE_BYTES + 256 * 1024
     request._get_file_stream = lambda *a, **k: io.BytesIO()   # never a temp file
+    name = blob = raw_text = None
     try:
         if request.mimetype == "multipart/form-data":
             f = request.files.get("file")
@@ -776,16 +843,32 @@ def api_import():
                 return _import_error("No file was chosen.", 400, "empty")
             blob, name = f.read(importer.MAX_FILE_BYTES + 1), f.filename
             f.close()
-            text = importer.extract_text(name, blob)
-            del blob
         else:
             body = request.get_json(silent=True) or {}
             raw = body.get("text")
-            text = importer.check_text(raw if isinstance(raw, str) else "")
+            raw_text = importer.check_text(raw if isinstance(raw, str) else "")
+        if mode == "rules":
+            out = importer.read_with_deadline(_rules_read, name, blob, raw_text,
+                                              i18n_mod.current_lang())
+        elif blob is not None:
+            text = importer.read_with_deadline(importer.extract_text, name, blob)
+        else:
+            text = raw_text
     except RequestEntityTooLarge:
         return _import_error("The file is larger than 5 MB.", 413, "size")
     except importer.CVImportError as exc:
+        current_app.logger.info("import: refused (%s), %d bytes", exc.code,
+                                len(blob) if blob else 0)
         return _import_error(str(exc), exc.status, exc.code)
+    finally:
+        del blob
+
+    if mode == "rules":
+        current_app.logger.info(
+            "import(rules): %s, %d chars -> %s, %d unplaced, %d dropped", out.pop("_kind"),
+            out.pop("_chars"), out["lang"], len(out["could_not_place"]), out["dropped"])
+        out.pop("stats", None)
+        return jsonify({"ok": True, "mode": "rules", **out})
 
     try:
         left = ai_quota.reserve("import")
@@ -813,8 +896,8 @@ def api_import():
     current_app.logger.info("import: %d chars -> %s, %d dropped, tokens in %s out %s",
                             len(text), lang, dropped, usage.get("input_tokens"),
                             usage.get("output_tokens"))
-    return jsonify({"ok": True, "resume": clean, "lang": lang, "dropped": dropped,
-                    "left_today": left})
+    return jsonify({"ok": True, "mode": "ai", "resume": clean, "lang": lang, "dropped": dropped,
+                    "could_not_place": [], "left_today": left})
 
 
 # ---------------------------------------------------------------- accounts

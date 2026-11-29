@@ -1,0 +1,208 @@
+"""The vocabulary the rule-based reader recognises: section headings, contact
+labels, dates, levels. Basic lists (Stage 2a); extend them here - nothing
+else in the package hard-codes a word.
+
+Every list is matched against `norm()` of a line, so write entries in plain
+lower case without diacritics, tatweel or trailing colons.
+"""
+from __future__ import annotations
+
+import re
+import unicodedata
+
+from ..labels import LANGUAGE_LEVELS, SKILL_LEVELS
+
+ARABIC = re.compile(r"[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]")
+ARABIC_LETTER = r"[ء-يٮ-ۓ]"
+_MARKS = re.compile(r"[ؐ-ًؚ-ٰٟۖ-ۭـ"
+                    r"​-‏‪-‮⁦-⁩﻿]")
+
+
+def norm(s: str) -> str:
+    """Heading/label form: NFKC, lower case, no Arabic diacritics or tatweel,
+    hamza-carrying alefs folded, '&' as 'and', edge punctuation dropped."""
+    s = unicodedata.normalize("NFKC", s).casefold()
+    s = _MARKS.sub("", s)
+    s = s.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ى", "ي").replace("ة", "ه")
+    s = s.replace("&", " and ").replace("＆", " and ")
+    s = re.sub(r"[\s ]+", " ", s)
+    return s.strip(" :：-–—|•·*_.,،؛;/\\()[]{}\"'").strip()
+
+
+def _n(words):
+    return {norm(w) for w in words}
+
+
+# ---- section headings -------------------------------------------------------------
+# key -> spellings. "achievements" and "other" are real sections whose lines go
+# to "Could not place this" (2a); they exist so their lines do not bleed into
+# the section above them.
+
+HEADINGS: dict[str, set[str]] = {
+    "summary": _n([
+        "summary", "professional summary", "profile", "profile summary", "professional profile",
+        "about", "about me", "objective", "career objective", "personal statement", "overview",
+        "الملخص", "ملخص", "الملخص المهني", "ملخص مهني", "نبذة", "نبذة عني", "نبذة مهنية",
+        "نبذه", "الملف الشخصي", "الهدف الوظيفي", "الهدف المهني", "التعريف", "عني",
+    ]),
+    "experience": _n([
+        "experience", "work experience", "professional experience", "employment",
+        "employment history", "work history", "career history", "relevant experience",
+        "experience and projects",
+        "الخبرة", "الخبرات", "الخبرة العملية", "الخبرات العملية", "الخبرة المهنية",
+        "الخبرات المهنية", "السجل الوظيفي", "الخبرات الوظيفية", "التاريخ الوظيفي", "الخبره",
+    ]),
+    "education": _n([
+        "education", "academic background", "education and training", "qualifications",
+        "academic qualifications", "education and certifications", "education and qualifications",
+        "التعليم", "المؤهلات", "المؤهلات العلمية", "المؤهل العلمي", "التعليم والشهادات",
+        "التحصيل العلمي", "الدراسة", "التعليم والتدريب",
+    ]),
+    "skills": _n([
+        "skills", "key skills", "core skills", "technical skills", "skills and expertise",
+        "competencies", "core competencies", "expertise", "areas of expertise", "strengths",
+        "المهارات", "المهارات الاساسية", "المهارات التقنية", "المهارات الفنية", "الكفاءات",
+        "الكفاءات الاساسية", "مجالات الخبرة", "المهارات والكفاءات",
+    ]),
+    "tools": _n([
+        "tools", "software", "tech stack", "technical stack", "toolkit", "technologies",
+        "tools and software", "tools and technologies", "programs",
+        "الادوات", "البرامج", "الحزمة التقنية", "التقنيات", "الادوات والبرامج", "البرمجيات",
+    ]),
+    "languages": _n([
+        "languages", "language", "language skills", "اللغات", "اللغة", "المهارات اللغوية",
+    ]),
+    "recognition": _n([
+        "awards", "honors", "honours", "awards and honors", "awards and honours",
+        "certifications", "certificates", "certifications and awards", "licenses",
+        "licenses and certifications", "courses", "training", "recognition",
+        "الجوائز", "الشهادات", "الشهادات والجوائز", "الجوائز والشهادات", "التكريمات",
+        "الشهادات المهنية", "الدورات", "الدورات التدريبية", "الشهادات والدورات",
+    ]),
+    "references": _n([
+        "references", "referees", "reference", "المراجع", "المعرفون", "المعرفين", "المزكون",
+        "التزكيات",
+    ]),
+    "contact": _n([
+        "contact", "contact details", "contact information", "contact info",
+        "personal information", "personal details", "personal info",
+        "التواصل", "معلومات التواصل", "بيانات التواصل", "معلومات الاتصال", "الاتصال",
+        "المعلومات الشخصية", "البيانات الشخصية",
+    ]),
+    "achievements": _n([
+        "achievements", "key achievements", "highlights", "key highlights", "accomplishments",
+        "ابرز الانجازات", "الانجازات", "اهم الانجازات",
+    ]),
+    "other": _n([
+        "interests", "hobbies", "hobbies and interests", "volunteering", "volunteer experience",
+        "projects", "publications", "memberships", "activities",
+        "الهوايات", "الاهتمامات", "العمل التطوعي", "التطوع", "المشاريع", "المنشورات", "العضويات",
+        "الانشطة",
+    ]),
+}
+
+HEADING_OF: dict[str, str] = {w: k for k, ws in HEADINGS.items() for w in ws}
+
+# ---- contact labels ----------------------------------------------------------------
+# A label line ("PHONE", "البريد الإلكتروني") names the value on the next line or
+# after a colon; the label itself is never content.
+
+CONTACT_LABELS: dict[str, str] = {}
+for _k, _ws in {
+    "phone": ["phone", "mobile", "tel", "telephone", "cell", "phone number", "mobile number",
+              "الهاتف", "هاتف", "الجوال", "جوال", "الموبايل", "رقم الهاتف", "رقم الجوال", "الهاتف المحمول"],
+    "email": ["email", "e-mail", "mail", "email address", "البريد الالكتروني", "البريد",
+              "الايميل", "بريد الكتروني"],
+    "site": ["website", "web", "portfolio", "site", "homepage", "الموقع الالكتروني",
+             "الموقع الشخصي", "معرض الاعمال"],
+    "address": ["location", "address", "city", "based in", "العنوان", "المدينة", "الموقع",
+                "مكان الاقامة", "الاقامة"],
+    "social": ["linkedin", "github", "behance", "dribbble", "twitter", "x", "لينكد ان", "لينكدان"],
+}.items():
+    for _w in _ws:
+        CONTACT_LABELS[norm(_w)] = _k
+
+# ---- template text that is not the person's ----------------------------------------
+# CVStand's own empty-photo box, in both languages (labels.py), split where the
+# template breaks the line.
+PLACEHOLDERS = _n(["portrait placeholder", "portrait", "placeholder", "صورة شخصية", "صورة",
+                   "شخصية", "photo", "your photo"])
+
+# ---- dates ---------------------------------------------------------------------------
+
+_EN_MONTHS = ("january|february|march|april|may|june|july|august|september|october|november|"
+              "december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec")
+# Two Arabic month sets: Egypt/Gulf (يناير...) and Levant/Iraq (كانون الثاني...).
+_AR_MONTHS = ("يناير|فبراير|مارس|ابريل|أبريل|إبريل|مايو|يونيو|يونيه|يوليو|يوليه|اغسطس|أغسطس|"
+              "سبتمبر|اكتوبر|أكتوبر|نوفمبر|ديسمبر|"
+              "كانون الثاني|كانون الأول|كانون الاول|شباط|آذار|اذار|نيسان|أيار|ايار|حزيران|تموز|"
+              "آب|اب|أيلول|ايلول|تشرين الأول|تشرين الاول|تشرين الثاني")
+MONTH = rf"(?:{_EN_MONTHS}|{_AR_MONTHS})\.?"
+# Western and Arabic-Indic digits (Python's \d covers both; the year anchor
+# spells out the first two so "4123" is not a year).
+YEAR = r"(?:(?:19|20|١٩|٢٠|۱۹|۲۰)\d\d)(?!\d)"
+DATE = rf"(?:{MONTH}\s*,?\s*{YEAR}|\d{{1,2}}\s*[/.\-]\s*{YEAR}|{YEAR}\s*[/.\-]\s*\d{{1,2}}(?!\d)|{YEAR})"
+PRESENT = (r"(?:present|current|currently|now|today|to date|ongoing|"
+           r"حتى الآن|حتى الان|إلى الآن|الى الان|للآن|حاليا|حالياً|الآن|الان|مستمر)")
+_SEP = r"\s*(?:[–—\-~]|to|until|till|إلى|الى|حتى|ـ)\s*"
+RANGE = re.compile(rf"(?P<start>{DATE}){_SEP}(?P<end>{DATE}|{PRESENT})", re.I)
+SINGLE = re.compile(rf"(?P<date>{DATE})", re.I)
+YEAR_RE = re.compile(YEAR)
+
+# ---- contact values --------------------------------------------------------------------
+
+EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
+URL = re.compile(
+    r"(?:https?://|www\.)[^\s|,،;]+|"
+    r"\b[A-Za-z0-9][A-Za-z0-9\-]*(?:\.[A-Za-z0-9\-]+)*\.(?:com|net|org|io|dev|me|co|ai|app|info|"
+    r"biz|edu|gov|uk|ae|sa|eg|jo|qa|kw|om|bh|lb|ma|tn|dz|iq|sy|ps|ly|sd|ye|de|fr|ca|au|in|nl|"
+    r"es|it|tr|pk|link|page|site|design|studio|tech)\b(?:/[^\s|,،;]*)?", re.I)
+PHONE = re.compile(r"(?:\+|00)?\(?[\d٠-٩۰-۹](?:[\d٠-٩۰-۹ ().\-]{5,}[\d٠-٩۰-۹])")
+SOCIAL_SITES = {"linkedin": "LinkedIn", "github": "GitHub", "behance": "Behance",
+                "dribbble": "Dribbble", "twitter.com": "X", "x.com": "X",
+                "instagram": "Instagram", "gitlab": "GitLab", "medium.com": "Medium"}
+
+
+def is_phone(s: str) -> bool:
+    digits = sum(c.isdigit() for c in s)
+    if digits < 7 or digits > 16:
+        return False
+    return not RANGE.fullmatch(s.strip())
+
+
+# ---- levels ---------------------------------------------------------------------------
+# A level word the CV wrote -> CVStand's own word in the CV's language. Only
+# words that clearly ARE a level; anything else stays part of the name.
+
+def _lv(pairs):
+    return {norm(k): v for k, v in pairs}
+
+
+SKILL_LEVEL_WORDS = {
+    "en": _lv([("expert", 0), ("master", 0), ("advanced", 1), ("proficient", 2),
+               ("intermediate", 2), ("good", 2), ("foundational", 3), ("basic", 3),
+               ("beginner", 3), ("elementary", 3)]),
+    "ar": _lv([("خبير", 0), ("خبيرة", 0), ("متقدم", 1), ("متقدمة", 1), ("متمكن", 2),
+               ("متمكنة", 2), ("متوسط", 2), ("جيد", 2), ("اساسي", 3), ("مبتدئ", 3)]),
+}
+LANGUAGE_LEVEL_WORDS = {
+    "en": _lv([("native", 0), ("mother tongue", 0), ("native speaker", 0), ("bilingual", 0),
+               ("fluent", 1), ("professional", 1), ("advanced", 1), ("conversational", 2),
+               ("intermediate", 2), ("good", 2), ("basic", 3), ("beginner", 3),
+               ("elementary", 3)]),
+    "ar": _lv([("اللغة الأم", 0), ("لغة أم", 0), ("اللغة الام", 0), ("الأم", 0), ("بطلاقة", 1),
+               ("طلاقة", 1), ("ممتاز", 1), ("محادثة", 2), ("جيد", 2), ("متوسط", 2),
+               ("أساسي", 3), ("مبتدئ", 3)]),
+}
+
+
+def level_word(kind: str, index: int, lang: str) -> str:
+    table = SKILL_LEVELS if kind == "skill" else LANGUAGE_LEVELS
+    return table["ar" if lang == "ar" else "en"][index]
+
+
+# ---- degrees (to tell an education line from an award in a combined section) ----------
+DEGREE = re.compile(
+    r"\b(?:b\.?a|b\.?sc?|m\.?a|m\.?sc?|mba|ph\.?d|bachelor|master|masters|diploma|doctorate|"
+    r"associate|degree|bsc|msc|beng|meng|llb|llm|md|high school|a-levels?)\b|"
+    r"بكالوريوس|ماجستير|دكتوراه|دبلوم|ليسانس|الثانوية|شهادة الثانوية|إجازة في", re.I)

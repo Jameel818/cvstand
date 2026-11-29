@@ -1365,11 +1365,18 @@
     type: T("Please choose a PDF, a Word (.docx) or a text (.txt) file."),
     macro: T("Word files with macros are not accepted. Save it as .docx first."),
     scanned: T("This PDF has no readable text - it looks like a scan or a picture. Try the Word file, or paste the text."),
-    encrypted: T("This PDF is password-protected."),
+    encrypted: T("This file is password-protected. Save a copy without the password and try again."),
     broken: T("This file could not be read - it may be damaged."),
     long: T("This is longer than a CV. Paste the CV part only."),
     pages: T("This is longer than a CV. Paste the CV part only."),
     encoding: T("This text file's encoding is not recognised. Save it as UTF-8."),
+    doc: T("Old Word files (.doc) are not accepted. Open it in Word and save it as .docx first."),
+    rtf: T("RTF files are not accepted. Save it as .docx or .txt first."),
+    binary: T("This does not look like a text file. Choose the CV itself as a PDF, Word (.docx) or text (.txt) file."),
+    timeout: T("This file took too long to read. Try the Word file, or paste the text."),
+    busy: T("The reader is busy. Try again in a minute."),
+    origin: T("This request did not come from CVStand. Reload the page and try again."),
+    hour_limit: T("You have imported several CVs this hour. Try again later."),
     daily_limit: T("You have used today's imports. More tomorrow."),
     budget: T("The AI assistant is resting until next month."),
     not_configured: T("Import my CV is coming soon."),
@@ -1378,6 +1385,57 @@
   function importStep(which) {
     $("#import-pick").hidden = which !== "pick";
     $("#import-review").hidden = which !== "review";
+    $("#import-confirm").hidden = which !== "confirm";
+  }
+
+  /* THE BACKUP (2026-11-29). "Replace my CV" first copies the whole current
+     document (content AND design) to cvstand:resume-backup:<lang>, beside
+     the CV itself and in the same storage, so it survives a reload, a closed
+     tab and the end of the undo history. One copy: the CV as it was before
+     the LAST replace. Restoring is itself undoable. */
+  const BACKUP_KEY = "cvstand:resume-backup:" + STORE_LANG;
+  function readBackup() {
+    try {
+      const b = JSON.parse(readStored(BACKUP_KEY) || "null");
+      return b && b.resume && typeof b.resume === "object" ? b : null;
+    } catch (_) { return null; }
+  }
+  function syncRestoreRow() {
+    $("#import-restore-row").hidden = !readBackup();
+  }
+  function afterImportChange(message, withRestore) {
+    renderForm();
+    syncLetterUI();
+    clearTimeout(renderTimer);
+    doRender();
+    scheduleSave();
+    const box = $("#form-notice");
+    box.textContent = "";
+    const msg = document.createElement("span");
+    msg.textContent = message;
+    box.append(msg);
+    if (withRestore) {
+      const restore = document.createElement("button");
+      restore.type = "button";
+      restore.id = "import-restore-notice";
+      restore.textContent = T("Restore");
+      restore.addEventListener("click", restoreBackup);
+      box.append(restore);
+    }
+    const close = document.createElement("button");
+    close.type = "button";
+    close.textContent = T("Dismiss");
+    close.addEventListener("click", () => { box.hidden = true; });
+    box.append(close);
+    box.hidden = false;
+  }
+  function restoreBackup() {
+    const b = readBackup();
+    if (!b) return;
+    recordUndo();
+    data = JSON.parse(JSON.stringify(b.resume));
+    if (importDlg.open) importDlg.close();
+    afterImportChange(T("Your CV from before the import was restored. Undo (Ctrl+Z) takes you back to the imported one."), false);
   }
   function importError(msg) {
     const box = $("#import-error");
@@ -1396,6 +1454,7 @@
     importError(null);
     importBusy(false);
     importStep("pick");
+    syncRestoreRow();
     importDlg.showModal();
   });
   importDlg.addEventListener("click", (e) => {
@@ -1492,6 +1551,17 @@
   function applyImport(mode) {
     if (!imported) return;
     const R = JSON.parse(JSON.stringify(imported.resume));
+    if (mode === "replace") {
+      /* the backup is written BEFORE anything changes; if the browser
+         refuses to store it, nothing is replaced */
+      if (!writeStored(BACKUP_KEY, JSON.stringify({ saved_at: new Date().toISOString(), resume: data }))) {
+        const err = $("#import-review-error");
+        err.textContent = T("Your current CV could not be backed up in this browser, so it was not replaced. Use Add instead, or free some browser storage.");
+        err.hidden = false;
+        importStep("review");
+        return;
+      }
+    }
     recordUndo();
     if (mode === "replace") {
       /* The CV's CONTENT is replaced; its design is not: the template, the
@@ -1516,25 +1586,14 @@
     }
     importDlg.close();
     imported = null;
-    renderForm();
-    syncLetterUI();
-    clearTimeout(renderTimer);
-    doRender();
-    scheduleSave();
-    const box = $("#form-notice");
-    box.textContent = "";
-    const msg = document.createElement("span");
-    msg.textContent = mode === "replace"
-      ? T("Your CV was replaced with the imported one. Undo (Ctrl+Z) brings the old one back.")
-      : T("The imported details were added to your CV. Undo (Ctrl+Z) takes them out again.");
-    const close = document.createElement("button");
-    close.type = "button";
-    close.textContent = T("Dismiss");
-    close.addEventListener("click", () => { box.hidden = true; });
-    box.append(msg, close);
-    box.hidden = false;
+    afterImportChange(mode === "replace"
+      ? T("Your CV was replaced with the imported one. Your old CV was backed up: Restore brings it back, and so does Undo (Ctrl+Z).")
+      : T("The imported details were added to your CV. Undo (Ctrl+Z) takes them out again."), mode === "replace");
   }
-  $("#import-replace").addEventListener("click", () => applyImport("replace"));
+  $("#import-replace").addEventListener("click", () => { $("#import-review-error").hidden = true; importStep("confirm"); });
+  $("#import-confirm-back").addEventListener("click", () => importStep("review"));
+  $("#import-confirm-yes").addEventListener("click", () => applyImport("replace"));
+  $("#import-restore").addEventListener("click", restoreBackup);
   $("#import-add").addEventListener("click", () => applyImport("add"));
 
   /* ---------- boot ---------- */

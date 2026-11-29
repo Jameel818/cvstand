@@ -885,7 +885,6 @@ _UI_AR: dict[str, str] = {
         "لا تُقبل ملفات Word التي تحتوي على وحدات ماكرو. احفظه بصيغة ‎.docx أولاً.",
     "This PDF has no readable text - it looks like a scan or a picture. Try the Word file, or paste the text.":
         "لا يحتوي ملف PDF هذا على نص قابل للقراءة — يبدو صورة أو مستنداً ممسوحاً. جرّب ملف Word، أو الصق النص.",
-    "This PDF is password-protected.": "ملف PDF هذا محمي بكلمة مرور.",
     "This file could not be read - it may be damaged.": "تعذّرت قراءة هذا الملف — ربما يكون تالفاً.",
     "This is longer than a CV. Paste the CV part only.": "هذا أطول من سيرة ذاتية. الصق جزء السيرة الذاتية فقط.",
     "This text file's encoding is not recognised. Save it as UTF-8.":
@@ -895,10 +894,38 @@ _UI_AR: dict[str, str] = {
     "Import my CV is coming soon.": "استيراد السيرة الذاتية قريباً.",
     "The CV could not be read this time. Nothing in your CV changed - try again in a minute.":
         "تعذّرت قراءة السيرة الذاتية هذه المرة. لم يتغيّر شيء في سيرتك — حاول مرة أخرى بعد دقيقة.",
-    "Your CV was replaced with the imported one. Undo (Ctrl+Z) brings the old one back.":
-        "استُبدلت سيرتك الذاتية بالمستوردة. التراجع (Ctrl+Z) يعيد القديمة.",
     "The imported details were added to your CV. Undo (Ctrl+Z) takes them out again.":
         "أُضيفت التفاصيل المستوردة إلى سيرتك الذاتية. التراجع (Ctrl+Z) يزيلها.",
+    # Import my CV, rule-based reader + Replace safeguards (2026-11-29)
+    "Your file is read on our server to fill in your CV, then discarded. It is not stored or sent to anyone.":
+        "يُقرأ ملفك على خادمنا لملء سيرتك الذاتية ثم يُحذف. لا يُحفَظ ولا يُرسَل إلى أي جهة.",
+    "Restore my CV from before the last import": "استعد سيرتي الذاتية كما كانت قبل آخر استيراد",
+    "Replace your current CV?": "هل تريد استبدال سيرتك الذاتية الحالية؟",
+    "This will replace your current CV with the imported one. A copy of your current CV is kept in this browser first, so you can restore it; Undo (Ctrl+Z) also brings it back.":
+        "سيؤدي هذا إلى استبدال سيرتك الذاتية الحالية بالمستوردة. تُحفَظ نسخة من سيرتك الحالية في هذا المتصفح أولاً لتتمكن من استعادتها، كما يعيدها التراجع (Ctrl+Z).",
+    "Back": "رجوع",
+    "Restore": "استعادة",
+    "Your CV was replaced with the imported one. Your old CV was backed up: Restore brings it back, and so does Undo (Ctrl+Z).":
+        "استُبدلت سيرتك الذاتية بالمستوردة. حُفظت نسخة من سيرتك السابقة: زر الاستعادة يعيدها، وكذلك التراجع (Ctrl+Z).",
+    "Your CV from before the import was restored. Undo (Ctrl+Z) takes you back to the imported one.":
+        "استُعيدت سيرتك الذاتية كما كانت قبل الاستيراد. التراجع (Ctrl+Z) يعيدك إلى المستوردة.",
+    "Your current CV could not be backed up in this browser, so it was not replaced. Use Add instead, or free some browser storage.":
+        "تعذّر حفظ نسخة من سيرتك الحالية في هذا المتصفح، لذلك لم تُستبدل. استخدم الإضافة بدلاً من ذلك، أو أفرغ بعض مساحة تخزين المتصفح.",
+    "This file is password-protected. Save a copy without the password and try again.":
+        "هذا الملف محمي بكلمة مرور. احفظ نسخة منه بلا كلمة مرور ثم حاول مرة أخرى.",
+    "Old Word files (.doc) are not accepted. Open it in Word and save it as .docx first.":
+        "لا تُقبل ملفات Word القديمة ‏(.doc). افتحه في Word واحفظه بصيغة ‎.docx أولاً.",
+    "RTF files are not accepted. Save it as .docx or .txt first.":
+        "لا تُقبل ملفات RTF. احفظه بصيغة ‎.docx أو ‎.txt أولاً.",
+    "This does not look like a text file. Choose the CV itself as a PDF, Word (.docx) or text (.txt) file.":
+        "لا يبدو هذا ملفاً نصياً. اختر السيرة الذاتية نفسها بصيغة PDF أو Word ‏(.docx) أو ملف نصي (.txt).",
+    "This file took too long to read. Try the Word file, or paste the text.":
+        "استغرقت قراءة هذا الملف وقتاً طويلاً. جرّب ملف Word، أو الصق النص.",
+    "The reader is busy. Try again in a minute.": "القارئ مشغول. حاول مرة أخرى بعد دقيقة.",
+    "This request did not come from CVStand. Reload the page and try again.":
+        "لم يصدر هذا الطلب من CVStand. أعد تحميل الصفحة وحاول مرة أخرى.",
+    "You have imported several CVs this hour. Try again later.":
+        "استوردت عدة سير ذاتية خلال هذه الساعة. حاول مرة أخرى لاحقاً.",
     # font groups (registry.GROUP_LABEL)
     "Sans": "بلا زوائد",
     "Serif": "بزوائد",

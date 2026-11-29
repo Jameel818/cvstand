@@ -1,16 +1,26 @@
 <!-- CURRENT JOB -->
-CURRENT JOB (2026-11-29, feature/cv-import from feature/photos 2234aba) - CV Import — Stage 1 plan done, waiting for owner approval
-GOAL: rule-based (no AI) CV import from PDF/DOCX/TXT/paste, EN+AR, pre-filling a NEW CV for review.
-PLAN (full: docs/CV_IMPORT_PLAN.md):
-  1. Reuse app/importer.py READ stage (already safe); fix gaps: binary-as-.txt accepted, no parse timeout, no CSRF/origin check, pages 30->6.
-  2. Pluggable Extractor: rules.py (headings EN/AR + regex contact/dates + RTL-PDF digit repair) default; existing Claude path stays behind its own flag.
-  3. Review screen + "Could not place this" box; verbatim_guard on both extractors.
-  4. Flag CVSTAND_CV_IMPORT default off; tests from demo_resume*.json fixtures (EN/AR, sidebar), full security set.
-  5. No template/exporter change -> download lock unaffected.
-DONE: investigation + feasibility (DOCX/TXT perfect; AR PDF letters OK, digit runs misplaced; sidebar = columns in sequence).
-NEXT: owner answers the open questions, then Stage 2 build.
-OPEN: "new CV" vs one-CV-per-language store; login required?; AI path keep/replace; CSRF app-wide?
+CURRENT JOB (2026-11-30, feature/cv-import, base 57ff02c) - CV Import — Stage 2a done (committing)
+GOAL: rule-based (no-AI) importer core per docs/CV_IMPORT_PLAN.md + owner decisions 2026-11-29.
+DONE: app/cv_import/ (patterns, textfix, rules; Extractor interface, RulesExtractor default, ClaudeExtractor wrap);
+  importer read stage: .doc/.rtf/protected-docx messages, UTF-16 no BOM, binary .txt, 6 pages, 10 s deadline
+  (cooperative + worker thread, 2 slots), letter-spaced titles. Route: same-origin check, free rules path
+  (no sign-in/pass) 10/hour per IP (LIMITS import_free), Claude path behind CVSTAND_CV_IMPORT_AI (both default 0).
+  SESSION_COOKIE_SAMESITE=Lax. UI: Replace confirm step, backup cvstand:resume-backup:<lang>, Restore (dialog + notice).
+  Tests: tests/test_cv_import_rules.py (94), e2e import 17/17, fast suite 6716 passed. Accuracy 696/698 own fixtures.
+  Screenshots: Desktop/review-cv-import-2026-11-29 (before-* 4, after-* 10).
+NEXT: Stage 2b (Sonnet): "Could not place this" box in the review UI (API already returns could_not_place);
+  extend heading/level/month lists; map stat chips -> achievements; real-world CV samples (fictional) for accuracy.
+DECISIONS: importer.py stays the READ + AI module; rules accuracy is measured on OWN templates (tuned there).
+TRAP: never type Arabic ranges as literals in regex classes - bidi display reorders them; use \u escapes.
+OPEN: full-app CSRF before payments (LAUNCH TO-DO below).
 <!-- /CURRENT JOB -->
+
+## LAUNCH TO-DO (things that MUST happen before the named switch goes live)
+- CSRF, whole app - MUST be done before payments go live (CVSTAND_PAYMENTS_LIVE=1). Today (2026-11-30):
+  SESSION_COOKIE_SAMESITE=Lax (app/config.py) + a same-origin Origin/Referer/Sec-Fetch-Site check on
+  /api/import only (routes._same_origin_request). Still open: every other state-changing POST/PUT
+  (/api/resume, /api/photo, /api/template, /account/*, future payment routes) - apply the same check app-wide
+  (before_request) or CSRF tokens on forms. Owner decision 2026-11-29.
 
 # RESUME HERE - 2026-11-28 feature/photos (from feature/download-lock 2aeccb7; pushed; NOT merged; main untouched)
 TASK: the photo has the SAME size, shape and position in preview, PDF and Word, CV + letter, EN + AR, A4 + Letter.
