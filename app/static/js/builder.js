@@ -1497,7 +1497,7 @@
   });
 
   function importCount(R) {
-    return ["experience", "education", "skills", "tools", "languages", "recognition", "references"]
+    return ["achievements", "experience", "education", "skills", "tools", "languages", "recognition", "references"]
       .reduce((n, k) => n + (R[k] || []).length, 0) +
       ["name", "title", "summary"].filter((k) => R[k]).length +
       ["email", "phone", "address", "site"].filter((k) => R.contact && R.contact[k]).length;
@@ -1521,6 +1521,7 @@
       line(T("Professional summary"), R.summary)]);
     group(T("Contact"), [line(T("Email"), c.email), line(T("Phone"), c.phone), line(T("Location"), c.address),
       line(T("Website"), c.site)].concat((c.social || []).map((s) => line(s.label || T("Social link"), s.url))));
+    group(T("Stat chips"), [chips((R.achievements || []).map((a) => `${a.metric} ${a.label}`))]);
     group(T("Experience"), (R.experience || []).map((e) => entry(join(e.role, e.company), join(range(e.start, e.end), e.location), e.bullets)));
     group(T("Education"), (R.education || []).map((e) => entry(join(e.degree, e.school), join(range(e.start, e.end), e.gpa), e.bullets)));
     group(T("Skills"), [chips((R.skills || []).map((s) => (s.level ? `${s.name} — ${s.level}` : s.name)))]);
@@ -1543,11 +1544,26 @@
       if (j.dropped) summary += " " + T("%(n)s more were left out because they are not word for word in your CV.").replace("%(n)s", j.dropped);
     }
     $("#import-summary").textContent = summary;
+    const unplaced = (j.could_not_place || []).join("\n\n");
+    $("#import-unplaced-text").value = unplaced;
+    $("#import-copied").textContent = "";
+    $("#import-unplaced").hidden = !unplaced;
     $("#import-replace").disabled = $("#import-add").disabled = other || n === 0;
     importStep("review");
   }
 
-  const CV_LISTS = ["experience", "education", "skills", "tools", "languages", "recognition", "references"];
+  /* The clipboard API needs a secure context and permission; the old
+     select-and-copy still works where it is refused. "Copied" is said only
+     when one of the two really copied - otherwise the text stays selected. */
+  $("#import-unplaced-copy").addEventListener("click", async () => {
+    const box = $("#import-unplaced-text");
+    let ok = true;
+    try { await navigator.clipboard.writeText(box.value); }
+    catch (_) { box.focus(); box.select(); ok = document.execCommand("copy"); }
+    $("#import-copied").textContent = ok ? T("Copied") : T("Press Ctrl+C to copy the selected text.");
+  });
+
+  const CV_LISTS = ["achievements", "experience", "education", "skills", "tools", "languages", "recognition", "references"];
   function applyImport(mode) {
     if (!imported) return;
     const R = JSON.parse(JSON.stringify(imported.resume));
@@ -1565,12 +1581,12 @@
     recordUndo();
     if (mode === "replace") {
       /* The CV's CONTENT is replaced; its design is not: the template, the
-         fonts, the language, the photo and the cover letter stay. Stat chips
-         and the highlighted phrase belonged to the old text, so they go. */
+         fonts, the language, the photo and the cover letter stay. The
+         highlighted phrase belonged to the old text, so it goes; the stat
+         chips are the imported ones (none if that CV had none). */
       ["name", "title", "summary"].forEach((k) => { data[k] = R[k] || ""; });
       data.contact = R.contact || {};
       CV_LISTS.forEach((k) => { data[k] = R[k] || []; });
-      data.achievements = [];
       data.summary_highlight = "";
     } else {
       /* Add: fill what is empty, append every list - nothing is overwritten. */

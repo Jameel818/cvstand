@@ -336,7 +336,8 @@ def test_the_free_reader_needs_no_key_no_pass_and_no_sign_in(client, rules_on, d
     assert r.status_code == 200, j
     assert j["mode"] == "rules" and j["lang"] == "en"
     assert j["resume"]["name"] == "Wren Ashworth"
-    assert isinstance(j["could_not_place"], list) and j["could_not_place"]
+    assert isinstance(j["could_not_place"], list)
+    assert j["resume"]["achievements"] == F.demo("en")["achievements"][:4]   # chips (2b)
 
 
 def test_pasted_text_goes_through_the_same_reader(client, rules_on):
@@ -561,3 +562,161 @@ def test_the_session_cookie_is_samesite_lax_and_sign_up_and_in_still_work(client
     r = client.post("/account/sign-in", data={"email": "lax@example.com",
                                              "password": "a-long-enough-pass-9"})
     assert r.status_code in (302, 303) and "SameSite=Lax" in r.headers.get("Set-Cookie", "")
+
+
+# ---- 5. Stage 2b (2026-11-30): longer word lists, stat chips, other layouts -------------------
+
+@pytest.mark.parametrize("line,key", [
+    ("Work History", "experience"), ("Professional Experience", "experience"),
+    ("Employment", "experience"), ("PROFESSIONAL BACKGROUND", "experience"),
+    ("المسيرة المهنية", "experience"), ("الخبرات العملية", "experience"),
+    ("الخبرات السابقة", "experience"), ("Courses", "recognition"), ("الدورات", "recognition"),
+    ("Certificates", "recognition"), ("الشهادات", "recognition"),
+    ("الشهادات المعتمدة", "recognition"), ("الدورات والشهادات", "recognition"),
+    ("Volunteering", "other"), ("التطوع", "other"), ("الأعمال التطوعية", "other"),
+    ("Projects", "other"), ("المشاريع", "other"), ("Interests", "other"),
+    ("الاهتمامات", "other"), ("Executive Summary", "summary"), ("نبذة تعريفية", "summary"),
+    ("المؤهلات الأكاديمية", "education"), ("المؤهل الدراسي", "education"),
+    ("Skill Set", "skills"), ("القدرات والمهارات", "skills"), ("IT Skills", "tools"),
+    ("البرامج المستخدمة", "tools"), ("Languages Spoken", "languages"),
+    ("بيانات الاتصال", "contact"), ("=== WORK HISTORY ===", "experience"),
+    ("【 المهارات 】", "skills"), ("## Education", "education"),
+])
+def test_heading_variants(line, key):
+    assert R._heading(line)[0] == key
+
+
+@pytest.mark.parametrize("line,start,end,rest", [
+    ("من 2018 إلى حتى الآن", "2018", "حتى الآن", ""),
+    ("جانفي 2020 - الوقت الحالي", "جانفي 2020", "الوقت الحالي", ""),
+    ("Jan 2020 - till date", "Jan 2020", "till date", ""),
+    ("Nurse (2019 - 2021)", "2019", "2021", "Nurse"),
+])
+def test_dates_with_more_words(line, start, end, rest):
+    got = R._find_dates(line)
+    assert got[:2] == (start, end) and R._strip_edges(got[2]) == rest
+
+
+@pytest.mark.parametrize("item,kind,lang,name,level", [
+    ("French - Professional working proficiency", "language", "en", "French", "Fluent"),
+    ("German (Working proficiency)", "language", "en", "German", "Conversational"),
+    ("الإنجليزية: جيد جداً", "language", "ar", "الإنجليزية", "بطلاقة"),
+    ("Excel - Competent", "skill", "en", "Excel", "Proficient"),
+    ("Culturally Competent", "skill", "en", "Culturally Competent", ""),
+])
+def test_more_level_words(item, kind, lang, name, level):
+    assert R._level_split(item, kind, lang) == (name, level)
+
+
+@pytest.mark.parametrize("line,metric,label", [
+    ("15+ Years Experience", "15+", "Years Experience"),
+    ("40% Open Rate", "40%", "Open Rate"),
+    ("$250K Ad Budget Managed", "$250K", "Ad Budget Managed"),
+    ("2× Industry awards", "2×", "Industry awards"),
+    ("$3.2M — Production budget", "$3.2M", "Production budget"),
+    ("+٢٠٠ مشروع", "+٢٠٠", "مشروع"),
+    ("٣٥٪ نمو المبيعات", "٣٥٪", "نمو المبيعات"),
+    ("• +12 سنة خبرة", "+12", "سنة خبرة"),
+])
+def test_a_stat_line_is_a_chip(line, metric, label):
+    assert R._chip(line, marked_only=True) == {"metric": metric, "label": label}
+
+
+@pytest.mark.parametrize("line", [
+    "221 Cedar Street",                       # no mark: a house number, not a figure
+    "14 Designers led",                       # (a chip only inside Achievements)
+    "2019 - 2021", "2021 Award winner", "+1 555 0113 482",
+    "40% of the team moved to the new system.",      # a sentence
+    "15+ years building brand systems for large retail clients",   # too long
+    "5+ years 3 countries",                   # a second number
+])
+def test_these_header_lines_are_not_chips(line):
+    assert R._chip(line, marked_only=True) is None
+
+
+def test_chips_in_the_header_fill_achievements():
+    cv = ("Nia Boateng\nProject Lead\nnia@example.com\n15+ Years Experience\n"
+          "+٢٠٠ مشروع\n\nSUMMARY\nBuilds things.")
+    out = cv_import.run_rules(cv, "en", "paste")["resume"]
+    assert out["achievements"] == [{"metric": "15+", "label": "Years Experience"},
+                                   {"metric": "+٢٠٠", "label": "مشروع"}]
+    assert out["name"] == "Nia Boateng" and out["contact"]["address"] == ""
+
+
+def test_an_achievements_section_takes_one_and_two_line_chips_four_at_most():
+    cv = ("Nia Boateng\nnia@example.com\n\nKEY ACHIEVEMENTS\n14 Designers led\n4\n"
+          "Brand systems shipped\n$3.2M Budget\n2× Awards\n30% Faster delivery\n"
+          "Won the regional design prize for the second year.")
+    res = cv_import.run_rules(cv, "en", "paste")
+    assert [a["metric"] for a in res["resume"]["achievements"]] == ["14", "4", "$3.2M", "2×"]
+    assert res["resume"]["achievements"][1]["label"] == "Brand systems shipped"
+    left = "\n".join(res["could_not_place"])
+    assert "30% Faster delivery" in left and "regional design prize" in left
+
+
+def test_the_guard_drops_an_invented_chip_and_one_without_a_figure():
+    data = {"achievements": [{"metric": "99+", "label": ""},
+                             {"metric": "", "label": "Teams"},
+                             {"metric": "5+", "label": "Teams"}]}
+    clean, dropped = importer.verbatim_guard(data, "5+ Teams")
+    assert clean["achievements"] == [{"metric": "5+", "label": "Teams"}] and dropped == 1
+
+
+def test_dates_first_table_rows_make_entries():
+    cv = ("Ola Berg\nola@example.com\n\nEXPERIENCE\n2019 – Present\nSenior Clerk\n"
+          "Norvik Bank, Tessin\n• Closed the books.\n2015 – 2019\nClerk\nHalm & Co, Tessin\n"
+          "• Filed returns.")
+    exp = R.read(cv, "en", "docx")[0]["experience"]
+    assert [(e["role"], e["company"], e["location"], e["start"]) for e in exp] == [
+        ("Senior Clerk", "Norvik Bank", "Tessin", "2019"),
+        ("Clerk", "Halm & Co", "Tessin", "2015")]
+    assert [e["bullets"] for e in exp] == [["Closed the books."], ["Filed returns."]]
+
+
+def test_a_level_on_its_own_line_joins_the_row_above():
+    out = R.read("A B\na@example.com\nKEY SKILLS\nBudgeting\nExpert\nAudit\nAdvanced\n"
+                 "LANGUAGES\nSpanish\nBasic", "en", "docx")[0]
+    assert out["skills"] == [{"name": "Budgeting", "level": "Expert"},
+                             {"name": "Audit", "level": "Advanced"}]
+    assert out["languages"] == [{"name": "Spanish", "level": "Basic"}]
+
+
+@pytest.mark.parametrize("line,title,detail", [
+    ("Search Certification (2023)", "Search Certification", "2023"),
+    ("Life Support, Resuscitation Council, 2022", "Life Support", "Resuscitation Council, 2022"),
+])
+def test_an_award_line_is_split_at_its_year(line, title, detail):
+    assert R._recognition([line], []) == [{"title": title, "detail": detail}]
+
+
+def test_persian_lookalike_letters_from_arabic_pdfs_are_folded_back():
+    from app.cv_import.textfix import clean_lines
+    right = "المسيرة المهنية"
+    broken = right.replace("ي", "ی").replace("هن", "ھن")
+    assert broken != right
+    assert clean_lines(broken, "pdf") == [right]
+    assert clean_lines(broken, "docx") == [broken]                 # only PDF text
+    persian = broken + "\nگروه"                # real Persian: left alone
+    assert clean_lines(persian, "pdf")[0] == broken
+
+
+# THE HONEST NUMBER: fictional CVs in layouts that are not CVStand's (strict:
+# every field they print counts). Measured 2026-11-30: 39.3% with the Stage 2a
+# reader, 96.3% after 2b - but 2b's rules were fixed AGAINST these samples, so
+# a stranger's CV will score lower. 80% is the owner's line.
+SAMPLE_FLOOR = 0.80
+
+
+def test_accuracy_on_fictional_cvs_in_other_layouts():
+    ok_all = total_all = 0
+    samples = F.samples()
+    assert len(samples) >= 8
+    assert {n.rsplit(".", 1)[1] for _, n, _, _ in samples} == {"pdf", "docx", "txt"}
+    for key, name, blob, want in samples:
+        kind, text = importer.read_upload(name, blob)
+        got = cv_import.run_rules(text, want["lang"], kind)
+        ok, total, miss = F.score(want, got["resume"], text, strict=True)
+        assert got["lang"] == want["lang"], key
+        assert ok / total >= SAMPLE_FLOOR, (key, miss)
+        ok_all, total_all = ok_all + ok, total_all + total
+    assert ok_all / total_all >= SAMPLE_FLOOR

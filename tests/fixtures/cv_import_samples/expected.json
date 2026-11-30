@@ -1,0 +1,654 @@
+{
+ "en1": {
+  "name": "Tamsin Okafor",
+  "title": "Operations Manager",
+  "contact": {
+   "email": "tamsin.okafor@example.com",
+   "phone": "+1 555 0113 482",
+   "address": "Harrowgate Falls",
+   "site": ""
+  },
+  "summary": "Operations manager who turns messy warehouse floors into calm, measured ones. Twelve years across retail and cold-chain logistics.",
+  "experience": [
+   {
+    "role": "Operations Manager",
+    "company": "Veltrane Logistics",
+    "location": "Harrowgate Falls",
+    "start": "March 2020",
+    "end": "Present",
+    "bullets": [
+     "Cut order picking errors by a third in the first year.",
+     "Led a team of 28 across two shifts."
+    ]
+   },
+   {
+    "role": "Shift Supervisor",
+    "company": "Coldwell Foods",
+    "location": "Mapleton",
+    "start": "June 2015",
+    "end": "February 2020",
+    "bullets": [
+     "Introduced a handover checklist now used on every site.",
+     "Trained 14 new starters each season."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "BSc Supply Chain Management",
+    "school": "University of Westmere",
+    "start": "2011",
+    "end": "2014"
+   }
+  ],
+  "skills": [
+   {
+    "name": "Process Mapping",
+    "level": ""
+   },
+   {
+    "name": "Inventory Control",
+    "level": ""
+   },
+   {
+    "name": "Team Coaching",
+    "level": ""
+   },
+   {
+    "name": "Vendor Negotiation",
+    "level": ""
+   }
+  ],
+  "tools": [],
+  "languages": [
+   {
+    "name": "English",
+    "level": "Native"
+   },
+   {
+    "name": "French",
+    "level": "Conversational"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "Lean Practitioner Certificate",
+    "detail": "Institute of Operations, 2019"
+   }
+  ],
+  "achievements": [],
+  "references": []
+ },
+ "en2": {
+  "name": "Devlin Marsh",
+  "title": "Senior Accountant",
+  "contact": {
+   "email": "devlin.marsh@example.org",
+   "phone": "(555) 014-7730",
+   "address": "Port Ellery",
+   "site": ""
+  },
+  "summary": "Chartered accountant focused on clean month-end closes and plain-language reporting for non-finance leaders.",
+  "experience": [
+   {
+    "role": "Senior Accountant",
+    "company": "Brightwater Holdings",
+    "location": "Port Ellery",
+    "start": "2019",
+    "end": "Present",
+    "bullets": [
+     "Shortened month-end close from nine days to four.",
+     "Mentored three junior accountants."
+    ]
+   },
+   {
+    "role": "Accountant",
+    "company": "Sorrel & Pike",
+    "location": "Dunmore",
+    "start": "2015",
+    "end": "2019",
+    "bullets": [
+     "Prepared statutory accounts for forty small firms."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "BA Accounting and Finance",
+    "school": "Dunmore College",
+    "start": "2011",
+    "end": "2014"
+   }
+  ],
+  "skills": [
+   {
+    "name": "Financial Reporting",
+    "level": "Expert"
+   },
+   {
+    "name": "Budget Forecasting",
+    "level": "Advanced"
+   },
+   {
+    "name": "Audit Preparation",
+    "level": "Proficient"
+   }
+  ],
+  "tools": [
+   "Xero",
+   "SAP",
+   "Power BI"
+  ],
+  "languages": [
+   {
+    "name": "English",
+    "level": "Native"
+   },
+   {
+    "name": "Spanish",
+    "level": "Basic"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "Chartered Accountant",
+    "detail": "National Accounting Board, 2017"
+   }
+  ],
+  "achievements": [],
+  "references": []
+ },
+ "en3": {
+  "name": "Priyanka Vale",
+  "title": "Digital Marketing Specialist",
+  "contact": {
+   "email": "p.vale@example.net",
+   "phone": "555-0199-204",
+   "address": "Quillbrook",
+   "site": "priyankavale.example.com"
+  },
+  "summary": "Marketer who likes numbers as much as headlines. I plan, test and report campaigns for small consumer brands.",
+  "experience": [
+   {
+    "role": "Digital Marketing Specialist",
+    "company": "Lumen Orchard",
+    "location": "Quillbrook",
+    "start": "Jan 2022",
+    "end": "Present",
+    "bullets": [
+     "Grew newsletter sign-ups from 2,000 to 11,000.",
+     "Ran A/B tests on every paid campaign."
+    ]
+   },
+   {
+    "role": "Marketing Assistant",
+    "company": "Fernway Studio",
+    "location": "Quillbrook",
+    "start": "Sep 2019",
+    "end": "Dec 2021",
+    "bullets": [
+     "Scheduled social content for six clients."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "Diploma in Marketing",
+    "school": "Quillbrook Institute",
+    "start": "2017",
+    "end": "2019"
+   }
+  ],
+  "skills": [
+   {
+    "name": "SEO",
+    "level": "Advanced"
+   },
+   {
+    "name": "Email Marketing",
+    "level": "Expert"
+   },
+   {
+    "name": "Copywriting",
+    "level": "Proficient"
+   }
+  ],
+  "tools": [
+   "Google Analytics",
+   "Mailchimp",
+   "Canva"
+  ],
+  "languages": [
+   {
+    "name": "English",
+    "level": "Fluent"
+   },
+   {
+    "name": "Hindi",
+    "level": "Native"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "Google Ads Search Certification",
+    "detail": "2023"
+   }
+  ],
+  "achievements": [
+   {
+    "metric": "15+",
+    "label": "Brand Campaigns"
+   },
+   {
+    "metric": "40%",
+    "label": "Open Rate"
+   },
+   {
+    "metric": "$250K",
+    "label": "Ad Budget Managed"
+   }
+  ],
+  "references": []
+ },
+ "en4": {
+  "name": "Rowan Castellane",
+  "title": "Registered Nurse",
+  "contact": {
+   "email": "rowan.castellane@example.com",
+   "phone": "+44 5550 118822",
+   "address": "Ashby Cross",
+   "site": ""
+  },
+  "summary": "Ward nurse with a calm manner and a strong record in patient education and discharge planning.",
+  "experience": [
+   {
+    "role": "Charge Nurse",
+    "company": "St Aldric Hospital",
+    "location": "Ashby Cross",
+    "start": "2021",
+    "end": "Present",
+    "bullets": [
+     "Coordinate care for a 30-bed medical ward.",
+     "Reduced repeat admissions through discharge coaching."
+    ]
+   },
+   {
+    "role": "Staff Nurse",
+    "company": "Millbank Clinic",
+    "location": "Linden",
+    "start": "2017",
+    "end": "2021",
+    "bullets": [
+     "Ran the weekly diabetes education group."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "BSc Nursing",
+    "school": "Linden University",
+    "start": "2014",
+    "end": "2017"
+   }
+  ],
+  "skills": [
+   {
+    "name": "Patient Assessment",
+    "level": ""
+   },
+   {
+    "name": "Wound Care",
+    "level": ""
+   },
+   {
+    "name": "Care Planning",
+    "level": ""
+   },
+   {
+    "name": "Triage",
+    "level": ""
+   }
+  ],
+  "tools": [],
+  "languages": [
+   {
+    "name": "English",
+    "level": "Native"
+   },
+   {
+    "name": "Welsh",
+    "level": "Conversational"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "Advanced Life Support",
+    "detail": "Resuscitation Council, 2022"
+   }
+  ],
+  "achievements": [],
+  "references": []
+ },
+ "ar1": {
+  "name": "هالة منصور الزين",
+  "title": "مهندسة معمارية",
+  "contact": {
+   "email": "hala.alzein@example.com",
+   "phone": "+962 7 5550 1234",
+   "address": "إربد",
+   "site": ""
+  },
+  "summary": "مهندسة معمارية تهتم بالمباني التعليمية وتكاليف التشغيل المنخفضة، مع خبرة في إدارة المواقع.",
+  "experience": [
+   {
+    "role": "مهندسة معمارية أولى",
+    "company": "مكتب رواق للتصميم",
+    "location": "إربد",
+    "start": "2019",
+    "end": "حتى الآن",
+    "bullets": [
+     "قادت تصميم ثلاث مدارس حكومية.",
+     "خفّضت استهلاك الطاقة في المشاريع بنسبة الربع."
+    ]
+   },
+   {
+    "role": "مهندسة موقع",
+    "company": "شركة أعمدة للمقاولات",
+    "location": "الزرقاء",
+    "start": "2015",
+    "end": "2019",
+    "bullets": [
+     "أشرفت على تنفيذ مجمّع سكني من ستين وحدة."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "بكالوريوس هندسة العمارة",
+    "school": "جامعة الوادي",
+    "start": "2010",
+    "end": "2015"
+   }
+  ],
+  "skills": [
+   {
+    "name": "التصميم المستدام",
+    "level": "خبير"
+   },
+   {
+    "name": "إدارة المواقع",
+    "level": "متقدم"
+   },
+   {
+    "name": "إعداد جداول الكميات",
+    "level": "متمكن"
+   }
+  ],
+  "tools": [],
+  "languages": [
+   {
+    "name": "العربية",
+    "level": "اللغة الأم"
+   },
+   {
+    "name": "الإنجليزية",
+    "level": "بطلاقة"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "شهادة الأبنية الخضراء",
+    "detail": "المجلس الأهلي للبناء، 2021"
+   }
+  ],
+  "achievements": [
+   {
+    "metric": "+٢٠٠",
+    "label": "مشروع"
+   },
+   {
+    "metric": "+١٢",
+    "label": "سنة خبرة"
+   }
+  ],
+  "references": []
+ },
+ "ar2": {
+  "name": "طارق عبد الرحيم",
+  "title": "محلل بيانات",
+  "contact": {
+   "email": "tareq.ar@example.org",
+   "phone": "0555 018 2244",
+   "address": "الدمام",
+   "site": ""
+  },
+  "summary": "محلل بيانات يحوّل الأرقام المتفرقة إلى تقارير واضحة تساعد على القرار.",
+  "experience": [
+   {
+    "role": "محلل بيانات",
+    "company": "شركة منارة للتقنية",
+    "location": "الدمام",
+    "start": "يناير 2021",
+    "end": "حتى الآن",
+    "bullets": [
+     "بنى لوحة متابعة أسبوعية يستخدمها قسم المبيعات.",
+     "اختصر إعداد التقرير الشهري من يومين إلى ساعتين."
+    ]
+   },
+   {
+    "role": "محلل مبتدئ",
+    "company": "مؤسسة سنابل التجارية",
+    "location": "الخبر",
+    "start": "مارس 2018",
+    "end": "ديسمبر 2020",
+    "bullets": [
+     "نظّف بيانات العملاء ووحّد سجلاتها."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "بكالوريوس نظم المعلومات",
+    "school": "جامعة الساحل",
+    "start": "2013",
+    "end": "2017"
+   }
+  ],
+  "skills": [
+   {
+    "name": "تحليل البيانات",
+    "level": "خبير"
+   },
+   {
+    "name": "إعداد التقارير",
+    "level": "متقدم"
+   },
+   {
+    "name": "النمذجة الإحصائية",
+    "level": "متمكن"
+   }
+  ],
+  "tools": [
+   "Excel",
+   "SQL",
+   "Tableau"
+  ],
+  "languages": [
+   {
+    "name": "العربية",
+    "level": "اللغة الأم"
+   },
+   {
+    "name": "الإنجليزية",
+    "level": "محادثة"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "دورة تحليل البيانات المتقدمة",
+    "detail": "أكاديمية الأفق، 2022"
+   }
+  ],
+  "achievements": [],
+  "references": []
+ },
+ "ar3": {
+  "name": "ريم الحداد",
+  "title": "معلمة لغة عربية",
+  "contact": {
+   "email": "reem.haddad@example.com",
+   "phone": "+20 555 010 7788",
+   "address": "المنصورة",
+   "site": ""
+  },
+  "summary": "معلمة للمرحلة الإعدادية تعتمد القراءة الحرة ومسرحة الدروس لتقوية التعبير.",
+  "experience": [
+   {
+    "role": "معلمة أولى",
+    "company": "مدرسة النخيل الخاصة",
+    "location": "المنصورة",
+    "start": "2020",
+    "end": "حتى الآن",
+    "bullets": [
+     "أسست نادي القراءة الأسبوعي.",
+     "رفعت نسبة النجاح في مادة التعبير."
+    ]
+   },
+   {
+    "role": "معلمة",
+    "company": "مدرسة الجسر",
+    "location": "طنطا",
+    "start": "2016",
+    "end": "2020",
+    "bullets": [
+     "أعدت بنك أسئلة للصف الثالث الإعدادي."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "ليسانس اللغة العربية وآدابها",
+    "school": "جامعة الدلتا الأهلية",
+    "start": "2012",
+    "end": "2016"
+   }
+  ],
+  "skills": [
+   {
+    "name": "إدارة الصف",
+    "level": ""
+   },
+   {
+    "name": "تصميم الاختبارات",
+    "level": ""
+   },
+   {
+    "name": "التعلم النشط",
+    "level": ""
+   }
+  ],
+  "tools": [],
+  "languages": [
+   {
+    "name": "العربية",
+    "level": "اللغة الأم"
+   },
+   {
+    "name": "الفرنسية",
+    "level": "أساسي"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "دبلوم التعلم النشط",
+    "detail": "مركز المعرفة للتدريب، 2019"
+   }
+  ],
+  "achievements": [],
+  "references": []
+ },
+ "ar4": {
+  "name": "ماهر يوسف قاسم",
+  "title": "مدير مبيعات",
+  "contact": {
+   "email": "maher.qasem@example.net",
+   "phone": "+971 55 501 9090",
+   "address": "العين",
+   "site": ""
+  },
+  "summary": "مدير مبيعات بخبرة في بناء فرق صغيرة وتحقيق أهداف ربع سنوية واقعية.",
+  "experience": [
+   {
+    "role": "مدير مبيعات",
+    "company": "شركة الواحة للتوزيع",
+    "location": "العين",
+    "start": "2018",
+    "end": "حتى الآن",
+    "bullets": [
+     "رفع المبيعات السنوية بنسبة الثلث.",
+     "درّب فريقاً من تسعة مندوبين."
+    ]
+   },
+   {
+    "role": "مندوب مبيعات",
+    "company": "مؤسسة الرمال",
+    "location": "أبوظبي",
+    "start": "2014",
+    "end": "2018",
+    "bullets": [
+     "كسب أربعين عميلاً جديداً."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "بكالوريوس إدارة الأعمال",
+    "school": "كلية المدينة",
+    "start": "2009",
+    "end": "2013"
+   }
+  ],
+  "skills": [
+   {
+    "name": "التفاوض",
+    "level": "خبير"
+   },
+   {
+    "name": "إدارة العملاء",
+    "level": "متقدم"
+   },
+   {
+    "name": "التخطيط",
+    "level": "متمكن"
+   }
+  ],
+  "tools": [],
+  "languages": [
+   {
+    "name": "العربية",
+    "level": "اللغة الأم"
+   },
+   {
+    "name": "الإنجليزية",
+    "level": "بطلاقة"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "شهادة إدارة المبيعات",
+    "detail": "معهد التسويق الخليجي، 2020"
+   }
+  ],
+  "achievements": [
+   {
+    "metric": "+٩",
+    "label": "مندوبين"
+   },
+   {
+    "metric": "35%",
+    "label": "نمو المبيعات"
+   }
+  ],
+  "references": []
+ }
+}

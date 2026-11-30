@@ -1,17 +1,20 @@
 <!-- CURRENT JOB -->
-CURRENT JOB (2026-11-30, feature/cv-import, base 57ff02c) - CV Import — Stage 2a done (committing)
-GOAL: rule-based (no-AI) importer core per docs/CV_IMPORT_PLAN.md + owner decisions 2026-11-29.
-DONE: app/cv_import/ (patterns, textfix, rules; Extractor interface, RulesExtractor default, ClaudeExtractor wrap);
-  importer read stage: .doc/.rtf/protected-docx messages, UTF-16 no BOM, binary .txt, 6 pages, 10 s deadline
-  (cooperative + worker thread, 2 slots), letter-spaced titles. Route: same-origin check, free rules path
-  (no sign-in/pass) 10/hour per IP (LIMITS import_free), Claude path behind CVSTAND_CV_IMPORT_AI (both default 0).
-  SESSION_COOKIE_SAMESITE=Lax. UI: Replace confirm step, backup cvstand:resume-backup:<lang>, Restore (dialog + notice).
-  Tests: tests/test_cv_import_rules.py (94), e2e import 17/17, fast suite 6716 passed. Accuracy 696/698 own fixtures.
-  Screenshots: Desktop/review-cv-import-2026-11-29 (before-* 4, after-* 10).
-NEXT: Stage 2b (Sonnet): "Could not place this" box in the review UI (API already returns could_not_place);
-  extend heading/level/month lists; map stat chips -> achievements; real-world CV samples (fictional) for accuracy.
-DECISIONS: importer.py stays the READ + AI module; rules accuracy is measured on OWN templates (tuned there).
-TRAP: never type Arabic ranges as literals in regex classes - bidi display reorders them; use \u escapes.
+CURRENT JOB (2026-11-30, feature/cv-import, base b844653) - CV Import — Stage 2b done
+DONE: "Could not place this" box + Copy (EN/AR) in the review step; longer EN/AR heading, level, month
+lists; stat lines -> achievements (max 4; verbatim_guard keeps them; Replace takes the imported ones);
+small rules (framed headings, more bullets, dates-first tables, lone level line, Persian-form fold in
+Arabic PDFs). tests/fixtures/cv_import_samples/ (8 fictional; tools/make_cv_import_samples.py;
+`tools/cv_import_accuracy.py --samples`): Stage 2a reader 39.3% -> 96.3% (287/298; tuned ON them, a
+stranger's CV will score lower). Own exports still 696/698. Fast suite + import e2e 27/27 pass.
+Screenshots 2b-* in Desktop/review-cv-import-2026-11-29.
+PROXY (checked, no code change): client_key = remote_addr; ProxyFix only if CVSTAND_TRUSTED_PROXIES>0
+(DEPLOY.md says 1). Unset on Railway = ONE shared bucket for everyone (free import, auth, pdf...).
+Railway value NOT verified, nor whether 1 is the right hop count. Test: tests/test_limits.py.
+NEXT (owner, before turning import on): check the Railway variable. Then OPUS jobs: (a) log one real
+request's X-Forwarded-For to confirm hop count / X-Real-IP; (b) two-column layouts: name/title after
+the sidebar becomes 2 junk "languages" (header detection, core). Also open: Arabic PDF figure strips
+come out digit-reversed and glued; Arabic PDF phone loses "+".
+TRAP: never type Arabic ranges as literals in regex classes - use \u escapes.
 OPEN: full-app CSRF before payments (LAUNCH TO-DO below).
 <!-- /CURRENT JOB -->
 

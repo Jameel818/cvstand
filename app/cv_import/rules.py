@@ -15,7 +15,8 @@ HOW IT READS (each step one function, in this order):
 4. `_rescue_entries`: a two-column PDF can hand the Experience entries to the
    section printed beside them ("EXPERIENCE" then "REFERENCES" then the jobs).
    Dated entries found under the wrong heading go back to Experience.
-5. One parser per section. Each returns (items, lines it could not use), and
+5. One parser per section. Stat lines ("15+ Years Experience") in the header
+   or an Achievements section become `achievements` (four at most). Each returns (items, lines it could not use), and
    every unused line ends in `could_not_place` - nothing is dropped silently.
 
 It never invents: every value is a piece of a line of the CV. Level words
@@ -32,7 +33,9 @@ from typing import Any
 from . import patterns as P
 from .textfix import clean_lines
 
-_BULLET = re.compile(r"^\s*(?:[•●▪◦‣∙·\-–—*»>✓✔]|\d{1,2}[.)])\s+")
+# "->", "=>" and a lone "o" are what pasted Word bullets turn into.
+_BULLET = re.compile(r"^\s*(?:->|=>|o(?=\s)|[•●▪◦‣∙·\-–—*»>✓✔▸►▷➤➢→■□◆◇○❖✦★]|\d{1,2}[.)])\s+")
+_HEADING_FRAME = "=#~*_【】〔〕[]<>«»■◆▪● \t"      # "=== SKILLS ===", boxed headings
 _SPLIT_LIST = re.compile(r"\s*(?:[·•|،;]|,(?!\d))\s*")
 _SENT_END = re.compile(r"[.!?؟]$")
 
@@ -73,6 +76,7 @@ def _heading(line: str) -> tuple[str, str, str] | None:
     s = line.strip()
     if not s or len(s) > 70:
         return None
+    s = s.strip(_HEADING_FRAME) or s
     n = P.norm(s)
     if n in P.HEADING_OF and _words(n) <= 6:
         return P.HEADING_OF[n], s, ""
@@ -120,11 +124,18 @@ def _find_dates(line: str) -> tuple[str, str, str] | None:
     m = P.RANGE.search(line)
     if m:
         start, end = m.group("start").strip(), m.group("end").strip()
-        return start, end, (line[:m.start()] + " " + line[m.end():]).strip()
+        return start, end, _date_rest(line, m)
     m = P.SINGLE.search(line)
     if m:
-        return "", m.group("date").strip(), (line[:m.start()] + " " + line[m.end():]).strip()
+        return "", m.group("date").strip(), _date_rest(line, m)
     return None
+
+
+def _date_rest(line: str, m: re.Match) -> str:
+    """The line without its date: no empty brackets, no lone "from"."""
+    rest = (line[:m.start()] + " " + line[m.end():]).strip()
+    rest = re.sub(r"\(\s*\)|\[\s*\]", " ", rest).strip()
+    return "" if _strip_edges(rest).casefold() in ("from", "since", "من", "منذ") else rest
 
 
 def _split_parts(s: str) -> list[str]:
@@ -230,8 +241,9 @@ def _parse_header(region: list[str], out: dict, lang: str) -> list[str]:
             seen_contact = True
             # what is left of a "a@b | 555 | Portside | site" line is the place
             for part in _SPLIT_LIST.split(rest):
-                part = _strip_edges(part)
-                if not part:
+                part = re.sub(r"^[A-Za-z]\s*[:：]", "", part.strip())
+                part = _strip_edges(_strip_edges(part).strip("() "))
+                if len(part) < 2 or P.norm(part) in P.CONTACT_LABELS:
                     continue
                 if (pending in (None, "address")) and not c["address"] and _words(part) <= 5 \
                         and not re.search(r"\d", part):
@@ -275,6 +287,46 @@ def _name_title(names: list[str], out: dict, left: list[str]) -> None:
     if len(names) > 1:
         out["title"] = names[1]
     left += names[2:]
+
+
+# ---- stat chips ----------------------------------------------------------------------------
+
+def _chip(line: str, *, marked_only: bool) -> dict | None:
+    """{"metric", "label"} when `line` is a figure and a short caption.
+    Outside an Achievements section (`marked_only`) the figure must carry a
+    mark (+ % x $ K M), so a street number is never a stat."""
+    s = _unbullet(line) if _is_bullet(line) else line.strip()
+    m = P.CHIP.fullmatch(s)
+    if not m:
+        return None
+    metric, label = m.group("metric").strip(), _strip_edges(m.group("label"))
+    if marked_only and not P.CHIP_MARK.search(metric):
+        return None
+    if P.YEAR_RE.fullmatch(metric) or P.RANGE.search(s) or P.EMAIL.search(s) or P.URL.search(s):
+        return None
+    if not label or len(label) > 40 or _words(label) > 5 or _SENT_END.search(label) \
+            or re.search(r"\d", label):
+        return None
+    return {"metric": metric, "label": label}
+
+
+def _take_chips(lines: list[str], chips: list[dict], *, marked_only: bool) -> list[str]:
+    """Move up to MAX_CHIPS stat lines into `chips`; return the other lines.
+    In an Achievements section a figure may also sit ALONE above its caption."""
+    rest, i = [], 0
+    while i < len(lines):
+        chip, used = _chip(lines[i], marked_only=marked_only), 1
+        if not chip and not marked_only and i + 1 < len(lines) \
+                and P.CHIP_ALONE.fullmatch(lines[i].strip()):
+            chip, used = _chip(lines[i].strip() + " " + lines[i + 1].strip(),
+                               marked_only=False), 2
+        if chip and len(chips) < P.MAX_CHIPS:
+            chips.append(chip)
+            i += used
+            continue
+        rest.append(lines[i])
+        i += 1
+    return rest
 
 
 # ---- 4. entries printed under the wrong heading -------------------------------------------
@@ -329,6 +381,12 @@ def _entries(lines: list[str]) -> list[dict]:
     entries: list[dict] = []
     pending: list[str] = []
     want_second = False
+    # DATES FIRST (a Word table with the dates in the first column): when the
+    # section opens with a line that is only a date, each such line OPENS an
+    # entry and the short lines after it are its head.
+    first = next((x.strip() for x in lines if x.strip()), "")
+    d0 = _find_dates(first) if not _is_bullet(first) else None
+    dates_lead = bool(d0) and not _strip_edges(d0[2])
     for raw in lines:
         x = raw.strip()
         if not x:
@@ -337,7 +395,11 @@ def _entries(lines: list[str]) -> list[dict]:
         if d and _words(x) <= 16:
             start, end, rest = d
             rest = _strip_edges(rest)
-            if rest:
+            if dates_lead and not rest:
+                entries.append({"head": [], "start": start, "end": end, "body": [],
+                                "orphans": []})
+                want_second = False
+            elif rest:
                 entries.append({"head": [rest], "start": start, "end": end, "body": [],
                                 "orphans": pending})
                 pending = []
@@ -359,6 +421,10 @@ def _entries(lines: list[str]) -> list[dict]:
             pending.append(x)
             continue
         e = entries[-1]
+        if dates_lead and len(e["head"]) < 2 and not e["body"] and _words(x) <= 10 \
+                and not _is_bullet(x) and not _SENT_END.search(x):
+            e["head"].append(x)
+            continue
         if want_second and _words(x) <= 8 and not _is_bullet(x) and not _SENT_END.search(x):
             e["head"].append(x)
             want_second = False
@@ -459,7 +525,7 @@ def _level_split(item: str, kind: str, lang: str) -> tuple[str, str]:
                                                               lang)
     # English words that are often PART of a skill ("Visual Basic", "Good
     # Manufacturing Practice") count as a level only after a separator.
-    weak = {"basic", "good", "professional", "master"}
+    weak = {"basic", "good", "professional", "master", "competent", "novice"}
     # longest tail first: "اللغة الأم" before "الأم"
     for j in range(max(1, len(s) - 24), len(s)):
         tail, head = s[j:], s[:j]
@@ -499,7 +565,7 @@ def _skills(lines: list[str], lang: str, left: list[str]) -> list[dict]:
         items = _SPLIT_LIST.split(x) if _SPLIT_LIST.search(x) else [x]
         for it in items:
             it = _strip_edges(it)
-            if not it:
+            if not it or _lone_level(it, out, "skill", lang):
                 continue
             pct = None
             m = _PCT.match(it)
@@ -516,11 +582,23 @@ def _skills(lines: list[str], lang: str, left: list[str]) -> list[dict]:
     return out
 
 
+def _lone_level(item: str, rows: list[dict], kind: str, lang: str) -> bool:
+    """A line that is ONLY a level word (the second cell of a table row)
+    belongs to the row above it, if that one has no level yet."""
+    table = P.SKILL_LEVEL_WORDS if kind == "skill" else P.LANGUAGE_LEVEL_WORDS
+    n = P.norm(item)
+    for lg in ("en", "ar"):
+        if n in table[lg] and rows and not rows[-1]["level"]:
+            rows[-1]["level"] = P.level_word(kind, table[lg][n], lang)
+            return True
+    return False
+
+
 def _tools(lines: list[str], left: list[str]) -> list[str]:
     out = []
     for raw in lines:
         x = _unbullet(raw) if _is_bullet(raw) else raw.strip()
-        for it in _SPLIT_LIST.split(x):
+        for it in re.split(_SPLIT_LIST.pattern + r"|\s+/\s+", x):
             it = _strip_edges(it)
             if it and _words(it) <= 6:
                 out.append(it)
@@ -537,7 +615,7 @@ def _languages(lines: list[str], lang: str, left: list[str]) -> list[dict]:
             continue
         for it in (_SPLIT_LIST.split(x) if _SPLIT_LIST.search(x) else [x]):
             it = _strip_edges(it)
-            if not it:
+            if not it or _lone_level(it, out, "language", lang):
                 continue
             name, level = _level_split(it, "language", lang)
             if name and _words(name) <= 4:
@@ -553,7 +631,10 @@ def _recognition(lines: list[str], left: list[str]) -> list[dict]:
     out, i = [], 0
     while i < len(rows):
         x = rows[i]
-        m = re.match(r"^(.+?)\s+[—–\-|]\s+(.+)$", x)
+        m = (re.match(r"^(.+?)\s+[—–\-|]\s+(.+)$", x)
+             # "Title (2023)" and "Title, Issuer, 2022": the year marks the detail
+             or re.match(rf"^(.+?)\s*\(([^()]*{P.YEAR}[^()]*)\)$", x)
+             or re.match(rf"^([^,،]+)[,،]\s*([^,،]+[,،]\s*{P.YEAR})$", x))
         if m:
             out.append({"title": _strip_edges(m.group(1)), "detail": m.group(2).strip()})
             i += 1
@@ -617,6 +698,7 @@ def _references(lines: list[str], left: list[str]) -> list[dict]:
 def empty_fields() -> dict[str, Any]:
     return {"name": "", "title": "", "summary": "",
             "contact": {"email": "", "phone": "", "address": "", "site": "", "social": []},
+            "achievements": [],
             "experience": [], "education": [], "skills": [], "tools": [], "languages": [],
             "recognition": [], "references": []}
 
@@ -629,7 +711,8 @@ def read(text: str, lang: str = "en", source: str = "text") -> tuple[dict, list[
     _rescue_entries(secs)
     out = empty_fields()
     unplaced: list[str] = []
-    region = _header_region(secs)
+    region = _take_chips(_header_region(secs), out["achievements"], marked_only=True)
+    secs[0].lines = _take_chips(secs[0].lines, out["achievements"], marked_only=True)
     head_left = _parse_header(region, out, cv_lang)
     if head_left:
         unplaced.append("\n".join(head_left))
@@ -656,7 +739,10 @@ def read(text: str, lang: str = "en", source: str = "text") -> tuple[dict, list[
             out["recognition"] += _recognition(body, left)
         elif s.key == "references":
             out["references"] += _references(body, left)
-        else:                                     # achievements, other
+        elif s.key == "achievements":
+            left += _take_chips([x.strip() for x in body if x.strip()], out["achievements"],
+                                marked_only=False)
+        else:                                     # other
             left += [x.strip() for x in body if x.strip()]
         left = [x for x in left if x and x.strip()]
         if left:

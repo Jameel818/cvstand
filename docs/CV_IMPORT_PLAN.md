@@ -58,3 +58,11 @@ F. Touches importer/routes/builder.js/builder.html/css/labels/config only; no te
   pypdf never returns (the Arabic ats-t1 PDF's contact line loses "دبي").
 - 2b (Sonnet): "Could not place this" box in the review UI (API already returns `could_not_place`); longer
   heading/level/month lists; stat chips -> achievements; more fictional sample CVs in other layouts.
+
+## Stage 2b — DONE 2026-11-30
+- "Could not place this" box + Copy in the review step; longer EN/AR word lists; stat lines -> achievements.
+- Honest set: 8 fictional CVs in non-CVStand layouts (`tools/cv_import_accuracy.py --samples`, strict, test
+  floor 80%): 39.3% with the 2a reader -> 96.3% after 2b. The 2b rules were fixed against these samples, so
+  this is NOT a measure of unseen CVs. Wrong EXTRA entries are not scored (4 junk languages, see below).
+- Top misses: Arabic PDF figure strip (digit-reversed, glued); two-column name/title read as languages;
+  Arabic PDF bullets without a marker glued; Arabic PDF phone loses "+".

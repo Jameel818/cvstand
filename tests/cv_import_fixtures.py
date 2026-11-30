@@ -63,6 +63,21 @@ def as_text(d: dict, lang: str) -> str:
     return "\n".join(L)
 
 
+SAMPLES = ROOT / "tests" / "fixtures" / "cv_import_samples"
+
+
+def samples() -> list[tuple[str, str, bytes, dict]]:
+    """[(key, filename, bytes, expected fields)] - the fictional CVs in
+    layouts that are not CVStand's (tools/make_cv_import_samples.py)."""
+    expected = json.loads((SAMPLES / "expected.json").read_text(encoding="utf-8"))
+    out = []
+    for key, d in expected.items():
+        path = next(p for ext in ("pdf", "docx", "txt")
+                    if (p := SAMPLES / f"{key}.{ext}").exists())
+        out.append((key, path.name, path.read_bytes(), {**d, "lang": key[:2]}))
+    return out
+
+
 def build(render_pdf=None) -> dict[tuple[str, str], tuple[str, bytes]]:
     """{(lang, label): (filename, bytes)}. PDFs only when `render_pdf` is
     given (it needs Chromium; the caller decides how to run it)."""
@@ -89,11 +104,14 @@ def _eq(a: str, b: str) -> bool:
     return _key(a or "") == _key(b or "")
 
 
-def score(expected: dict, got: dict, text: str) -> tuple[int, int, list[str]]:
-    """(correct, total, misses). `text` is what the reader was given."""
+def score(expected: dict, got: dict, text: str,
+          strict: bool = False) -> tuple[int, int, list[str]]:
+    """(correct, total, misses). `text` is what the reader was given.
+    `strict` counts every expected value, even one the extracted text lost
+    (used on the fictional samples, which print every field)."""
     src = _key(text)
     src_rev = src[::-1]
-    shown = lambda v: bool(v) and (_key(v) in src or _key(v) in src_rev or  # noqa: E731
+    shown = lambda v: bool(v) and (strict or _key(v) in src or _key(v) in src_rev or  # noqa: E731
                                    all(_key(w) in src for w in str(v).split()))
     ok = total = 0
     miss: list[str] = []
@@ -148,6 +166,10 @@ def score(expected: dict, got: dict, text: str) -> tuple[int, int, list[str]]:
         g = best(got.get("recognition", []), "title", x["title"])
         check("award", x["title"], g.get("title", ""))
         check("award.detail", x.get("detail", ""), g.get("detail", ""))
+    for x in expected.get("achievements", []) if strict else []:
+        g = best(got.get("achievements", []), "metric", x["metric"])
+        for k in ("metric", "label"):
+            check(f"chip.{k}", x[k], g.get(k, ""))
     for x in expected.get("references", []):
         g = best(got.get("references", []), "name", x["name"])
         for k in ("name", "title", "phone", "email"):

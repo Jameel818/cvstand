@@ -44,6 +44,10 @@ HEADINGS: dict[str, set[str]] = {
         "about", "about me", "objective", "career objective", "personal statement", "overview",
         "الملخص", "ملخص", "الملخص المهني", "ملخص مهني", "نبذة", "نبذة عني", "نبذة مهنية",
         "نبذه", "الملف الشخصي", "الهدف الوظيفي", "الهدف المهني", "التعريف", "عني",
+        "executive summary", "career summary", "summary of qualifications", "career profile",
+        "personal profile", "introduction", "bio", "who i am",
+        "نبذة تعريفية", "نبذة شخصية", "نبذة مختصرة", "الملخص الوظيفي", "الملخص الشخصي",
+        "ملخص تنفيذي", "الملخص التنفيذي", "من أنا", "مقدمة", "تعريف شخصي",
     ]),
     "experience": _n([
         "experience", "work experience", "professional experience", "employment",
@@ -51,26 +55,43 @@ HEADINGS: dict[str, set[str]] = {
         "experience and projects",
         "الخبرة", "الخبرات", "الخبرة العملية", "الخبرات العملية", "الخبرة المهنية",
         "الخبرات المهنية", "السجل الوظيفي", "الخبرات الوظيفية", "التاريخ الوظيفي", "الخبره",
+        "professional background", "professional history", "career experience", "career",
+        "positions held", "employment record", "job history", "industry experience",
+        "المسيرة المهنية", "المسيرة الوظيفية", "الخبرات السابقة", "الخبرة الوظيفية",
+        "التاريخ المهني", "السيرة المهنية", "المناصب السابقة", "الوظائف السابقة",
     ]),
     "education": _n([
         "education", "academic background", "education and training", "qualifications",
         "academic qualifications", "education and certifications", "education and qualifications",
         "التعليم", "المؤهلات", "المؤهلات العلمية", "المؤهل العلمي", "التعليم والشهادات",
         "التحصيل العلمي", "الدراسة", "التعليم والتدريب",
+        "educational background", "academic history", "studies",
+        "المؤهلات الأكاديمية", "المؤهل الدراسي", "المؤهلات الدراسية", "الخلفية العلمية",
+        "الخلفية الأكاديمية", "الدراسات",
     ]),
     "skills": _n([
         "skills", "key skills", "core skills", "technical skills", "skills and expertise",
         "competencies", "core competencies", "expertise", "areas of expertise", "strengths",
         "المهارات", "المهارات الاساسية", "المهارات التقنية", "المهارات الفنية", "الكفاءات",
         "الكفاءات الاساسية", "مجالات الخبرة", "المهارات والكفاءات",
+        "skill set", "skillset", "skills summary", "professional skills", "personal skills",
+        "soft skills", "clinical skills", "abilities", "skills and abilities",
+        "skills and competencies",
+        "القدرات", "القدرات والمهارات", "المهارات والقدرات", "المهارات الشخصية",
+        "المهارات الشخصية والتقنية", "المهارات المهنية", "الجدارات",
     ]),
     "tools": _n([
         "tools", "software", "tech stack", "technical stack", "toolkit", "technologies",
         "tools and software", "tools and technologies", "programs",
         "الادوات", "البرامج", "الحزمة التقنية", "التقنيات", "الادوات والبرامج", "البرمجيات",
+        "it skills", "computer skills", "software skills", "software proficiency",
+        "digital tools", "platforms",
+        "البرامج المستخدمة", "مهارات الحاسوب", "مهارات الحاسب الآلي", "برامج الحاسوب",
     ]),
     "languages": _n([
         "languages", "language", "language skills", "اللغات", "اللغة", "المهارات اللغوية",
+        "languages spoken", "spoken languages", "language proficiency",
+        "إتقان اللغات", "اللغات التي أتقنها",
     ]),
     "recognition": _n([
         "awards", "honors", "honours", "awards and honors", "awards and honours",
@@ -78,6 +99,11 @@ HEADINGS: dict[str, set[str]] = {
         "licenses and certifications", "courses", "training", "recognition",
         "الجوائز", "الشهادات", "الشهادات والجوائز", "الجوائز والشهادات", "التكريمات",
         "الشهادات المهنية", "الدورات", "الدورات التدريبية", "الشهادات والدورات",
+        "professional certifications", "professional certificates", "accreditations",
+        "courses and certifications", "training and certifications", "training courses",
+        "professional development", "awards and certifications",
+        "الشهادات المعتمدة", "الدورات والشهادات", "الدورات والورش", "البرامج التدريبية",
+        "الشهادات والتراخيص", "الجوائز والتكريمات", "الإنجازات والجوائز",
     ]),
     "references": _n([
         "references", "referees", "reference", "المراجع", "المعرفون", "المعرفين", "المزكون",
@@ -87,17 +113,24 @@ HEADINGS: dict[str, set[str]] = {
         "contact", "contact details", "contact information", "contact info",
         "personal information", "personal details", "personal info",
         "التواصل", "معلومات التواصل", "بيانات التواصل", "معلومات الاتصال", "الاتصال",
+        "بيانات الاتصال", "contact me", "get in touch",
         "المعلومات الشخصية", "البيانات الشخصية",
     ]),
     "achievements": _n([
         "achievements", "key achievements", "highlights", "key highlights", "accomplishments",
         "ابرز الانجازات", "الانجازات", "اهم الانجازات",
+        "career highlights", "key figures", "in numbers", "by the numbers", "key numbers",
+        "أرقام وإنجازات", "إنجازات بالأرقام", "أبرز الأرقام",
     ]),
     "other": _n([
         "interests", "hobbies", "hobbies and interests", "volunteering", "volunteer experience",
         "projects", "publications", "memberships", "activities",
         "الهوايات", "الاهتمامات", "العمل التطوعي", "التطوع", "المشاريع", "المنشورات", "العضويات",
         "الانشطة",
+        "volunteer work", "community service", "personal projects", "key projects",
+        "extracurricular activities", "additional information",
+        "الأعمال التطوعية", "الخبرات التطوعية", "الأنشطة التطوعية", "أهم المشاريع",
+        "الأنشطة والهوايات", "الهوايات والاهتمامات", "معلومات إضافية",
     ]),
 }
 
@@ -116,7 +149,7 @@ for _k, _ws in {
     "site": ["website", "web", "portfolio", "site", "homepage", "الموقع الالكتروني",
              "الموقع الشخصي", "معرض الاعمال"],
     "address": ["location", "address", "city", "based in", "العنوان", "المدينة", "الموقع",
-                "مكان الاقامة", "الاقامة"],
+                "مكان الاقامة", "الاقامة", "السكن", "مقر الإقامة"],
     "social": ["linkedin", "github", "behance", "dribbble", "twitter", "x", "لينكد ان", "لينكدان"],
 }.items():
     for _w in _ws:
@@ -136,14 +169,15 @@ _EN_MONTHS = ("january|february|march|april|may|june|july|august|september|octob
 _AR_MONTHS = ("يناير|فبراير|مارس|ابريل|أبريل|إبريل|مايو|يونيو|يونيه|يوليو|يوليه|اغسطس|أغسطس|"
               "سبتمبر|اكتوبر|أكتوبر|نوفمبر|ديسمبر|"
               "كانون الثاني|كانون الأول|كانون الاول|شباط|آذار|اذار|نيسان|أيار|ايار|حزيران|تموز|"
-              "آب|اب|أيلول|ايلول|تشرين الأول|تشرين الاول|تشرين الثاني")
+              "آب|اب|أيلول|ايلول|تشرين الأول|تشرين الاول|تشرين الثاني|"
+              "جانفي|فيفري|أفريل|ماي|جوان|جويلية|أوت|غشت|شتنبر|نونبر|دجنبر")
 MONTH = rf"(?:{_EN_MONTHS}|{_AR_MONTHS})\.?"
 # Western and Arabic-Indic digits (Python's \d covers both; the year anchor
 # spells out the first two so "4123" is not a year).
 YEAR = r"(?:(?:19|20|١٩|٢٠|۱۹|۲۰)\d\d)(?!\d)"
 DATE = rf"(?:{MONTH}\s*,?\s*{YEAR}|\d{{1,2}}\s*[/.\-]\s*{YEAR}|{YEAR}\s*[/.\-]\s*\d{{1,2}}(?!\d)|{YEAR})"
-PRESENT = (r"(?:present|current|currently|now|today|to date|ongoing|"
-           r"حتى الآن|حتى الان|إلى الآن|الى الان|للآن|حاليا|حالياً|الآن|الان|مستمر)")
+PRESENT = (r"(?:present|current|currently|now|today|to date|till date|ongoing|"
+           r"حتى الآن|حتى الان|حتى اليوم|إلى اليوم|الوقت الحالي|إلى الآن|الى الان|للآن|حاليا|حالياً|الآن|الان|مستمر)")
 _SEP = r"\s*(?:[–—\-~]|to|until|till|إلى|الى|حتى|ـ)\s*"
 RANGE = re.compile(rf"(?P<start>{DATE}){_SEP}(?P<end>{DATE}|{PRESENT})", re.I)
 SINGLE = re.compile(rf"(?P<date>{DATE})", re.I)
@@ -170,6 +204,18 @@ def is_phone(s: str) -> bool:
     return not RANGE.fullmatch(s.strip())
 
 
+# ---- stat chips ("15+ Years Experience", "+200 projects" in either digits) --------
+# A figure, then a short caption. CHIP_MARK is what makes a figure a headline
+# figure rather than a house number: a plus, a percent, a times sign, money, K/M.
+_FIG = r"\d+(?:[.,٫٬]\d+)*"
+CHIP_METRIC = (r"(?P<metric>\+?\s?[$€£]?" + _FIG +
+               r"(?:\s?(?:million|bn)\b|[KMkm](?![A-Za-z]))?"
+               r"(?:\s?[%٪×+]|x(?![A-Za-z]))*)")
+CHIP = re.compile(CHIP_METRIC + r"(?:\s*[—–\-:|]\s*|\s+)(?P<label>.+)")
+CHIP_ALONE = re.compile(CHIP_METRIC)
+CHIP_MARK = re.compile(r"[+%٪×$€£]|\d\s?(?:[KMkm]|x|million|bn)(?![A-Za-z])")
+MAX_CHIPS = 4          # the schema's row (schema.normalize shows four)
+
 # ---- levels ---------------------------------------------------------------------------
 # A level word the CV wrote -> CVStand's own word in the CV's language. Only
 # words that clearly ARE a level; anything else stays part of the name.
@@ -179,18 +225,22 @@ def _lv(pairs):
 
 
 SKILL_LEVEL_WORDS = {
-    "en": _lv([("expert", 0), ("master", 0), ("advanced", 1), ("proficient", 2),
+    "en": _lv([("highly proficient", 1), ("competent", 2), ("working knowledge", 3),
+               ("novice", 3), ("expert", 0), ("master", 0), ("advanced", 1), ("proficient", 2),
                ("intermediate", 2), ("good", 2), ("foundational", 3), ("basic", 3),
                ("beginner", 3), ("elementary", 3)]),
-    "ar": _lv([("خبير", 0), ("خبيرة", 0), ("متقدم", 1), ("متقدمة", 1), ("متمكن", 2),
+    "ar": _lv([("محترف", 0), ("محترفة", 0), ("خبير", 0), ("خبيرة", 0), ("متقدم", 1), ("متقدمة", 1), ("متمكن", 2),
                ("متمكنة", 2), ("متوسط", 2), ("جيد", 2), ("اساسي", 3), ("مبتدئ", 3)]),
 }
 LANGUAGE_LEVEL_WORDS = {
-    "en": _lv([("native", 0), ("mother tongue", 0), ("native speaker", 0), ("bilingual", 0),
+    "en": _lv([("first language", 0), ("full professional proficiency", 1),
+               ("professional working proficiency", 1), ("working proficiency", 2),
+               ("limited working proficiency", 2), ("elementary proficiency", 3),
+               ("native", 0), ("mother tongue", 0), ("native speaker", 0), ("bilingual", 0),
                ("fluent", 1), ("professional", 1), ("advanced", 1), ("conversational", 2),
                ("intermediate", 2), ("good", 2), ("basic", 3), ("beginner", 3),
                ("elementary", 3)]),
-    "ar": _lv([("اللغة الأم", 0), ("لغة أم", 0), ("اللغة الام", 0), ("الأم", 0), ("بطلاقة", 1),
+    "ar": _lv([("جيد جدا", 1), ("متقدم", 1), ("اللغة الأم", 0), ("لغة أم", 0), ("اللغة الام", 0), ("الأم", 0), ("بطلاقة", 1),
                ("طلاقة", 1), ("ممتاز", 1), ("محادثة", 2), ("جيد", 2), ("متوسط", 2),
                ("أساسي", 3), ("مبتدئ", 3)]),
 }

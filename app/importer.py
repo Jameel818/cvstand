@@ -542,6 +542,8 @@ def verbatim_guard(data: dict[str, Any], source: str) -> tuple[dict[str, Any], i
     out["contact"] = {k: clean(contact.get(k, "") if isinstance(contact.get(k), str) else "", k)
                       for k in ("email", "phone", "address", "site")}
     out["contact"]["social"] = _entries(contact.get("social"), ("label", "url"), clean)
+    out["achievements"] = _entries(data.get("achievements"), ("metric", "label"), clean,
+                                   must="metric")
     out["experience"] = _entries(data.get("experience"),
                                  ("role", "company", "location", "start", "end"), clean, bullets=True,
                                  must="role")

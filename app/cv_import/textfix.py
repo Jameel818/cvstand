@@ -104,6 +104,21 @@ def repair_rtl_line(line: str) -> str:
     return s
 
 
+# Some PDF writers (Chromium printing in Arial, measured 2026-11-30) map the
+# Arabic yeh and heh glyphs back to their PERSIAN/URDU code points (U+06CC,
+# U+06BE, U+06C1). They look the same and match nothing - no heading, no
+# level word. A text with letters only Persian or Urdu uses is left alone.
+_NOT_ARABIC_TEXT = re.compile("[پچژگٹڈڑںے]")
+
+
+def fold_persian_forms(line: str) -> str:
+    line = line.replace("ھ", "ه").replace("ہ", "ه")
+    # inside a word it is a dotted yeh; at a word's end its dotless shape is
+    # how an alef maqsura (U+0649) was drawn
+    line = re.sub("ی(?=[ء-ْی])", "ي", line)
+    return line.replace("ی", "ى")
+
+
 def swap_ranges(line: str) -> str:
     """A year range written high-to-low is a right-to-left PDF artefact
     (Arabic documents only - see clean_lines)."""
@@ -116,6 +131,8 @@ def clean_lines(text: str, source: str) -> list[str]:
     lines = [ln.strip() for ln in text.split("\n")]
     lines = drop_placeholders(lines)
     if source == "pdf":
+        if not _NOT_ARABIC_TEXT.search(text):
+            lines = [fold_persian_forms(ln) for ln in lines]
         lines = [repair_rtl_line(ln) for ln in lines]
         # a date-only line ("2015 – 2013") has no Arabic letter to trigger the
         # repair above, but in an Arabic PDF it is reversed all the same

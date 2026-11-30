@@ -247,3 +247,85 @@ def test_replace_backs_up_the_old_cv_and_restore_brings_it_back(page, deployed_s
     page.click("#resume-form .form-intro")
     page.keyboard.press("Control+z")
     expect(page.locator('[name="name"]')).to_have_value(R["name"])
+
+
+# ---- "Could not place this" (2026-11-30) -------------------------------------------------
+
+LEFTOVERS = {"en": ["INTERESTS:\nTrail running", "Weekend pottery classes"],
+             "ar": ["الهوايات:\nالجري في الجبال", "دروس الفخار في عطلة الأسبوع"]}
+BOX = {"en": ("We could not place this text — copy anything you need", "Copy", "Copied"),
+       "ar": ("تعذّر علينا وضع هذا النص — انسخ ما تحتاج إليه", "نسخ", "تم النسخ")}
+
+
+def _read_with_leftovers(page, lang, leftovers):
+    _mock(page, {"ok": True, "resume": IMPORTED[lang], "lang": lang, "dropped": 0,
+                 "could_not_place": leftovers})
+    _enable(page)
+    page.click("#import-btn")
+    page.fill("#import-text", "pasted CV text " * 10)
+    page.click("#import-read")
+    expect(page.locator("#import-review")).to_be_visible()
+
+
+@pytest.mark.parametrize("lang", ["en", "ar"])
+def test_the_leftover_text_is_shown_and_can_be_copied(page, deployed_server, lang):
+    page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+    _builder(page, deployed_server, lang)
+    _read_with_leftovers(page, lang, LEFTOVERS[lang])
+    heading, copy, copied = BOX[lang]
+    box = page.locator("#import-unplaced")
+    expect(box).to_be_visible()
+    expect(box).to_contain_text(heading)
+    text = page.locator("#import-unplaced-text")
+    expect(text).to_have_value("\n\n".join(LEFTOVERS[lang]))
+    assert text.get_attribute("readonly") is not None
+    expect(page.locator("#import-copied")).to_have_text("")
+    expect(page.locator("#import-unplaced-copy")).to_have_text(copy)
+    page.click("#import-unplaced-copy")
+    expect(page.locator("#import-copied")).to_have_text(copied)
+    clip = page.evaluate("navigator.clipboard.readText()")
+    assert clip.replace("\r\n", "\n") == "\n\n".join(LEFTOVERS[lang])
+
+
+def test_copy_still_works_where_the_clipboard_api_is_refused(page, deployed_server):
+    _builder(page, deployed_server)
+    page.evaluate("() => { navigator.clipboard.writeText = () => Promise.reject(new Error('no')); }")
+    _read_with_leftovers(page, "en", LEFTOVERS["en"])
+    page.click("#import-unplaced-copy")
+    expect(page.locator("#import-copied")).to_have_text("Copied")
+
+
+@pytest.mark.parametrize("lang", ["en", "ar"])
+@pytest.mark.parametrize("leftovers", [[], None])
+def test_no_leftovers_no_box(page, deployed_server, lang, leftovers):
+    _builder(page, deployed_server, lang)
+    _read_with_leftovers(page, lang, leftovers)
+    expect(page.locator("#import-unplaced")).to_be_hidden()
+
+
+def test_the_box_is_cleared_between_two_imports(page, deployed_server):
+    _builder(page, deployed_server)
+    _read_with_leftovers(page, "en", LEFTOVERS["en"])
+    page.click('#import-review [data-import="cancel"]')
+    page.unroute("**/api/import")
+    _read_with_leftovers(page, "en", [])
+    expect(page.locator("#import-unplaced")).to_be_hidden()
+    expect(page.locator("#import-unplaced-text")).to_have_value("")
+
+
+@pytest.mark.parametrize("lang", ["en", "ar"])
+def test_imported_stat_chips_are_reviewed_and_replace_the_old_ones(page, deployed_server, lang):
+    _builder(page, deployed_server, lang)
+    chips = [{"metric": "15+", "label": IMPORTED[lang]["title"]}]
+    _mock(page, {"ok": True, "resume": {**IMPORTED[lang], "achievements": chips}, "lang": lang,
+                 "dropped": 0, "could_not_place": []})
+    _enable(page)
+    page.click("#import-btn")
+    page.fill("#import-text", "pasted CV text " * 10)
+    page.click("#import-read")
+    expect(page.locator("#import-fields")).to_contain_text("15+ " + IMPORTED[lang]["title"])
+    page.click("#import-replace")
+    page.click("#import-confirm-yes")
+    expect(page.locator('[name="achievements.0.metric"]')).to_have_value("15+")
+    _settled(page)
+    assert _stored(page)["achievements"] == chips

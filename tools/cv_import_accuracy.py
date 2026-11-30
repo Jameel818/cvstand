@@ -6,6 +6,8 @@ Builds the fixtures (tests/cv_import_fixtures.py: EN + AR; PDF and Word of
 ats-t1 and the sidebar modern-t2; .txt in UTF-8, cp1256, UTF-16 without
 BOM), reads each through the real path (importer.read_upload -> cv_import.
 run_rules) and prints fields filled correctly / fields the file shows.
+--samples scores the committed fictional CVs in OTHER layouts
+(tests/fixtures/cv_import_samples/) - the honest number.
 --cache keeps the generated files in DIR so a second run skips Chromium.
 Fictional demo data only; nothing is written outside --cache.
 """
@@ -23,10 +25,15 @@ def main() -> int:
     ap.add_argument("--misses", action="store_true")
     ap.add_argument("--cache")
     ap.add_argument("--only")
+    ap.add_argument("--samples", action="store_true",
+                    help="score the fictional non-CVStand samples instead (strict: every field)")
     a = ap.parse_args()
 
     from app import cv_import, importer
     from tests import cv_import_fixtures as F
+
+    if a.samples:
+        return samples(a, cv_import, importer, F)
 
     cache = Path(a.cache) if a.cache else None
     files = None
@@ -62,6 +69,26 @@ def main() -> int:
                 print("     -", m)
             for u in got["could_not_place"]:
                 print("     ?", u.replace("\n", " / ")[:160])
+    print(f"ALL {tot_ok}/{tot} {100 * tot_ok / max(tot, 1):.1f}%")
+    return 0
+
+
+def samples(a, cv_import, importer, F) -> int:
+    tot_ok = tot = 0
+    for key, name, blob, want in F.samples():
+        if a.only and a.only not in key:
+            continue
+        kind, text = importer.read_upload(name, blob)
+        got = cv_import.run_rules(text, want["lang"], kind)
+        ok, n, miss = F.score(want, got["resume"], text, strict=True)
+        tot_ok, tot = tot_ok + ok, tot + n
+        print(f"{name:10} {ok:3}/{n:3}  {100 * ok / max(n, 1):5.1f}%  "
+              f"unplaced={len(got['could_not_place'])} dropped={got['dropped']}")
+        if a.misses:
+            for m in miss:
+                print("     -", m)
+            for u in got["could_not_place"]:
+                print("     ?", u.replace("\n", " / ")[:200])
     print(f"ALL {tot_ok}/{tot} {100 * tot_ok / max(tot, 1):.1f}%")
     return 0
 

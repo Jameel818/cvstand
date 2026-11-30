@@ -225,3 +225,26 @@ def test_slots_are_actually_exclusive():
     assert max(peak) <= RENDER_CONCURRENCY, (
         f"{max(peak)} renders ran at once, cap is {RENDER_CONCURRENCY}"
     )
+
+
+# ---- who is charged behind a proxy (checked 2026-11-30, CV Import 2b) ---------------------------
+
+@pytest.mark.parametrize("hops,sent,charged", [
+    # unset: the header is ignored, so behind a proxy EVERY visitor is the
+    # proxy's own address - one shared bucket
+    ("", "203.0.113.7", "10.0.0.9"),
+    # one trusted hop: the LAST entry, the one that proxy wrote
+    ("1", "203.0.113.7", "203.0.113.7"),
+    ("1", "198.51.100.1, 203.0.113.7", "203.0.113.7"),
+    # two trusted hops: one further left
+    ("2", "198.51.100.1, 203.0.113.7", "198.51.100.1"),
+])
+def test_the_client_address_follows_the_trusted_hop_count(monkeypatch, hops, sent, charged):
+    from app import create_app
+    from app.limits import client_key
+    monkeypatch.setenv("CVSTAND_TRUSTED_PROXIES", hops)
+    app = create_app()
+    app.add_url_rule("/_who", "who", client_key)
+    r = app.test_client().get("/_who", headers={"X-Forwarded-For": sent},
+                              environ_base={"REMOTE_ADDR": "10.0.0.9"})
+    assert r.get_data(as_text=True) == charged

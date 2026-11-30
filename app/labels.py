@@ -863,6 +863,11 @@ _UI_AR: dict[str, str] = {
     "Check what was found": "راجع ما عُثر عليه",
     "Add to my CV": "أضِف إلى سيرتي",
     "Replace my CV": "استبدل سيرتي",
+    "We could not place this text — copy anything you need":
+        "تعذّر علينا وضع هذا النص — انسخ ما تحتاج إليه",
+    "Press Ctrl+C to copy the selected text.": "اضغط Ctrl+C لنسخ النص المحدد.",
+    "Copy": "نسخ",
+    "Copied": "تم النسخ",
     "Choose a file or paste your CV text.": "اختر ملفاً أو الصق نص سيرتك الذاتية.",
     "The server did not answer. Nothing in your CV changed.":
         "لم يستجب الخادم. لم يتغيّر شيء في سيرتك الذاتية.",
