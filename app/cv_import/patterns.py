@@ -134,7 +134,67 @@ HEADINGS: dict[str, set[str]] = {
     ]),
 }
 
+HEADINGS["skills"] |= _n(["personal skills and competences", "personal skills and competencies",
+                          "المهارات والكفاءات الشخصية", "المهارات والكفاءات"])
+HEADINGS["recognition"] |= _n(["training and certificates", "training and certifications",
+                               "certificates and training", "certificates and courses"])
+
 HEADING_OF: dict[str, str] = {w: k for k, ws in HEADINGS.items() for w in ws}
+
+# ---- Europass-style label | value rows (Stage 2d) -------------------------------------
+# role -> the row labels that name it. Matched at the START of a line (the value
+# follows on the same line or on the next ones). STRONG roles are the labels
+# only a label/value CV uses: two different ones turn the reading on.
+EUROPASS: dict[str, list[str]] = {
+    "name": ["first name(s) / surname(s)", "surname(s) / first name(s)", "first name / surname",
+             "surname / first name", "full name", "name", "الاسم الكامل", "الاسم واللقب",
+             "اللقب والاسم", "الاسم"],
+    "address": ["address(es)", "address", "العنوان"],
+    "phone": ["telephone(s)", "telephone", "mobile", "phone", "رقم الهاتف", "الهاتف", "الجوال"],
+    "email": ["e-mail", "email", "البريد الإلكتروني", "البريد الالكتروني"],
+    "site": ["website", "الموقع الإلكتروني"],
+    "title": ["desired employment / occupational field", "desired employment",
+              "occupational field", "job applied for", "position applied for", "preferred job",
+              "الوظيفة المطلوبة", "الوظيفة المرغوبة", "المجال المهني"],
+    "dates": ["dates", "period", "التواريخ", "الفترة"],
+    "role": ["occupation or position held", "position held", "job title",
+             "المهنة أو المنصب", "المنصب أو المهنة", "المنصب", "المسمى الوظيفي"],
+    "bullets": ["main activities and responsibilities", "main activities", "responsibilities",
+                "الأنشطة والمسؤوليات الرئيسية", "المهام والمسؤوليات الرئيسية", "المهام والمسؤوليات",
+                "المسؤوليات"],
+    "employer": ["name and address of employer", "employer name and address", "employer",
+                 "اسم وعنوان صاحب العمل", "صاحب العمل", "جهة العمل"],
+    "degree": ["title of qualification awarded", "qualification awarded", "qualification",
+               "المؤهل الممنوح", "عنوان المؤهل الممنوح", "المؤهل"],
+    "school": ["name and type of organisation providing education and training",
+               "name and type of organization providing education and training",
+               "organisation providing education and training", "institution",
+               "اسم ونوع المؤسسة التعليمية", "اسم المؤسسة التعليمية", "المؤسسة التعليمية"],
+    "native": ["mother tongue(s)", "mother tongue", "اللغة الأم", "اللغات الأم"],
+    "other_lang": ["other language(s)", "other languages", "لغات أخرى", "اللغات الأخرى"],
+    "self": ["self-assessment", "european level", "التقييم الذاتي", "المستوى"],
+    "skills": ["organisational skills and competences", "organizational skills",
+               "organisational skills", "job-related skills", "technical skills and competences",
+               "social skills and competences", "communication skills",
+               "organisational / managerial skills", "المهارات التنظيمية", "المهارات الوظيفية",
+               "المهارات الفنية", "المهارات التقنية", "المهارات الاجتماعية", "مهارات التواصل"],
+    "tools": ["computer skills and competences", "computer skills", "digital skills",
+              "digital competence", "مهارات الحاسوب", "المهارات الرقمية", "مهارات الحاسب الآلي"],
+    "recognition": ["certificates", "certifications", "honours and awards", "الشهادات"],
+    "skip": ["nationality", "date of birth", "gender", "sex", "place of birth", "marital status",
+             "type of business or sector", "business or sector", "sector",
+             "principal subjects/occupational skills covered", "principal subjects",
+             "level in national or international classification", "driving licence",
+             "driving license", "الجنسية", "تاريخ الميلاد", "مكان الميلاد", "الحالة الاجتماعية",
+             "الجنس", "نوع النشاط أو القطاع", "القطاع", "المواد الرئيسية", "رخصة القيادة"],
+}
+EUROPASS_STRONG = {"title", "role", "bullets", "employer", "degree", "school", "native",
+                   "other_lang"}
+# CEFR self-assessment -> CVStand language level index (C = fluent, B = conversational,
+# A = basic); written as the CV's own level word by the reader
+CEFR = re.compile(r"(?<![A-Za-z])([ABC])\s?([12])(?![0-9])")
+CEFR_LEVEL = {"C": 1, "B": 2, "A": 3}
+CEFR_WORDS = {"proficient user": 1, "independent user": 2, "basic user": 3}
 
 # ---- contact labels ----------------------------------------------------------------
 # A label line ("PHONE", "البريد الإلكتروني") names the value on the next line or

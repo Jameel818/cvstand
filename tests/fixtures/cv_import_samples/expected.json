@@ -650,5 +650,482 @@
    }
   ],
   "references": []
+ },
+ "ar5": {
+  "name": "سلمى فؤاد العطار",
+  "title": "أخصائية موارد بشرية",
+  "contact": {
+   "email": "salma.attar@example.com",
+   "phone": "+966 55 555 3107",
+   "address": "الطائف",
+   "site": ""
+  },
+  "summary": "أخصائية موارد بشرية تهتم بتجربة الموظف من أول مقابلة حتى آخر يوم عمل.",
+  "experience": [
+   {
+    "role": "أخصائية موارد بشرية أولى",
+    "company": "شركة الريم للخدمات",
+    "location": "الطائف",
+    "start": "2020",
+    "end": "حتى الآن",
+    "bullets": [
+     "أعدت سياسة الإجازات الجديدة للشركة.",
+     "خفضت مدة التوظيف من ستة أسابيع إلى ثلاثة."
+    ]
+   },
+   {
+    "role": "منسقة توظيف",
+    "company": "مجموعة البيان التجارية",
+    "location": "جدة",
+    "start": "2016",
+    "end": "2020",
+    "bullets": [
+     "نظمت أكثر من مئة مقابلة شهرياً."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "بكالوريوس إدارة الموارد البشرية",
+    "school": "جامعة الحجاز",
+    "start": "2011",
+    "end": "2015"
+   }
+  ],
+  "skills": [
+   {
+    "name": "التوظيف والاختيار",
+    "level": "خبير"
+   },
+   {
+    "name": "تخطيط القوى العاملة",
+    "level": "متقدم"
+   },
+   {
+    "name": "علاقات الموظفين",
+    "level": "متمكن"
+   }
+  ],
+  "tools": [],
+  "languages": [
+   {
+    "name": "العربية",
+    "level": "اللغة الأم"
+   },
+   {
+    "name": "الإنجليزية",
+    "level": "بطلاقة"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "شهادة أخصائي موارد بشرية معتمد",
+    "detail": "جمعية الإدارة، 2019"
+   }
+  ],
+  "achievements": [
+   {
+    "metric": "١٢",
+    "label": "سنة خبرة"
+   },
+   {
+    "metric": "٣٠٠",
+    "label": "موظف جديد"
+   }
+  ],
+  "references": []
+ },
+ "ar6": {
+  "name": "يوسف ناصر الخطيب",
+  "title": "مهندس شبكات",
+  "contact": {
+   "email": "yousef.khatib@example.org",
+   "phone": "+962 79 555 4418",
+   "address": "عمّان",
+   "site": ""
+  },
+  "summary": "مهندس شبكات يحب الشبكات البسيطة التي لا يلاحظها أحد لأنها لا تتعطل.",
+  "experience": [
+   {
+    "role": "مهندس شبكات أول",
+    "company": "شركة الأفق للاتصالات",
+    "location": "عمّان",
+    "start": "2019",
+    "end": "حتى الآن",
+    "bullets": [
+     "صمم شبكة الفروع الجديدة في ثلاث مدن.",
+     "خفض انقطاع الخدمة إلى أقل من ساعة شهرياً."
+    ]
+   },
+   {
+    "role": "فني شبكات",
+    "company": "مؤسسة الجسر الرقمي",
+    "location": "إربد",
+    "start": "2015",
+    "end": "2019",
+    "bullets": [
+     "ركّب وأدار أكثر من مئتي جهاز توجيه."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "بكالوريوس هندسة الاتصالات",
+    "school": "جامعة السهل التقنية",
+    "start": "2010",
+    "end": "2015"
+   }
+  ],
+  "skills": [
+   {
+    "name": "إعداد الشبكات",
+    "level": ""
+   },
+   {
+    "name": "أمن الشبكات",
+    "level": ""
+   },
+   {
+    "name": "مراقبة الأداء",
+    "level": ""
+   }
+  ],
+  "tools": [],
+  "languages": [
+   {
+    "name": "العربية",
+    "level": "اللغة الأم"
+   },
+   {
+    "name": "الإنجليزية",
+    "level": "بطلاقة"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "شهادة مهندس شبكات معتمد",
+    "detail": "2018"
+   }
+  ],
+  "achievements": [],
+  "references": []
+ },
+ "en5": {
+  "name": "Ilaria Fennimore",
+  "title": "Logistics Coordinator",
+  "contact": {
+   "email": "ilaria.fennimore@example.net",
+   "phone": "+39 555 018 4421",
+   "address": "Via Torrebella 22, Castelmare",
+   "site": ""
+  },
+  "summary": "",
+  "experience": [
+   {
+    "role": "Logistics Coordinator",
+    "company": "Porto Nuovo Freight",
+    "location": "Castelmare",
+    "start": "May 2019",
+    "end": "Present",
+    "bullets": [
+     "Planned weekly routes for 30 delivery vans.",
+     "Cut fuel costs by 12% through quarterly route reviews."
+    ]
+   },
+   {
+    "role": "Warehouse Administrator",
+    "company": "Delta Packaging",
+    "location": "Rivalta",
+    "start": "September 2014",
+    "end": "April 2019",
+    "bullets": [
+     "Kept stock records for 4,000 product lines."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "BSc Economics and Management",
+    "school": "University of Castelmare",
+    "start": "2010",
+    "end": "2014"
+   }
+  ],
+  "skills": [
+   {
+    "name": "Route planning",
+    "level": ""
+   },
+   {
+    "name": "Stock control",
+    "level": ""
+   },
+   {
+    "name": "Supplier coordination",
+    "level": ""
+   }
+  ],
+  "tools": [
+   "SAP",
+   "Excel",
+   "Power BI"
+  ],
+  "languages": [
+   {
+    "name": "Italian",
+    "level": "Native"
+   },
+   {
+    "name": "English",
+    "level": "Fluent"
+   },
+   {
+    "name": "French",
+    "level": "Conversational"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "Certified Logistics Associate",
+    "detail": "2018"
+   }
+  ],
+  "achievements": [],
+  "references": []
+ },
+ "ar7": {
+  "name": "نادين سمير حداد",
+  "title": "مسؤولة تسويق",
+  "contact": {
+   "email": "nadine.haddad@example.com",
+   "phone": "+961 3 555 207",
+   "address": "شارع الكرمة 9، طرابلس",
+   "site": ""
+  },
+  "summary": "",
+  "experience": [
+   {
+    "role": "مسؤولة تسويق",
+    "company": "شركة الميناء للأغذية",
+    "location": "طرابلس",
+    "start": "2018",
+    "end": "حتى الآن",
+    "bullets": [
+     "أطلقت حملتين سنويتين للعلامة التجارية.",
+     "أدارت صفحات الشركة على وسائل التواصل."
+    ]
+   },
+   {
+    "role": "منسقة مبيعات",
+    "company": "مؤسسة الأرز التجارية",
+    "location": "جبيل",
+    "start": "2014",
+    "end": "2018",
+    "bullets": [
+     "تابعت طلبات ستين متجراً."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "بكالوريوس إدارة الأعمال",
+    "school": "جامعة الشمال",
+    "start": "2010",
+    "end": "2014"
+   }
+  ],
+  "skills": [
+   {
+    "name": "تخطيط الحملات",
+    "level": ""
+   },
+   {
+    "name": "إدارة الميزانيات",
+    "level": ""
+   }
+  ],
+  "tools": [
+   "Canva",
+   "Excel"
+  ],
+  "languages": [
+   {
+    "name": "العربية",
+    "level": "اللغة الأم"
+   },
+   {
+    "name": "الإنجليزية",
+    "level": "محادثة"
+   },
+   {
+    "name": "الفرنسية",
+    "level": "بطلاقة"
+   }
+  ],
+  "recognition": [],
+  "achievements": [],
+  "references": []
+ },
+ "en6": {
+  "name": "Marcus Ellery-Dunn",
+  "title": "Civil Engineer",
+  "contact": {
+   "email": "m.ellerydunn@example.com",
+   "phone": "+1 555 0142 337",
+   "address": "Ferrisvale",
+   "site": ""
+  },
+  "summary": "Civil engineer with eight years on bridges and drainage schemes. I like tidy site diaries and early warnings.",
+  "experience": [
+   {
+    "role": "Site Engineer",
+    "company": "Calder Bridgeworks",
+    "location": "Ferrisvale",
+    "start": "2019",
+    "end": "Present",
+    "bullets": [
+     "Supervised the deck pour for a 60 m footbridge.",
+     "Kept the site diary used in two claims reviews."
+    ]
+   },
+   {
+    "role": "Graduate Engineer",
+    "company": "Northgate Civils",
+    "location": "Amberley",
+    "start": "2016",
+    "end": "2019",
+    "bullets": [
+     "Designed culvert upgrades for six rural roads."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "BEng Civil Engineering",
+    "school": "Amberley Polytechnic",
+    "start": "2012",
+    "end": "2016"
+   }
+  ],
+  "skills": [
+   {
+    "name": "Drainage design",
+    "level": ""
+   },
+   {
+    "name": "Site supervision",
+    "level": ""
+   },
+   {
+    "name": "Quantity take-off",
+    "level": ""
+   }
+  ],
+  "tools": [
+   "AutoCAD",
+   "Civil 3D",
+   "MS Project"
+  ],
+  "languages": [
+   {
+    "name": "English",
+    "level": "Native"
+   },
+   {
+    "name": "Polish",
+    "level": "Conversational"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "Site Safety Passport",
+    "detail": "2020"
+   },
+   {
+    "title": "Temporary Works Coordinator",
+    "detail": "2022"
+   }
+  ],
+  "achievements": [],
+  "references": []
+ },
+ "ar8": {
+  "name": "خالد عمر الشامي",
+  "title": "محاسب قانوني",
+  "contact": {
+   "email": "khaled.shami@example.com",
+   "phone": "055 555 3390",
+   "address": "الرياض",
+   "site": ""
+  },
+  "summary": "محاسب قانوني بخبرة عشر سنوات في التدقيق الداخلي وإعداد القوائم المالية.",
+  "experience": [
+   {
+    "role": "محاسب أول",
+    "company": "شركة النخبة القابضة",
+    "location": "الرياض",
+    "start": "2018",
+    "end": "حتى الآن",
+    "bullets": [
+     "يعد القوائم المالية الفصلية.",
+     "قاد مشروع الانتقال إلى نظام محاسبي جديد."
+    ]
+   },
+   {
+    "role": "محاسب",
+    "company": "مكتب الدقة للتدقيق",
+    "location": "الخبر",
+    "start": "2013",
+    "end": "2018",
+    "bullets": [
+     "دقق حسابات أكثر من خمسين عميلاً."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "بكالوريوس المحاسبة",
+    "school": "جامعة الشرق",
+    "start": "2009",
+    "end": "2013"
+   }
+  ],
+  "skills": [
+   {
+    "name": "التدقيق الداخلي",
+    "level": "خبير"
+   },
+   {
+    "name": "إعداد الميزانيات",
+    "level": "متقدم"
+   },
+   {
+    "name": "التحليل المالي",
+    "level": "متمكن"
+   }
+  ],
+  "tools": [
+   "Excel",
+   "Oracle",
+   "QuickBooks"
+  ],
+  "languages": [
+   {
+    "name": "العربية",
+    "level": "اللغة الأم"
+   },
+   {
+    "name": "الإنجليزية",
+    "level": "محادثة"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "زمالة المحاسبين القانونيين",
+    "detail": "2017"
+   }
+  ],
+  "achievements": [],
+  "references": []
  }
 }

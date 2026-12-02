@@ -47,6 +47,7 @@ _A = r"[ء-يٮ-ۓ]"  # an Arabic letter
 _LTR = r"[0-9A-Za-z$%×]"
 _NUM = r"[$]?\d[\d.,]*(?:[%×MKkm+]|M\b)?"
 _DEGREE_AR = r"(?:بكالوريوس|ماجستير|دكتوراه|دبلوم|ليسانس)"
+_AW = r"[ء-ي]+(?: [ء-ي]+)*"       # Arabic words, nothing else
 
 
 def drop_placeholders(lines: list[str]) -> list[str]:
@@ -131,6 +132,12 @@ def repair_rtl_line(line: str) -> str:
     if strip != s:
         return strip
     s = _unreverse_dot_list(s)
+    # "(العربية )اللغة الأم", "الإنجليزية )بطلاقة(" : the brackets around an Arabic
+    # word come out mirrored or moved (2d); only when everything else is Arabic words
+    m = (re.fullmatch(rf"\(\s*({_AW})\s*\)\s*({_AW})", s) or
+         re.fullmatch(rf"({_AW})\s*\)\s*({_AW})\s*\(", s))
+    if m:
+        s = f"{m.group(1)} ({m.group(2)})"
     # ".الجملة" : a sentence's final mark drawn as its own run lands first
     s = re.sub(rf"^([.!؟،:؛])\s*(?={_A})(.+)$", r"\2\1", s)
     # "+962 7 5550 1234 :الهاتف" : a "label: value" line with a left-to-right
@@ -166,6 +173,18 @@ def repair_rtl_line(line: str) -> str:
             and not re.search(r"[.!؟]\s*$", m.group(3)):
         s = f"{m.group(3).strip()} {m.group(2)} {m.group(1).strip()}"
     return s
+
+
+def repair_rtl_value(s: str) -> str:
+    """A VALUE cut from a right-to-left PDF line (2d: the text after a
+    Europass label). "، طرابلس 9 شارع الكرمة": a value with ONE number in the
+    middle comes out as its three runs last-to-first, the comma that followed
+    the number now first. Put back as "شارع الكرمة 9، طرابلس". Nothing else
+    is touched."""
+    m = re.fullmatch(rf"([،,])\s*({_AW})\s+(\d+)\s+({_AW})", s.strip())
+    if not m:
+        return s
+    return f"{m.group(4)} {m.group(3)}{m.group(1)} {m.group(2)}"
 
 
 # Some PDF writers (Chromium printing in Arial, measured 2026-11-30) map the

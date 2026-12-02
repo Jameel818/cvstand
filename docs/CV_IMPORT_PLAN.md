@@ -102,3 +102,36 @@ F. Touches importer/routes/builder.js/builder.html/css/labels/config only; no te
   tables; Arabic CV with English or bilingual headings; numbered jobs "1) role في company (dates)" and
   "Heading:" on its own line; stat tiles without a mark; dates on the role line in Arabic PDFs; icon
   glyphs in the contact row; pill lists with no separator; a closing line ("مع خالص التحية") read as an award.
+
+## Stage 2d — DONE 2026-12-02 (LAST rule round; tuned ONLY on new samples + own exports)
+- NEW TUNING SAMPLES (6, fictional, `tools/make_cv_import_samples.py ar5 ar6 en5 ar7 en6 ar8`): ar5 PDF
+  Arabic with bilingual headings + unmarked figure tiles; ar6 DOCX Arabic with English headings; en5 DOCX
+  and ar7 PDF Europass label | value tables; en6 TXT and ar8 DOCX numbered jobs + "Heading:" lines.
+  BEFORE: 95/214 = 44.4%, 13 wrong extras, net 38.3%. AFTER: 214/214, 0 extras.
+- Unchanged: the 8 older samples 298/298 (0 extras); own exports 700/700.
+- FIXES: (1) `importer._digits_one_way` - pypdf counts Arabic-Indic digits as direction-NEUTRAL, so a
+  number drawn after Latin text kept its order while one after Arabic was reversed, and textfix
+  reversed both; now one way. (2) `rules._bilingual_heading` - "Experience / الخبرات", "/ الملف الشخصي
+  Profile": every half a heading of the same section. (3) `rules._europass` - label | value rows (EN +
+  AR labels in `patterns.EUROPASS`, glued labels in PDFs, CEFR codes -> CVStand level words, rows with no
+  field -> Could not place) rewritten as lines the reader already reads; switched on only by 3 strong
+  labels (2 with "Dates"). (4) numbered lines WITH a date range are entries ("1) Role at X (2019 -
+  Present)"). (5) "role في company" split; "في شركة" keeps شركة. (6) "Title, 2018" awards. (7) figure
+  tiles with no +/% only as a RUN of 2+ figure-over-caption pairs in the header. (8) a LABELLED address
+  is the whole value. (9) textfix: mirrored brackets "(العربية )اللغة الأم"; a value split by its number.
+- BLIND SET 2 (`tests/fixtures/cv_import_blind2/`, `tools/make_cv_import_blind2.py`, written AFTER the
+  fixes, scored ONCE, `--blind2`): **106/200 = 53.0%, 22 wrong extras, net 42.0%.** This is the honest
+  number for unseen layouts. enc1 PDF Europass-2020 9.4% (net -34.4%: inline "Label: value" personal line,
+  "ROLE – EMPLOYER" then "03/2018 – CURRENT – place", CEFR grid -> 14 junk languages) | enc2 DOCX
+  employer-first ("Company — City" then "Role | dates") 89.7% | enc3 TXT "NAME:"/"POSITION:" labels,
+  "1. Role, Employer - Place, Mar 2021 to date", "English (C1)" 48.6% | arc1 PDF Arabic bilingual headings
+  WITH month-name date lines (runs reversed: "– الآن 2017 يناير") 31.2% | arc2 DOCX Arabic label tables in
+  own words ("المسمى الوظيفي" twice, "جيد جداً" in a table cell) 71.4% | arc3 PDF Arabic numbered jobs with
+  Arabic-Indic digits in brackets (")١", "(٢٠١٨.") 62.5%.
+- OLD BLIND (families now targeted, partly contaminated - its weak families chose this round's work):
+  179/224 = 79.9%, 9 wrong extras, net 75.9% (after 2c: 60.3% / 13 / 54.5%).
+- RECOMMENDATION: net 42% on fresh layouts is not good enough to switch the rule reader on as a general
+  free feature, even as "beta" with the review screen - the user would delete or retype more than half.
+  Launch waits for the AI path; the rule reader stays as the free fallback / pre-fill behind the switch.
+  Weak families left: Europass 2020 (inline labels, CEFR grid); Arabic PDF lines mixing Arabic, digits and
+  brackets or month names; "Label: value" header lines; employer-first entries; CEFR codes outside tables.

@@ -787,6 +787,101 @@ def test_the_held_out_set_is_there_and_fictional():
     kinds = [n.rsplit(".", 1)[1] for _, n, _, _ in blind]
     assert len(blind) == 6 and sum(k[:2] == "ar" for k, *_ in blind) == 3
     assert kinds.count("pdf") >= 3 and kinds.count("docx") >= 2 and kinds.count("txt") >= 1
-    for _, _, _, w in blind + F.samples():
+    blind2 = F.samples(F.BLIND2)           # Stage 2d held-out set, same shape rules
+    kinds2 = [n.rsplit(".", 1)[1] for _, n, _, _ in blind2]
+    assert len(blind2) == 6 and sum(k[:2] == "ar" for k, *_ in blind2) == 3
+    assert kinds2.count("pdf") >= 3 and kinds2.count("docx") >= 2 and kinds2.count("txt") >= 1
+    for _, _, _, w in blind + blind2 + F.samples():
         assert _re.search(r"@example\.(com|org|net)$", w["contact"]["email"])
         assert "555" in w["contact"]["phone"].translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+
+
+# ---- Stage 2d (2026-12-02): bilingual headings, Europass rows, numbered jobs ----------------
+
+@pytest.mark.parametrize("line,key", [
+    ("Experience / الخبرات", "experience"), ("اللغات| Languages", "languages"),
+    ("/ الملف الشخصي Profile", "summary"), ("EDUCATION - التعليم", "education"),
+    ("Training & Certificates / الدورات والشهادات", "recognition"),
+    ("Skills / Tools", None), ("Sales / Marketing", None)])
+def test_bilingual_headings(line, key):
+    h = R._heading(line)
+    assert (h[0] if h else None) == key
+
+
+def test_numbered_jobs_and_role_fi_company():
+    text = "\n".join(["Work Experience:", "1) Site Engineer at Calder, Ferrisvale (2019 - Present)",
+                      "   - Poured a deck.", "2) Graduate at Northgate, Amberley (2016 - 2019)"])
+    got, _ = R.read(text, "en", "txt")
+    assert [(e["role"], e["company"], e["location"], e["start"]) for e in got["experience"]] == \
+        [("Site Engineer", "Calder", "Ferrisvale", "2019"),
+         ("Graduate", "Northgate", "Amberley", "2016")]
+    ar = "\n".join(["الخبرات العملية:", "1) محاسب أول في شركة النخبة، الرياض (2018 - حتى الآن)",
+                    "2) محاسب في مكتب الدقة، الخبر (2013 - 2018)"])
+    got, _ = R.read(ar, "ar", "docx")
+    assert [(e["role"], e["company"]) for e in got["experience"]] == \
+        [("محاسب أول", "شركة النخبة"), ("محاسب", "مكتب الدقة")]
+    # a numbered BULLET with no date range stays a bullet
+    got, _ = R.read("Experience\nCook - Inn, Rye, 2019 - 2020\n1. Ran the grill.", "en", "txt")
+    assert got["experience"][0]["bullets"] == ["Ran the grill."]
+
+
+def test_unmarked_figure_tiles_only_as_a_run_of_two():
+    base = ["Kai Rowe", "Planner", "kai@example.com"]
+    got, _ = R.read("\n".join(base + ["12", "Years experience", "300", "New hires",
+                                      "Summary", "Hi."]), "en", "pdf")
+    assert got["achievements"] == [{"metric": "12", "label": "Years experience"},
+                                   {"metric": "300", "label": "New hires"}]
+    got, _ = R.read("\n".join(base + ["14", "Elm Street", "Summary", "Hi."]), "en", "pdf")
+    assert got["achievements"] == []
+
+
+def test_labelled_address_keeps_the_house_number():
+    got, _ = R.read("Ana Ruiz\nAddress: Via Torrebella 22, Castelmare\nana@example.com", "en", "txt")
+    assert got["contact"]["address"] == "Via Torrebella 22, Castelmare"
+
+
+def test_europass_rows_need_several_strong_labels():
+    normal = "\n".join(["Kai Rowe", "kai@example.com", "Experience",
+                        "Cook - Inn, Rye, 2019 - 2020", "Responsibilities included the grill."])
+    assert R._europass(normal.split("\n"), "pdf", "en") == normal.split("\n")
+    rows = ["Dates", "2019 – Present", "Occupation or position held", "Cook",
+            "Name and address of employer", "Inn, Rye", "Mother tongue(s)", "Italian",
+            "Other language(s)", "English", "Self-assessment", "C1 Proficient user"]
+    got, _ = R.read("\n".join(rows), "en", "docx")
+    assert [(e["role"], e["company"], e["location"]) for e in got["experience"]] == \
+        [("Cook", "Inn", "Rye")]
+    assert got["languages"] == [{"name": "Italian", "level": "Native"},
+                                {"name": "English", "level": "Fluent"}]
+
+
+def test_europass_cefr_list_from_a_right_to_left_pdf():
+    assert R._other_languages("C1 – ، الفرنسية B2 – الإنجليزية", "pdf") == \
+        [("الإنجليزية", 2), ("الفرنسية", 1)]
+    assert R._other_languages("English – B2, French (C1)", "docx") == \
+        [("English", 2), ("French", 1)]
+
+
+@pytest.mark.parametrize("raw,want", [
+    ("(العربية )اللغة الأم", "العربية (اللغة الأم)"),
+    ("الإنجليزية )بطلاقة(", "الإنجليزية (بطلاقة)"),
+])
+def test_stage_2d_mirrored_brackets(raw, want):
+    assert repair_rtl_line(raw) == want
+
+
+def test_stage_2d_value_split_by_its_number():
+    from app.cv_import.textfix import repair_rtl_value
+    assert repair_rtl_value("، طرابلس 9 شارع الكرمة") == "شارع الكرمة 9، طرابلس"
+    assert repair_rtl_value("Via Torrebella 22, Castelmare") == "Via Torrebella 22, Castelmare"
+
+
+def test_arabic_indic_digits_after_latin_text_keep_their_order():
+    """pypdf reverses a neutral Arabic-Indic number only after right-to-left
+    text; importer turns the other ones the same way so textfix's single
+    rule puts every number back."""
+    pieces = ["salma@example.com", "\n", "١٢", "\n", "سنة", "\n", "٠٠٣"]
+    assert importer._digits_one_way(pieces)[2] == "٢١"
+    assert importer._digits_one_way(pieces)[6] == "٠٠٣"
+    kind, text = importer.read_upload("ar5.pdf", (F.SAMPLES / "ar5.pdf").read_bytes())
+    got = cv_import.run_rules(text, "ar", kind)["resume"]
+    assert [a["metric"] for a in got["achievements"]] == ["١٢", "٣٠٠"]

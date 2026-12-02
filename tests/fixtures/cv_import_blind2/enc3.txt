@@ -1,0 +1,24 @@
+NAME: Theo Varga
+POSITION: Data Analyst
+CONTACT: theo.varga@example.org / +36 555 012 448 / Szentkert
+
+OBJECTIVE:
+Data analyst who turns messy sales and claims data into reports people actually read.
+
+EMPLOYMENT:
+1. Data Analyst, Brightmoor Retail - Szentkert, Mar 2021 to date
+   * Built the weekly sales dashboard used by 40 store managers.
+   * Automated the stock report, saving a day each month.
+2. Junior Analyst, Kestrel Insurance - Vasvar, Jul 2018 to Feb 2021
+   * Cleaned ten years of claims data for a pricing review.
+
+EDUCATION:
+1. MSc Applied Statistics, Szentkert University, 2016-2018
+2. BSc Mathematics, Vasvar College, 2013-2016
+
+SKILLS: SQL, Python, Forecasting, Data visualisation
+
+LANGUAGES: Hungarian (mother tongue), English (C1), German (A2)
+
+INTERESTS:
+Chess, trail running

@@ -1,0 +1,455 @@
+{
+ "enc1": {
+  "name": "Beatriz Calvão Moura",
+  "title": "",
+  "contact": {
+   "email": "beatriz.moura@example.com",
+   "phone": "(+351) 555 014 902",
+   "address": "Rua das Flores 18, 4050-262 Porto (Portugal)",
+   "site": ""
+  },
+  "summary": "Procurement officer who likes a clean supplier list and a contract nobody has to argue about. Eight years in shipping and food supply.",
+  "experience": [
+   {
+    "role": "Procurement Officer",
+    "company": "Blueharbour Shipping",
+    "location": "Porto, Portugal",
+    "start": "03/2018",
+    "end": "CURRENT",
+    "bullets": [
+     "Negotiated framework contracts with 25 port suppliers.",
+     "Cut average purchase order time from five days to two."
+    ]
+   },
+   {
+    "role": "Buyer",
+    "company": "Nortemar Foods",
+    "location": "Braga, Portugal",
+    "start": "06/2014",
+    "end": "02/2018",
+    "bullets": [
+     "Managed seasonal buying for frozen seafood lines."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "Master in Supply Chain Management",
+    "school": "Universidade do Litoral",
+    "start": "09/2012",
+    "end": "07/2014"
+   }
+  ],
+  "skills": [],
+  "tools": [
+   "SAP MM",
+   "Microsoft Excel",
+   "Power BI",
+   "Coupa"
+  ],
+  "languages": [
+   {
+    "name": "Portuguese",
+    "level": "Native"
+   },
+   {
+    "name": "English",
+    "level": "Fluent"
+   },
+   {
+    "name": "Spanish",
+    "level": "Conversational"
+   }
+  ],
+  "recognition": [],
+  "achievements": [],
+  "references": []
+ },
+ "enc2": {
+  "name": "Morgan Achterberg",
+  "title": "Product Designer",
+  "contact": {
+   "email": "morgan.ach@example.net",
+   "phone": "+31 555 0193 27",
+   "address": "Utrecht",
+   "site": "morganach.example.com"
+  },
+  "summary": "Product designer for mobility and booking apps. I sketch early, test with real users every sprint and keep design systems small enough to use.",
+  "experience": [
+   {
+    "role": "Senior Product Designer",
+    "company": "Lanternfish Studio",
+    "location": "Utrecht",
+    "start": "Feb 2021",
+    "end": "Present",
+    "bullets": [
+     "Led the redesign of a ticketing app used by 2 million riders.",
+     "Built a design system of 60 components with the front-end team."
+    ]
+   },
+   {
+    "role": "Product Designer",
+    "company": "Corvid Mobility",
+    "location": "Rotterdam",
+    "start": "Aug 2017",
+    "end": "Jan 2021",
+    "bullets": [
+     "Ran fortnightly usability tests for the scooter rental app."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "MA Interaction Design",
+    "school": "Delft School of Design",
+    "start": "2015",
+    "end": "2017"
+   }
+  ],
+  "skills": [
+   {
+    "name": "Design systems",
+    "level": ""
+   },
+   {
+    "name": "Prototyping",
+    "level": ""
+   },
+   {
+    "name": "Usability testing",
+    "level": ""
+   },
+   {
+    "name": "Workshop facilitation",
+    "level": ""
+   }
+  ],
+  "tools": [
+   "Figma",
+   "Sketch",
+   "Miro"
+  ],
+  "languages": [
+   {
+    "name": "Dutch",
+    "level": "Native"
+   },
+   {
+    "name": "English",
+    "level": "Fluent"
+   },
+   {
+    "name": "German",
+    "level": "Conversational"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "Dutch Design Talent Award",
+    "detail": "2019"
+   }
+  ],
+  "achievements": [],
+  "references": []
+ },
+ "enc3": {
+  "name": "Theo Varga",
+  "title": "Data Analyst",
+  "contact": {
+   "email": "theo.varga@example.org",
+   "phone": "+36 555 012 448",
+   "address": "Szentkert",
+   "site": ""
+  },
+  "summary": "Data analyst who turns messy sales and claims data into reports people actually read.",
+  "experience": [
+   {
+    "role": "Data Analyst",
+    "company": "Brightmoor Retail",
+    "location": "Szentkert",
+    "start": "Mar 2021",
+    "end": "to date",
+    "bullets": [
+     "Built the weekly sales dashboard used by 40 store managers.",
+     "Automated the stock report, saving a day each month."
+    ]
+   },
+   {
+    "role": "Junior Analyst",
+    "company": "Kestrel Insurance",
+    "location": "Vasvar",
+    "start": "Jul 2018",
+    "end": "Feb 2021",
+    "bullets": [
+     "Cleaned ten years of claims data for a pricing review."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "MSc Applied Statistics",
+    "school": "Szentkert University",
+    "start": "2016",
+    "end": "2018"
+   },
+   {
+    "degree": "BSc Mathematics",
+    "school": "Vasvar College",
+    "start": "2013",
+    "end": "2016"
+   }
+  ],
+  "skills": [
+   {
+    "name": "SQL",
+    "level": ""
+   },
+   {
+    "name": "Python",
+    "level": ""
+   },
+   {
+    "name": "Forecasting",
+    "level": ""
+   },
+   {
+    "name": "Data visualisation",
+    "level": ""
+   }
+  ],
+  "tools": [],
+  "languages": [
+   {
+    "name": "Hungarian",
+    "level": "Native"
+   },
+   {
+    "name": "English",
+    "level": "Fluent"
+   },
+   {
+    "name": "German",
+    "level": "Basic"
+   }
+  ],
+  "recognition": [],
+  "achievements": [],
+  "references": []
+ },
+ "arc1": {
+  "name": "رنا مصطفى الدباغ",
+  "title": "مديرة مشاريع إنشائية",
+  "contact": {
+   "email": "rana.dabbagh@example.com",
+   "phone": "+965 555 01 834",
+   "address": "الكويت",
+   "site": ""
+  },
+  "summary": "مديرة مشاريع إنشائية بخبرة تزيد على اثنتي عشرة سنة في المباني التجارية والسكنية، أحرص على التسليم في الموعد دون تجاوز الميزانية.",
+  "experience": [
+   {
+    "role": "مديرة مشاريع",
+    "company": "شركة الوادي للمقاولات",
+    "location": "الكويت",
+    "start": "يناير 2017",
+    "end": "الآن",
+    "bullets": [
+     "أدارت تنفيذ برجين تجاريين بقيمة إجمالية كبيرة.",
+     "خفّضت أوامر التغيير بنسبة واضحة عبر مراجعة التصاميم مبكراً."
+    ]
+   },
+   {
+    "role": "مهندسة موقع",
+    "company": "مجموعة الخليج الهندسية",
+    "location": "حولي",
+    "start": "مارس 2012",
+    "end": "ديسمبر 2016",
+    "bullets": [
+     "أشرفت على أعمال الهيكل الخرساني لمجمع سكني."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "بكالوريوس الهندسة المدنية",
+    "school": "جامعة الساحل الشرقي",
+    "start": "2007",
+    "end": "2012"
+   }
+  ],
+  "skills": [
+   {
+    "name": "إدارة العقود",
+    "level": ""
+   },
+   {
+    "name": "جدولة المشاريع",
+    "level": ""
+   },
+   {
+    "name": "ضبط التكاليف",
+    "level": ""
+   }
+  ],
+  "tools": [],
+  "languages": [
+   {
+    "name": "العربية",
+    "level": "اللغة الأم"
+   },
+   {
+    "name": "الإنجليزية",
+    "level": "بطلاقة"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "شهادة إدارة المشاريع الاحترافية (PMP)",
+    "detail": "2019"
+   }
+  ],
+  "achievements": [],
+  "references": []
+ },
+ "arc2": {
+  "name": "عمر فاروق النجار",
+  "title": "فني صيانة طائرات",
+  "contact": {
+   "email": "omar.najjar@example.com",
+   "phone": "+20 155 555 0617",
+   "address": "الإسكندرية، مصر",
+   "site": ""
+  },
+  "summary": "",
+  "experience": [
+   {
+    "role": "فني صيانة أول",
+    "company": "شركة النيل لخدمات الطيران",
+    "location": "القاهرة",
+    "start": "2019",
+    "end": "حتى الآن",
+    "bullets": [
+     "فحص المحركات قبل الإقلاع.",
+     "إعداد تقارير الأعطال اليومية."
+    ]
+   },
+   {
+    "role": "فني صيانة",
+    "company": "مؤسسة الأفق للطيران",
+    "location": "الإسكندرية",
+    "start": "2014",
+    "end": "2019",
+    "bullets": [
+     "صيانة أنظمة الهبوط."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "دبلوم هندسة صيانة الطائرات",
+    "school": "المعهد العالي للطيران المدني",
+    "start": "2010",
+    "end": "2014"
+   }
+  ],
+  "skills": [
+   {
+    "name": "قراءة المخططات الفنية",
+    "level": ""
+   },
+   {
+    "name": "استخدام أجهزة الفحص غير الإتلافي",
+    "level": ""
+   }
+  ],
+  "tools": [],
+  "languages": [
+   {
+    "name": "العربية",
+    "level": "اللغة الأم"
+   },
+   {
+    "name": "الإنجليزية",
+    "level": "بطلاقة"
+   }
+  ],
+  "recognition": [],
+  "achievements": [],
+  "references": []
+ },
+ "arc3": {
+  "name": "ليلى حسن العمر",
+  "title": "معلمة رياضيات",
+  "contact": {
+   "email": "layla.omar@example.net",
+   "phone": "٠٥٥٥ ٠١٢ ٧٧٤",
+   "address": "الشارقة",
+   "site": ""
+  },
+  "summary": "معلمة رياضيات للمرحلة المتوسطة، أربط الدروس بالحياة اليومية وأتابع كل طالبة على حدة.",
+  "experience": [
+   {
+    "role": "معلمة رياضيات أولى",
+    "company": "مدرسة الأفق الدولية",
+    "location": "الشارقة",
+    "start": "٢٠١٨",
+    "end": "حتى الآن",
+    "bullets": [
+     "طورت خطة علاجية رفعت نتائج الصف الثامن.",
+     "دربت ست معلمات جدد على التعلم بالمشاريع."
+    ]
+   },
+   {
+    "role": "معلمة رياضيات",
+    "company": "مدرسة الرواد",
+    "location": "عجمان",
+    "start": "٢٠١٣",
+    "end": "٢٠١٨",
+    "bullets": [
+     "أسست نادي الرياضيات الأسبوعي."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "بكالوريوس الرياضيات",
+    "school": "جامعة الإمارات الأهلية",
+    "start": "٢٠٠٩",
+    "end": "٢٠١٣"
+   }
+  ],
+  "skills": [
+   {
+    "name": "التعليم المتمايز",
+    "level": ""
+   },
+   {
+    "name": "إدارة الصف",
+    "level": ""
+   },
+   {
+    "name": "التقييم المستمر",
+    "level": ""
+   }
+  ],
+  "tools": [],
+  "languages": [
+   {
+    "name": "العربية",
+    "level": "اللغة الأم"
+   },
+   {
+    "name": "الإنجليزية",
+    "level": "محادثة"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "دبلوم التعليم المهني",
+    "detail": "٢٠١٦"
+   }
+  ],
+  "achievements": [],
+  "references": []
+ }
+}

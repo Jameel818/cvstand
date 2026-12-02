@@ -31,7 +31,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from . import patterns as P
-from .textfix import clean_lines
+from .textfix import clean_lines, repair_rtl_value
 
 # "->", "=>" and a lone "o" are what pasted Word bullets turn into.
 _BULLET = re.compile(r"^\s*(?:->|=>|o(?=\s)|[•●▪◦‣∙·\-–—*»>✓✔▸►▷➤➢→■□◆◇○❖✦★]|\d{1,2}[.)])\s+")
@@ -79,11 +79,31 @@ def _heading(line: str) -> tuple[str, str, str] | None:
     s = s.strip(_HEADING_FRAME) or s
     n = P.norm(s)
     if n in P.HEADING_OF and _words(n) <= 6:
-        return P.HEADING_OF[n], s, ""
+        return P.HEADING_OF[n], s.strip(" :："), ""
+    key = _bilingual_heading(s)
+    if key:
+        return key, s.strip(" :：/|"), ""
     m = re.match(r"^([^:：]{2,40})[:：]\s*(.+)$", s)
     if m and P.norm(m.group(1)) in P.HEADING_OF:
         return P.HEADING_OF[P.norm(m.group(1))], m.group(1).strip(), m.group(2).strip()
     return None
+
+
+# between the two halves of a bilingual heading: a separator, or the seam
+# where Arabic letters meet Latin ones (a right-to-left PDF drops the "/")
+_BILINGUAL_SPLIT = re.compile(r"\s*[/|–—()]\s*|\s+-\s+|(?<=[ء-ي])\s*(?=[A-Za-z])|"
+                              r"(?<=[A-Za-z])\s*(?=[ء-ي])")
+
+
+def _bilingual_heading(s: str) -> str | None:
+    """"Experience / الخبرات", "اللغات| Languages", "/ الملف الشخصي Profile"
+    (Stage 2d): a heading written twice. Only when EVERY half is a known
+    heading of the SAME section - "Skills / Tools" stays content."""
+    parts = [p for p in _BILINGUAL_SPLIT.split(s) if p and P.norm(p)]
+    if len(parts) < 2 or len(parts) > 3:
+        return None
+    keys = {P.HEADING_OF.get(P.norm(p)) for p in parts}
+    return keys.pop() if len(keys) == 1 and None not in keys else None
 
 
 def _contact_label(line: str) -> tuple[str, str] | None:
@@ -140,7 +160,8 @@ def _date_rest(line: str, m: re.Match) -> str:
 
 def _split_parts(s: str) -> list[str]:
     """"Role - Company, Place" -> its parts, on the separators CVs use."""
-    parts = re.split(r"\s+(?:[—–|·]|-|at|@|لدى|في شركة)\s+|\s*\|\s*|\s*[—–·]\s*", s)
+    # "في شركة": the word شركة ("company") is part of the employer's name
+    parts = re.split(r"\s+(?:[—–|·]|-|at|@|لدى|في(?=\s+شركة))\s+|\s*\|\s*|\s*[—–·]\s*", s)
     return [p for p in (_strip_edges(x) for x in parts) if p]
 
 
@@ -276,6 +297,14 @@ def _parse_header(region: list[str], out: dict, lang: str) -> list[str]:
         if lab:
             kind, ln = lab
             pending = kind
+            # "Address: Via Torrebella 22, Castelmare" - a LABELLED address is
+            # the whole value, house number and all (2d)
+            if kind == "address" and not c["address"] and _words(ln) <= 8 \
+                    and not (P.EMAIL.search(ln) or P.URL.search(ln) or _phones(ln)):
+                c["address"] = _strip_edges(ln)
+                seen_contact = True
+                pending = None
+                continue
         used = False
         for e in P.EMAIL.findall(ln):
             if not c["email"]:
@@ -364,6 +393,34 @@ def _chip(line: str, *, marked_only: bool) -> dict | None:
     return {"metric": metric, "label": label}
 
 
+def _tile(a: str, b: str) -> bool:
+    """A figure ALONE on its line with a short caption under it."""
+    return (bool(re.fullmatch(r"\d+(?:[.,٫٬]\d+)*", a)) and not P.YEAR_RE.fullmatch(a)
+            and not re.search(r"\d", b) and _words(b) <= 4 and len(b) <= 30
+            and not _contactish(b) and not _heading(b) and not _SENT_END.search(b))
+
+
+def _take_tiles(lines: list[str], chips: list[dict]) -> list[str]:
+    """FIGURE TILES WITHOUT A MARK (Stage 2d): "12" over "Years experience",
+    "300" over "New hires", side by side under the name. A bare number is a
+    house number as often as a headline figure, so only a RUN of two or more
+    figure-over-caption pairs in the header counts; anything less stays."""
+    rows = [x.strip() for x in lines if x.strip()]
+    out, i = [], 0
+    while i < len(rows):
+        j, found = i, []
+        while j + 1 < len(rows) and _tile(rows[j], rows[j + 1]):
+            found.append({"metric": rows[j], "label": rows[j + 1]})
+            j += 2
+        if len(found) >= 2:
+            chips += found[:max(0, P.MAX_CHIPS - len(chips))]
+            i = j
+            continue
+        out.append(rows[i])
+        i += 1
+    return out
+
+
 def _take_chips(lines: list[str], chips: list[dict], *, marked_only: bool) -> list[str]:
     """Move up to MAX_CHIPS stat lines into `chips`; return the other lines.
     In an Achievements section a figure may also sit ALONE above its caption."""
@@ -427,6 +484,9 @@ def _body_lines(lines: list[str], source: str) -> list[str]:
     return out
 
 
+_NUM_HEAD = re.compile(r"^(?:\d{1,2}|[٠-٩]{1,2})\s*[.)\-–]\s+")
+
+
 def _entries(lines: list[str]) -> list[dict]:
     """Group lines into dated entries: {head: [...], start, end, body: [...]}.
     A line with a date and text starts an entry (its text is the head, the
@@ -445,6 +505,11 @@ def _entries(lines: list[str]) -> list[dict]:
         x = raw.strip()
         if not x:
             continue
+        # "1) Site Engineer at Calder, Ferrisvale (2019 - Present)": a NUMBERED
+        # line with a date range is an entry, not a bullet (2d)
+        num = _NUM_HEAD.match(x)
+        if num and P.RANGE.search(x) and _words(x) <= 16:
+            x = x[num.end():]
         d = _find_dates(x) if not _is_bullet(x) else None
         if d and _words(x) <= 16:
             start, end, rest = d
@@ -505,6 +570,11 @@ def _experience(lines: list[str], source: str, left: list[str]) -> list[dict]:
             left += e["body"]
             continue
         parts = _split_parts(e["head"][0])
+        if len(parts) == 1 and len(e["head"]) == 1:
+            # "محاسب في مكتب الدقة، الخبر": role في/لدى employer, on the one line (2d)
+            two = [_strip_edges(p) for p in re.split(r"\s+(?:في|لدى)\s+", parts[0], maxsplit=1)]
+            if len(two) == 2 and all(two):
+                parts = two
         role = parts[0] if parts else ""
         company = location = ""
         if len(parts) > 1:
@@ -688,7 +758,8 @@ def _recognition(lines: list[str], left: list[str]) -> list[dict]:
         m = (re.match(r"^(.+?)\s+[—–\-|]\s+(.+)$", x)
              # "Title (2023)" and "Title, Issuer, 2022": the year marks the detail
              or re.match(rf"^(.+?)\s*\(([^()]*{P.YEAR}[^()]*)\)$", x)
-             or re.match(rf"^([^,،]+)[,،]\s*([^,،]+[,،]\s*{P.YEAR})$", x))
+             or re.match(rf"^([^,،]+)[,،]\s*([^,،]+[,،]\s*{P.YEAR})$", x)
+             or re.match(rf"^([^,،]+)[,،]\s*({P.YEAR})$", x))           # "Title, 2018"
         if m:
             out.append({"title": _strip_edges(m.group(1)), "detail": m.group(2).strip()})
             i += 1
@@ -747,6 +818,233 @@ def _references(lines: list[str], left: list[str]) -> list[dict]:
     return [r for r in out if r["name"]]
 
 
+# ---- 1b. Europass-style label | value rows (Stage 2d) ------------------------------------------
+
+_FOLD = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا",
+                       "ى": "ي", "ة": "ه"})
+
+
+def _fold(s: str) -> str:
+    """Letter-for-letter fold (same length): lower case, hamza alefs, yeh, teh marbuta."""
+    return "".join(c.lower() if len(c.lower()) == 1 else c for c in s).translate(_FOLD)
+
+
+_EP_LABELS = sorted(((_fold(w), role) for role, ws in P.EUROPASS.items() for w in ws),
+                    key=lambda x: -len(x[0]))
+_EP_HEAD = {"en": {"experience": "Experience", "education": "Education", "languages": "Languages",
+                   "skills": "Skills", "tools": "Tools", "recognition": "Certificates",
+                   "other": "Additional information"},
+            "ar": {"experience": "الخبرات", "education": "التعليم", "languages": "اللغات",
+                   "skills": "المهارات", "tools": "الأدوات", "recognition": "الشهادات",
+                   "other": "معلومات إضافية"}}
+
+
+def _ep_label(line: str, source: str) -> tuple[str, str] | None:
+    """(role, value on the same line) when `line` starts with a row label.
+    Word and text files: the label is its own paragraph (a table cell) or is
+    followed by ":" / a tab. PDF: the value may follow after a space or even
+    glued on ("الاسمنادين سمير حداد"), but never inside a word."""
+    s = line.strip()
+    f = _fold(s)
+    for w, role in _EP_LABELS:
+        if not f.startswith(w):
+            continue
+        rest = s[len(w):]
+        c = rest[:1]
+        if c and c not in ":：|\t":
+            if source != "pdf":
+                if rest.lstrip()[:1] not in (":", "：", "|"):
+                    continue
+            elif c.isascii() and c.isalpha() and c.islower() and w[-1:].isascii():
+                continue                       # "Addressed ...": the label word goes on
+        return role, rest.strip(" 	:：|")
+    return None
+
+
+def _cefr_level(s: str) -> int | None:
+    m = P.CEFR.search(s)
+    if m:
+        return P.CEFR_LEVEL[m.group(1)]
+    low = s.casefold()
+    return next((i for w, i in P.CEFR_WORDS.items() if w in low), None)
+
+
+def _other_languages(v: str, source: str) -> list[tuple[str, int | None]]:
+    """"English – B2, French – C1" -> [(English, 2), (French, 1)]. A right-to-
+    left PDF hands the list back runs last-to-first with each code BEFORE its
+    name ("C1 – ، الفرنسية B2 – الإنجليزية"); that shape is read as it is."""
+    if source == "pdf":
+        rev = re.findall(r"([ABC][12])\s*[–—\-:]\s*[،,]?\s*([ء-ي]+)", v)
+        if rev:
+            return [(n, P.CEFR_LEVEL[c[0]]) for c, n in reversed(rev)]
+    out = []
+    for item in re.split(r"\s*[,،;]\s*", v):
+        item = _strip_edges(item)
+        if not item:
+            continue
+        lvl = _cefr_level(item)
+        if lvl is None:
+            out.append((item, None))
+            continue
+        m = P.CEFR.search(item)
+        cut = m.start() if m else min(item.casefold().find(w) for w in P.CEFR_WORDS
+                                      if w in item.casefold())
+        name = _strip_edges(item[:cut]).strip("( ")
+        if name:
+            out.append((name, lvl))
+    return out
+
+
+def _europass(lines: list[str], source: str, lang: str) -> list[str]:
+    """EUROPASS-STYLE CVs (Stage 2d): every fact in a label | value row
+    ("Dates" | "2019 - present", "Occupation or position held" | "...").
+    When rows with at least three different strong labels are found (two
+    with "Dates"), the rows are rewritten as the lines the reader already
+    understands - the name and contact block on top, each job as
+    "role | employer | dates" under an Experience heading, each language
+    as "name - level" - and every other line stays where it was. Values are
+    copied as written; nothing is added except CVStand's own level word for a
+    CEFR code or a mother tongue. Rows the résumé has no field for
+    (nationality, sector, driving licence) go to "Could not place this"."""
+    labs = [_ep_label(x, source) if x.strip() else None for x in lines]
+    roles = {lab[0] for lab in labs if lab}
+    strong = roles & P.EUROPASS_STRONG
+    if len(strong) < 3 and not (len(strong) >= 2 and "dates" in roles):
+        return lines
+    lw = "ar" if lang == "ar" else "en"
+    H = _EP_HEAD[lw]
+    items: list[list] = []                 # ["row", role, raw line, [values]] | ["line", text]
+    in_row = False
+    for x, lab in zip(lines, labs):
+        if lab:
+            items.append(["row", lab[0], x.strip(), [lab[1]] if lab[1] else []])
+            in_row = True
+        elif not x.strip():
+            if not in_row:
+                items.append(["line", x])
+        elif _heading(x):
+            items.append(["line", x])
+            in_row = False
+        elif in_row:
+            items[-1][3].append(x.strip())
+        else:
+            items.append(["line", x])
+
+    personal: dict[str, str] = {}
+    body: list[str] = []
+    others: list[str] = []
+    pre: list[str] = []
+    cur: dict | None = None
+    last_lang: int | None = None           # index in body of a language still without level
+
+    def flush() -> None:
+        nonlocal cur
+        if not cur:
+            cur = None
+            return
+        dates = cur.get("dates", "")
+        if cur.get("role"):
+            head = " | ".join(p for p in (cur["role"], cur.get("employer", ""), dates) if p)
+            body.extend([H["experience"], head])
+            prev = ""
+            for b in cur.get("bullets", []):
+                # a PDF value wraps: a line that does not follow a full stop goes on
+                body.append(b if source == "pdf" and prev and not _SENT_END.search(prev)
+                            else "- " + b)
+                prev = b
+        elif cur.get("degree"):
+            body.extend([H["education"],
+                         " | ".join(p for p in (cur["degree"], cur.get("school", ""), dates)
+                                    if p)])
+        else:
+            others.extend(v for k, v in cur.items() if k not in ("left", "bullets") and v)
+            others.extend(cur.get("bullets", []))
+        others.extend(cur.get("left", []))
+        cur = None
+
+    seen_row = False
+    for it in items:
+        if it[0] == "line":
+            if not seen_row and it[1].strip() and not _heading(it[1]):
+                pre.append(it[1].strip())       # "Europass Curriculum Vitae", "السيرة الذاتية"
+            elif seen_row or it[1].strip():
+                if _heading(it[1]) and _heading(it[1])[0] == "contact":
+                    continue
+                body.append(it[1])
+            continue
+        seen_row = True
+        _, role, raw, vals = it
+        v = vals[0] if vals else ""
+        extra = vals[1:]
+        if role in ("name", "title", "address", "phone", "email", "site"):
+            if v and role not in personal:
+                personal[role] = v
+            else:
+                others.extend(vals)
+            others.extend(extra if v and role in personal and personal[role] == v else [])
+        elif role == "dates":
+            flush()
+            cur = {"dates": v, "left": extra}
+        elif role in ("role", "employer", "degree", "school"):
+            if cur is None or role in cur:
+                flush()
+                cur = {"left": []}
+            cur[role] = v
+            cur["left"] += extra
+        elif role == "bullets":
+            if cur is None:
+                cur = {"left": []}
+            cur.setdefault("bullets", []).extend(vals)
+        elif role == "native":
+            for name in (n for n in (_strip_edges(p) for p in re.split(r"[,،;]", " ".join(vals)))
+                         if n):
+                body.extend([H["languages"], f"{name} - {P.level_word('language', 0, lw)}"])
+            last_lang = None
+        elif role == "other_lang":
+            for name, lvl in _other_languages(" ".join(vals), source):
+                body.append(H["languages"])
+                if lvl is None:
+                    body.append(name)
+                    last_lang = len(body) - 1
+                else:
+                    body.append(f"{name} - {P.level_word('language', lvl, lw)}")
+                    last_lang = None
+        elif role == "self":
+            lvl = _cefr_level(" ".join(vals))
+            if lvl is not None and last_lang is not None:
+                body[last_lang] += f" - {P.level_word('language', lvl, lw)}"
+                last_lang = None
+            else:
+                others.append(raw if not vals else f"{raw}: {' '.join(vals)}")
+        elif role in ("skills", "tools", "recognition"):
+            body.extend([H[role]] + vals)
+        else:                                   # skip: a row the résumé has no field for
+            others.append(raw if not vals or v in raw else f"{raw}: {' '.join(vals)}")
+    flush()
+
+    head: list[str] = []
+    if personal.get("name"):
+        head.append(personal["name"])
+        if personal.get("title"):
+            head.append(personal["title"])
+    elif personal.get("title"):
+        others.append(personal["title"])
+    for role, label in (("email", "Email"), ("phone", "Phone"), ("address", "Address"),
+                        ("site", "Website")):
+        if personal.get(role):
+            val = personal[role]
+            if role == "address" and source == "pdf":
+                val = _strip_edges(repair_rtl_value(val))
+            head.append(f"{label}: {val}")
+    out = head
+    if pre:
+        out += [H["other"]] + pre
+    out += body
+    if others:
+        out += [H["other"]] + others
+    return out
+
+
 # ---- the reader ---------------------------------------------------------------------------
 
 def empty_fields() -> dict[str, Any]:
@@ -759,13 +1057,14 @@ def empty_fields() -> dict[str, Any]:
 
 def read(text: str, lang: str = "en", source: str = "text") -> tuple[dict, list[str]]:
     """(résumé fields incl. "lang", lines it could not place)."""
-    lines = clean_lines(text, source)
     cv_lang = _detect_lang(text) if text.strip() else lang
+    lines = _europass(clean_lines(text, source), source, cv_lang)
     secs = _sections(lines)
     _rescue_entries(secs)
     out = empty_fields()
     unplaced: list[str] = []
-    region = _take_chips(_header_region(secs), out["achievements"], marked_only=True)
+    region = _take_tiles(_header_region(secs), out["achievements"])
+    region = _take_chips(region, out["achievements"], marked_only=True)
     secs[0].lines = _take_chips(secs[0].lines, out["achievements"], marked_only=True)
     head_left = _parse_header(region, out, cv_lang)
     if head_left:

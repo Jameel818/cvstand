@@ -66,6 +66,8 @@ def as_text(d: dict, lang: str) -> str:
 SAMPLES = ROOT / "tests" / "fixtures" / "cv_import_samples"
 # HELD OUT (Stage 2c): scored, never tuned against (tools/make_cv_import_blind.py)
 BLIND = ROOT / "tests" / "fixtures" / "cv_import_blind"
+# HELD OUT (Stage 2d): written after the 2d fixes, scored once (tools/make_cv_import_blind2.py)
+BLIND2 = ROOT / "tests" / "fixtures" / "cv_import_blind2"
 
 
 def samples(where: Path = SAMPLES) -> list[tuple[str, str, bytes, dict]]:

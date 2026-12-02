@@ -29,12 +29,14 @@ def main() -> int:
                     help="score the fictional non-CVStand samples instead (strict: every field)")
     ap.add_argument("--blind", action="store_true",
                     help="score the HELD-OUT set (tests/fixtures/cv_import_blind/); never tune on it")
+    ap.add_argument("--blind2", action="store_true",
+                    help="score HELD-OUT set 2 (tests/fixtures/cv_import_blind2/, Stage 2d)")
     a = ap.parse_args()
 
     from app import cv_import, importer
     from tests import cv_import_fixtures as F
 
-    if a.samples or a.blind:
+    if a.samples or a.blind or a.blind2:
         return samples(a, cv_import, importer, F)
 
     cache = Path(a.cache) if a.cache else None
@@ -58,7 +60,7 @@ def main() -> int:
 
     tot_ok = tot = 0
     for (lang, label), (fn, blob) in files.items():
-        if a.only and a.only not in f"{lang} {label}":
+        if a.only and not any(o in f"{lang} {label}" for o in a.only.split(",")):
             continue
         kind, text = importer.read_upload(fn, blob)
         got = cv_import.run_rules(text, lang, kind)
@@ -79,8 +81,8 @@ def samples(a, cv_import, importer, F) -> int:
     """Strict score + WRONG EXTRAS. net = (correct - wrong extras) / total:
     an entry the user must delete costs as much as one they must type."""
     tot_ok = tot = tot_x = 0
-    for key, name, blob, want in F.samples(F.BLIND if a.blind else F.SAMPLES):
-        if a.only and a.only not in key:
+    for key, name, blob, want in F.samples(F.BLIND2 if a.blind2 else F.BLIND if a.blind else F.SAMPLES):
+        if a.only and not any(o in key for o in a.only.split(",")):
             continue
         kind, text = importer.read_upload(name, blob)
         got = cv_import.run_rules(text, want["lang"], kind)

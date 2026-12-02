@@ -272,10 +272,42 @@ def _page_text(page) -> str:
     pieces: list[str] = []
     page.extract_text(visitor_text=lambda t, *_: pieces.append(t))
     joined = "".join(pieces)
-    if joined == out or len(joined) > 1.1 * len(out) + 100:
+    if len(joined) > 1.1 * len(out) + 100:
         return out
     it = iter(joined)
-    return joined if all(ch in it for ch in out) else out
+    if joined != out and not all(ch in it for ch in out):
+        return out
+    return "".join(_digits_one_way(pieces))
+
+
+_AR_DIGIT_RUN = re.compile(r"[٠-٩۰-۹](?:[٠-٩۰-۹٫٬.,]*"
+                           r"[٠-٩۰-۹])?")
+
+
+def _digits_one_way(pieces: list[str]) -> list[str]:
+    """ARABIC-INDIC DIGITS (Stage 2d, measured 2026-12-02). pypdf counts them
+    as direction-NEUTRAL: it prepends them (reversing the number) while the
+    last strong letter it saw was right-to-left, and appends them (correct
+    order) after a left-to-right one - so "١٢" drawn after an e-mail address
+    came out right and "٣٠٠" drawn after an Arabic caption came out "٠٠٣".
+    textfix reverses every Arabic-Indic number in PDF text, so a piece made
+    only of neutral characters in a left-to-right stretch is turned the same
+    way here first. Same direction test as pypdf's own."""
+    try:
+        from pypdf._text_extraction import (CUSTOM_RTL_MAX, CUSTOM_RTL_MIN,
+                                            CUSTOM_RTL_SPECIAL_CHARS, is_char_neutral,
+                                            is_char_rtl)
+    except ImportError:                      # another pypdf: leave the text as it is
+        return pieces
+    rtl, out = False, []
+    for p in pieces:
+        strong = [c for c in p if not is_char_neutral(c, CUSTOM_RTL_SPECIAL_CHARS)]
+        if strong:
+            rtl = is_char_rtl(strong[-1], CUSTOM_RTL_MIN, CUSTOM_RTL_MAX)
+        elif not rtl:
+            p = _AR_DIGIT_RUN.sub(lambda m: m.group(0)[::-1], p)
+        out.append(p)
+    return out
 
 
 def _pdf_text(blob: bytes) -> str:
