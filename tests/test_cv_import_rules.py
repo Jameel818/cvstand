@@ -720,3 +720,73 @@ def test_accuracy_on_fictional_cvs_in_other_layouts():
         assert ok / total >= SAMPLE_FLOOR, (key, miss)
         ok_all, total_all = ok_all + ok, total_all + total
     assert ok_all / total_all >= SAMPLE_FLOOR
+
+
+# ---- Stage 2c (2026-12-02) ------------------------------------------------------------------
+
+@pytest.mark.parametrize("raw,want", [
+    ("مشروع٠٠٢+ سنة خبرة٢١+", "+٢٠٠ مشروع\n+١٢ سنة خبرة"),      # stat strip, digits reversed
+    ("أنظمة الهوية البصرية95%", "أنظمة الهوية البصرية 95%"),     # a skill bar is NOT a chip
+    (".قادت تصميم ثلاث مدارس حكومية", "قادت تصميم ثلاث مدارس حكومية."),
+    ("+962 7 5550 1234 :الهاتف", "الهاتف: +962 7 5550 1234"),
+    ("دبي· ديوان للتصميم", "ديوان للتصميم · دبي"),
+    ("Acme· ديوان للتصميم", "Acme· ديوان للتصميم"),            # not all Arabic: left alone
+    ("العنوان: إربد", "العنوان: إربد"),
+])
+def test_stage_2c_right_to_left_repairs(raw, want):
+    assert repair_rtl_line(raw) == want
+
+
+def test_pdf_text_keeps_the_pieces_pypdf_drops():
+    """pypdf drops the run before a right-to-left/left-to-right switch: the
+    "+" of the phone, a label's ":" and a sentence's final "."."""
+    blob = (F.SAMPLES / "ar1.pdf").read_bytes()
+    from pypdf import PdfReader
+    plain = PdfReader(io.BytesIO(blob)).pages[0].extract_text()
+    assert "+" not in plain.split("الهاتف")[0].splitlines()[-1]      # what pypdf alone gives
+    kind, text = importer.read_upload("ar1.pdf", blob)
+    got = cv_import.run_rules(text, "ar", kind)["resume"]
+    assert got["contact"]["phone"] == "+962 7 5550 1234"
+    assert [a["metric"] for a in got["achievements"]] == ["+٢٠٠", "+١٢"]
+    assert "قادت تصميم ثلاث مدارس حكومية." in got["experience"][0]["bullets"]
+
+
+@pytest.mark.parametrize("key", ["en1", "ar2"])
+def test_two_column_name_and_title_after_the_sidebar(key):
+    want = next(w for k, _, _, w in F.samples() if k == key)
+    name, blob = next((n, b) for k, n, b, _ in F.samples() if k == key)
+    kind, text = importer.read_upload(name, blob)
+    got = cv_import.run_rules(text, want["lang"], kind)["resume"]
+    assert importer._key(got["name"]) == importer._key(want["name"])
+    assert got["title"] == want["title"]
+    assert [x["name"] for x in got["languages"]] == [x["name"] for x in want["languages"]]
+
+
+def test_a_sidebar_tail_that_is_not_a_name_stays_where_it_is():
+    text = "\n".join(["Contact", "a@example.com", "Languages", "English (Native)",
+                      "French (Fluent)", "Spanish (Basic)", "Profile", "I like maps."])
+    got, _ = R.read(text, "en", "pdf")
+    assert got["name"] == "" and len(got["languages"]) == 3
+    text = text.replace("Spanish (Basic)", "Spanish (Basic)\nteam coaching\nmentoring")
+    got, _ = R.read(text, "en", "pdf")
+    assert got["name"] == ""                      # lower-case phrases are not a person's name
+
+
+def test_no_wrong_extra_entries_on_the_tuning_samples():
+    for key, name, blob, want in F.samples():
+        kind, text = importer.read_upload(name, blob)
+        got = cv_import.run_rules(text, want["lang"], kind)["resume"]
+        assert F.extras(want, got) == [], key
+
+
+def test_the_held_out_set_is_there_and_fictional():
+    """The BLIND set is scored by tools/cv_import_accuracy.py --blind and never
+    tuned against, so there is no accuracy floor on it here - only its shape."""
+    import re as _re
+    blind = F.samples(F.BLIND)
+    kinds = [n.rsplit(".", 1)[1] for _, n, _, _ in blind]
+    assert len(blind) == 6 and sum(k[:2] == "ar" for k, *_ in blind) == 3
+    assert kinds.count("pdf") >= 3 and kinds.count("docx") >= 2 and kinds.count("txt") >= 1
+    for _, _, _, w in blind + F.samples():
+        assert _re.search(r"@example\.(com|org|net)$", w["contact"]["email"])
+        assert "555" in w["contact"]["phone"].translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))

@@ -576,8 +576,14 @@ body.builder-body { overflow: hidden; }
 .imp-chips span { font-size: 12.5px; background: var(--bg-alt); border-radius: var(--r-pill); padding: 3px 10px; }
 .imp-none { color: var(--muted); font-size: 13.5px; }
 /* "Could not place this": the found fields above keep scrolling in what is left. */
-.import-unplaced { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.import-unplaced { flex: none; }
 .import-unplaced[hidden] { display: none; }
+.import-unplaced-body { display: flex; flex-direction: column; gap: 6px; margin-block-start: 6px; }
+.import-unplaced-toggle {
+  cursor: pointer; font-size: 13px; font-weight: 600; color: var(--brand);
+  padding-block: 8px; min-block-size: 24px; list-style-position: inside;
+}
+.import-unplaced-toggle:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: var(--r-xs); }
 .import-unplaced-title { font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .import-unplaced textarea { background: var(--bg-alt); max-block-size: 22vh; min-block-size: 64px; }
 .import-unplaced-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }

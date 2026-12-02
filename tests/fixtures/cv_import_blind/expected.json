@@ -1,0 +1,484 @@
+{
+ "enb1": {
+  "name": "Odessa Brightwell",
+  "title": "UX Researcher",
+  "contact": {
+   "email": "odessa.b@example.com",
+   "phone": "+1 555 0142 778",
+   "address": "Larkspur Bay",
+   "site": "odessabrightwell.example.com"
+  },
+  "summary": "Researcher who helps product teams stop guessing. I plan studies that fit a sprint and turn findings into decisions.",
+  "experience": [
+   {
+    "role": "Senior UX Researcher",
+    "company": "Halcyon Apps",
+    "location": "Larkspur Bay",
+    "start": "April 2021",
+    "end": "Present",
+    "bullets": [
+     "Set up a monthly research panel of 300 customers.",
+     "Cut onboarding drop-off by a fifth after two studies."
+    ]
+   },
+   {
+    "role": "UX Researcher",
+    "company": "Northpine Software",
+    "location": "Glenmoor",
+    "start": "August 2017",
+    "end": "March 2021",
+    "bullets": [
+     "Ran more than 90 moderated usability sessions."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "MSc Human-Computer Interaction",
+    "school": "Glenmoor University",
+    "start": "2015",
+    "end": "2017"
+   }
+  ],
+  "skills": [
+   {
+    "name": "Usability Testing",
+    "level": "Expert"
+   },
+   {
+    "name": "Survey Design",
+    "level": "Advanced"
+   },
+   {
+    "name": "Journey Mapping",
+    "level": "Proficient"
+   }
+  ],
+  "tools": [],
+  "languages": [
+   {
+    "name": "English",
+    "level": "Native"
+   },
+   {
+    "name": "Portuguese",
+    "level": "Fluent"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "Research Excellence Award",
+    "detail": "Halcyon Apps, 2023"
+   }
+  ],
+  "achievements": [],
+  "references": []
+ },
+ "enb2": {
+  "name": "Caspian Ferreira",
+  "title": "Product Analyst",
+  "contact": {
+   "email": "caspian.ferreira@example.net",
+   "phone": "(555) 016-2290",
+   "address": "Westbridge",
+   "site": ""
+  },
+  "summary": "Analyst who builds the reports people actually open. Comfortable from raw tables to the board slide.",
+  "experience": [
+   {
+    "role": "Product Analyst",
+    "company": "Quorra Retail",
+    "location": "Westbridge",
+    "start": "2020",
+    "end": "Present",
+    "bullets": [
+     "Built the weekly trading dashboard used by twelve buyers.",
+     "Moved reporting from spreadsheets to one shared model."
+    ]
+   },
+   {
+    "role": "Junior Data Analyst",
+    "company": "Fieldmark Insights",
+    "location": "Ostend Vale",
+    "start": "2017",
+    "end": "2020",
+    "bullets": [
+     "Cleaned survey data for national retail studies."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "BSc Mathematics",
+    "school": "Ostend Vale University",
+    "start": "2014",
+    "end": "2017"
+   }
+  ],
+  "skills": [
+   {
+    "name": "SQL",
+    "level": "Expert"
+   },
+   {
+    "name": "Python",
+    "level": "Advanced"
+   },
+   {
+    "name": "Data Visualisation",
+    "level": "Advanced"
+   },
+   {
+    "name": "Experiment Design",
+    "level": "Proficient"
+   }
+  ],
+  "tools": [
+   "Tableau",
+   "dbt",
+   "Looker"
+  ],
+  "languages": [
+   {
+    "name": "English",
+    "level": "Native"
+   },
+   {
+    "name": "Portuguese",
+    "level": "Conversational"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "Analytics Team of the Year",
+    "detail": "Quorra Retail, 2022"
+   }
+  ],
+  "achievements": [
+   {
+    "metric": "8+",
+    "label": "Years Experience"
+   },
+   {
+    "metric": "120",
+    "label": "Dashboards Built"
+   },
+   {
+    "metric": "35%",
+    "label": "Faster Reporting"
+   }
+  ],
+  "references": []
+ },
+ "enb3": {
+  "name": "Ines Halloway",
+  "title": "Logistics Coordinator",
+  "contact": {
+   "email": "ines.halloway@example.com",
+   "phone": "+353 555 0187",
+   "address": "Kestrel Bay",
+   "site": ""
+  },
+  "summary": "Coordinator who keeps vans moving and paperwork right first time.",
+  "experience": [
+   {
+    "role": "Logistics Coordinator",
+    "company": "Northvale Freight",
+    "location": "Kestrel Bay",
+    "start": "2019",
+    "end": "Present",
+    "bullets": [
+     "Plan daily routes for a fleet of 22 vans.",
+     "Handle customs paperwork for EU shipments."
+    ]
+   },
+   {
+    "role": "Warehouse Administrator",
+    "company": "Pellam Stores",
+    "location": "Dunross",
+    "start": "2015",
+    "end": "2019",
+    "bullets": [
+     "Kept stock records for three sites."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "BA Business Studies",
+    "school": "Dunross Institute of Technology",
+    "start": "2012",
+    "end": "2015"
+   }
+  ],
+  "skills": [
+   {
+    "name": "Route Planning",
+    "level": ""
+   },
+   {
+    "name": "Inventory Management",
+    "level": ""
+   },
+   {
+    "name": "Customs Compliance",
+    "level": ""
+   }
+  ],
+  "tools": [
+   "SAP",
+   "Excel",
+   "Transporeon"
+  ],
+  "languages": [
+   {
+    "name": "English",
+    "level": "Native"
+   },
+   {
+    "name": "German",
+    "level": "Conversational"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "Certificate in Freight Forwarding",
+    "detail": "Irish Logistics Institute, 2020"
+   }
+  ],
+  "achievements": [],
+  "references": []
+ },
+ "arb1": {
+  "name": "ليلى سعيد العمري",
+  "title": "أخصائية موارد بشرية",
+  "contact": {
+   "email": "layla.omari@example.com",
+   "phone": "+966 55 555 0134",
+   "address": "جدة",
+   "site": ""
+  },
+  "summary": "أخصائية موارد بشرية تركّز على التوظيف العادل وتطوير الموظفين الجدد في الشركات المتوسطة.",
+  "experience": [
+   {
+    "role": "أخصائية موارد بشرية أولى",
+    "company": "شركة البيان للخدمات",
+    "location": "جدة",
+    "start": "سبتمبر 2021",
+    "end": "حتى الآن",
+    "bullets": [
+     "أعادت تصميم مسار تعريف الموظفين الجدد.",
+     "خفّضت مدة التوظيف إلى ثلاثة أسابيع."
+    ]
+   },
+   {
+    "role": "منسقة توظيف",
+    "company": "مجموعة الأفق القابضة",
+    "location": "مكة المكرمة",
+    "start": "يناير 2018",
+    "end": "أغسطس 2021",
+    "bullets": [
+     "نسّقت مقابلات أكثر من مئتي مرشح سنوياً."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "بكالوريوس إدارة الموارد البشرية",
+    "school": "جامعة الشاطئ",
+    "start": "2013",
+    "end": "2017"
+   }
+  ],
+  "skills": [
+   {
+    "name": "التوظيف والاختيار",
+    "level": "خبير"
+   },
+   {
+    "name": "علاقات الموظفين",
+    "level": "متقدم"
+   },
+   {
+    "name": "تخطيط التدريب",
+    "level": "متمكن"
+   }
+  ],
+  "tools": [],
+  "languages": [
+   {
+    "name": "العربية",
+    "level": "اللغة الأم"
+   },
+   {
+    "name": "الإنجليزية",
+    "level": "بطلاقة"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "شهادة أخصائي موارد بشرية معتمد",
+    "detail": "معهد الإدارة الحديثة، 2020"
+   }
+  ],
+  "achievements": [],
+  "references": []
+ },
+ "arb2": {
+  "name": "يوسف خالد النجار",
+  "title": "مهندس شبكات",
+  "contact": {
+   "email": "yousef.najjar@example.net",
+   "phone": "+962 79 555 0147",
+   "address": "عمّان",
+   "site": ""
+  },
+  "summary": "مهندس شبكات يبني شبكات مستقرة للفروع ويوثّق كل تغيير بوضوح.",
+  "experience": [
+   {
+    "role": "مهندس شبكات أول",
+    "company": "شركة جسور للاتصالات",
+    "location": "عمّان",
+    "start": "2019",
+    "end": "Present",
+    "bullets": [
+     "صمّم شبكة الفروع لأربعين موقعاً.",
+     "خفّض أعطال الربط الشهرية إلى النصف."
+    ]
+   },
+   {
+    "role": "مهندس دعم فني",
+    "company": "مؤسسة النبع للأنظمة",
+    "location": "إربد",
+    "start": "2015",
+    "end": "2019",
+    "bullets": [
+     "تابع بلاغات الأعطال لأكثر من خمسين عميلاً."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "بكالوريوس هندسة الاتصالات",
+    "school": "جامعة البلقاء الحديثة",
+    "start": "2010",
+    "end": "2015"
+   }
+  ],
+  "skills": [
+   {
+    "name": "تصميم الشبكات",
+    "level": "خبير"
+   },
+   {
+    "name": "أمن الشبكات",
+    "level": "متقدم"
+   },
+   {
+    "name": "حل المشكلات",
+    "level": "متمكن"
+   }
+  ],
+  "tools": [
+   "Cisco IOS",
+   "Wireshark",
+   "FortiGate"
+  ],
+  "languages": [
+   {
+    "name": "العربية",
+    "level": "اللغة الأم"
+   },
+   {
+    "name": "English",
+    "level": "بطلاقة"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "CCNP Enterprise",
+    "detail": "Cisco, 2021"
+   }
+  ],
+  "achievements": [],
+  "references": []
+ },
+ "arb3": {
+  "name": "سارة محمود الشامي",
+  "title": "محاسبة قانونية",
+  "contact": {
+   "email": "sara.shami@example.org",
+   "phone": "٠٥٥٥ ٠١٩ ٣٣٢١",
+   "address": "الشارقة",
+   "site": ""
+  },
+  "summary": "محاسبة قانونية بخبرة في الشركات التجارية الصغيرة والمتوسطة وإعداد الإقرارات الضريبية.",
+  "experience": [
+   {
+    "role": "محاسبة رئيسية",
+    "company": "شركة الندى للتجارة",
+    "location": "الشارقة",
+    "start": "٢٠٢٠",
+    "end": "الآن",
+    "bullets": [
+     "أعدّت القوائم المالية الربعية.",
+     "أدارت ملف ضريبة القيمة المضافة."
+    ]
+   },
+   {
+    "role": "محاسبة",
+    "company": "مكتب الرازي للتدقيق",
+    "location": "دبي",
+    "start": "٢٠١٦",
+    "end": "٢٠٢٠",
+    "bullets": [
+     "راجعت حسابات أكثر من ثلاثين عميلاً."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "بكالوريوس محاسبة",
+    "school": "جامعة الشارقة الأهلية",
+    "start": "٢٠١٢",
+    "end": "٢٠١٦"
+   }
+  ],
+  "skills": [
+   {
+    "name": "التدقيق الداخلي",
+    "level": ""
+   },
+   {
+    "name": "إعداد الموازنات",
+    "level": ""
+   },
+   {
+    "name": "التحليل المالي",
+    "level": ""
+   }
+  ],
+  "tools": [
+   "Excel",
+   "QuickBooks"
+  ],
+  "languages": [
+   {
+    "name": "العربية",
+    "level": "اللغة الأم"
+   },
+   {
+    "name": "الإنجليزية",
+    "level": "محادثة"
+   }
+  ],
+  "recognition": [
+   {
+    "title": "زمالة المحاسبين القانونيين",
+    "detail": "المعهد العربي للمحاسبة، ٢٠١٩"
+   }
+  ],
+  "achievements": [],
+  "references": []
+ }
+}

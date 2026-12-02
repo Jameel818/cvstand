@@ -303,6 +303,33 @@ def test_no_leftovers_no_box(page, deployed_server, lang, leftovers):
     expect(page.locator("#import-unplaced")).to_be_hidden()
 
 
+TOGGLE = {"en": ("Show text we could not place (3)", "Hide text we could not place (3)"),
+          "ar": ("اعرض النص الذي تعذّر وضعه (3)", "أخفِ النص الذي تعذّر وضعه (3)")}
+
+
+@pytest.mark.parametrize("lang", ["en", "ar"])
+def test_on_a_phone_the_leftovers_wait_behind_a_toggle(page, deployed_server, lang):
+    """2026-12-02: on a phone the box took the found fields' room; it now
+    starts closed there (one line, with the count of lines) and open on a
+    wide screen."""
+    page.set_viewport_size({"width": 390, "height": 780})
+    _builder(page, deployed_server, lang)
+    _read_with_leftovers(page, lang, LEFTOVERS[lang])
+    show, hide = TOGGLE[lang]
+    toggle = page.locator("#import-unplaced-toggle")
+    expect(toggle).to_have_text(show)
+    expect(page.locator("#import-unplaced-text")).to_be_hidden()
+    toggle.click()
+    expect(toggle).to_have_text(hide)
+    expect(page.locator("#import-unplaced-text")).to_be_visible()
+    page.set_viewport_size({"width": 1280, "height": 860})
+    page.click('#import-review [data-import="cancel"]')
+    page.unroute("**/api/import")
+    _read_with_leftovers(page, lang, LEFTOVERS[lang])
+    expect(toggle).to_have_text(hide)                      # wide screen: open from the start
+    expect(page.locator("#import-unplaced-text")).to_be_visible()
+
+
 def test_the_box_is_cleared_between_two_imports(page, deployed_server):
     _builder(page, deployed_server)
     _read_with_leftovers(page, "en", LEFTOVERS["en"])

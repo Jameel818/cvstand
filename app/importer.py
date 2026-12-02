@@ -257,6 +257,27 @@ def _tidy(text: str) -> str:
     return text.strip()
 
 
+def _page_text(page) -> str:
+    """pypdf's page text WITH the pieces it drops. pypdf 6.x
+    (_text_extraction.get_display_str) throws away the text gathered so far
+    when one drawn run switches between right-to-left and left-to-right
+    letters; it hands that piece only to `visitor_text`. In Arabic PDFs that
+    is the "+" of a phone number, the ":" after a label, a sentence's final
+    "." and even a whole word (measured 2026-12-02 on Chromium PDFs). Every
+    flushed piece also goes to the visitor, in drawing order, so joining
+    them is the full text. Used only when pypdf's own text is a subsequence
+    of it and it is not much longer - anything else (a form XObject's text
+    reported twice) keeps pypdf's text."""
+    out = page.extract_text() or ""
+    pieces: list[str] = []
+    page.extract_text(visitor_text=lambda t, *_: pieces.append(t))
+    joined = "".join(pieces)
+    if joined == out or len(joined) > 1.1 * len(out) + 100:
+        return out
+    it = iter(joined)
+    return joined if all(ch in it for ch in out) else out
+
+
 def _pdf_text(blob: bytes) -> str:
     from pypdf import PdfReader
     from pypdf.errors import PdfReadError
@@ -272,7 +293,7 @@ def _pdf_text(blob: bytes) -> str:
         parts = []
         for p in reader.pages:
             _check_deadline()
-            parts.append(p.extract_text() or "")
+            parts.append(_page_text(p))
         text = "\n\n".join(parts)
         # PDFs store Arabic as PRESENTATION FORMS (one code per joined glyph
         # shape, U+FB50-FEFF) and Latin ligatures as single codes ("ﬁ"). NFKC

@@ -1545,12 +1545,25 @@
     }
     $("#import-summary").textContent = summary;
     const unplaced = (j.could_not_place || []).join("\n\n");
+    const box = $("#import-unplaced");
     $("#import-unplaced-text").value = unplaced;
     $("#import-copied").textContent = "";
-    $("#import-unplaced").hidden = !unplaced;
+    box.hidden = !unplaced;
+    box.dataset.n = unplaced.split("\n").filter((s) => s.trim()).length;
+    /* open on wide screens; on a phone it stays a one-line toggle so the
+       found fields keep the room (2026-12-02) */
+    box.open = !window.matchMedia("(max-width: 640px)").matches;
+    unplacedLabel();
     $("#import-replace").disabled = $("#import-add").disabled = other || n === 0;
     importStep("review");
   }
+
+  function unplacedLabel() {
+    const box = $("#import-unplaced");
+    const msg = box.open ? "Hide text we could not place (%(n)s)" : "Show text we could not place (%(n)s)";
+    $("#import-unplaced-toggle").textContent = T(msg).replace("%(n)s", box.dataset.n || "0");
+  }
+  $("#import-unplaced").addEventListener("toggle", unplacedLabel);
 
   /* The clipboard API needs a secure context and permission; the old
      select-and-copy still works where it is refused. "Copied" is said only

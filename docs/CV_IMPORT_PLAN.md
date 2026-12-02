@@ -66,3 +66,39 @@ F. Touches importer/routes/builder.js/builder.html/css/labels/config only; no te
   this is NOT a measure of unseen CVs. Wrong EXTRA entries are not scored (4 junk languages, see below).
 - Top misses: Arabic PDF figure strip (digit-reversed, glued); two-column name/title read as languages;
   Arabic PDF bullets without a marker glued; Arabic PDF phone loses "+".
+
+## Stage 2c — BLIND BASELINE (2026-12-02, reader of 2b57620, before any 2c change)
+- HELD-OUT set: 6 fictional CVs, `tests/fixtures/cv_import_blind/` (`tools/make_cv_import_blind.py`):
+  enb1 PDF two-column + colour header band; enb2 PDF infographic; enb3 DOCX Europass + text box;
+  arb1 PDF Arabic two-column + photo area; arb2 DOCX Arabic with English headings; arb3 TXT Arabic
+  e-mail style, Arabic-Indic digits. NEVER tune a rule against them; score only
+  (`tools/cv_import_accuracy.py --blind --misses`).
+- WRONG EXTRAS (new, `cv_import_fixtures.extras`): an entry the user would have to delete (key field
+  matches no expected entry; a contact field filled where the CV has none). net = (correct - extras) / total.
+- BLIND BASELINE: **132/224 = 58.9%, 14 wrong extras, net 52.7%.** This is the honest real-world estimate.
+  enb1 100% | enb2 73.9% (stat tiles, pill tools, "·" award) | enb3 34.3% (Europass label tables) |
+  arb1 62.9% (name/title lost, dates on the role line) | arb2 18.4% (English/bilingual headings not
+  recognised in an Arabic CV) | arb3 61.8% (numbered jobs "1) ... (dates)" not read as jobs).
+- Tuning set at the same moment: 287/298 = 96.3%, 4 wrong extras (en1, ar2 name+title as languages), net 95.0%.
+- Fixture fix (privacy, not tuning): arb1 and the 2b sample ar4 had phones without a "555" block
+  (ar4's was a real-looking UAE mobile); both now carry 555. Baseline re-measured on the unchanged reader:
+  identical.
+
+## Stage 2c — DONE 2026-12-02 (fixes tuned ONLY on the 8 samples + own exports)
+- READ stage (`importer._page_text`): pypdf 6.x drops the text gathered before a right-to-left /
+  left-to-right switch inside one drawn run (it gives it only to `visitor_text`). Lost: the phone's "+",
+  a label's ":", a sentence's final "." - and, in the blind arb1, the whole city. Now the visitor pieces are
+  joined (used only when pypdf's text is a subsequence of them and not >10% longer).
+- textfix: Arabic-Indic digits un-reversed; stat strip split one chip per line ("+٢٠٠ مشروع"); a final "."
+  drawn first moved back (this is what glued unmarked bullets); "value :label" -> "label: value"; a "·" list
+  with all-Arabic items put back in order (the glued dot is the tell).
+- rules: `_main_column_head` - in a two-column layout the name + title at the END of the last sidebar
+  section, right before Summary/Experience, go back to the header (only: 2 last lines, first one a
+  person's name, no level word, the section keeps 1+ entries of its own). Else nothing moves.
+- Scores: tuning set 298/298, 0 wrong extras (was 287/298, 4). Own exports 700/700 (was 696/698; the
+  restored text shows 2 more fields). BLIND, scored once after the fixes: **135/224 = 60.3%, 13 wrong
+  extras, net 54.5%** (baseline 58.9% / 14 / 52.7%). The blind set was NOT tuned against.
+- Blind misses left (layout families, for a future round on NEW samples, not these): Europass label/value
+  tables; Arabic CV with English or bilingual headings; numbered jobs "1) role في company (dates)" and
+  "Heading:" on its own line; stat tiles without a mark; dates on the role line in Arabic PDFs; icon
+  glyphs in the contact row; pill lists with no separator; a closing line ("مع خالص التحية") read as an award.

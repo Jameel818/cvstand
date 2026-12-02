@@ -866,6 +866,8 @@ _UI_AR: dict[str, str] = {
     "We could not place this text — copy anything you need":
         "تعذّر علينا وضع هذا النص — انسخ ما تحتاج إليه",
     "Press Ctrl+C to copy the selected text.": "اضغط Ctrl+C لنسخ النص المحدد.",
+    "Show text we could not place (%(n)s)": "اعرض النص الذي تعذّر وضعه (%(n)s)",
+    "Hide text we could not place (%(n)s)": "أخفِ النص الذي تعذّر وضعه (%(n)s)",
     "Copy": "نسخ",
     "Copied": "تم النسخ",
     "Choose a file or paste your CV text.": "اختر ملفاً أو الصق نص سيرتك الذاتية.",

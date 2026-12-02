@@ -27,12 +27,14 @@ def main() -> int:
     ap.add_argument("--only")
     ap.add_argument("--samples", action="store_true",
                     help="score the fictional non-CVStand samples instead (strict: every field)")
+    ap.add_argument("--blind", action="store_true",
+                    help="score the HELD-OUT set (tests/fixtures/cv_import_blind/); never tune on it")
     a = ap.parse_args()
 
     from app import cv_import, importer
     from tests import cv_import_fixtures as F
 
-    if a.samples:
+    if a.samples or a.blind:
         return samples(a, cv_import, importer, F)
 
     cache = Path(a.cache) if a.cache else None
@@ -74,22 +76,29 @@ def main() -> int:
 
 
 def samples(a, cv_import, importer, F) -> int:
-    tot_ok = tot = 0
-    for key, name, blob, want in F.samples():
+    """Strict score + WRONG EXTRAS. net = (correct - wrong extras) / total:
+    an entry the user must delete costs as much as one they must type."""
+    tot_ok = tot = tot_x = 0
+    for key, name, blob, want in F.samples(F.BLIND if a.blind else F.SAMPLES):
         if a.only and a.only not in key:
             continue
         kind, text = importer.read_upload(name, blob)
         got = cv_import.run_rules(text, want["lang"], kind)
         ok, n, miss = F.score(want, got["resume"], text, strict=True)
-        tot_ok, tot = tot_ok + ok, tot + n
-        print(f"{name:10} {ok:3}/{n:3}  {100 * ok / max(n, 1):5.1f}%  "
+        xs = F.extras(want, got["resume"])
+        tot_ok, tot, tot_x = tot_ok + ok, tot + n, tot_x + len(xs)
+        print(f"{name:10} {ok:3}/{n:3}  {100 * ok / max(n, 1):5.1f}%  extras={len(xs):2}  "
+              f"net={100 * (ok - len(xs)) / max(n, 1):5.1f}%  "
               f"unplaced={len(got['could_not_place'])} dropped={got['dropped']}")
         if a.misses:
             for m in miss:
                 print("     -", m)
+            for x in xs:
+                print("     +", x)
             for u in got["could_not_place"]:
                 print("     ?", u.replace("\n", " / ")[:200])
-    print(f"ALL {tot_ok}/{tot} {100 * tot_ok / max(tot, 1):.1f}%")
+    print(f"ALL {tot_ok}/{tot} {100 * tot_ok / max(tot, 1):.1f}%  wrong extras {tot_x}  "
+          f"net {100 * (tot_ok - tot_x) / max(tot, 1):.1f}%")
     return 0
 
 

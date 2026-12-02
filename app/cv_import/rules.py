@@ -162,7 +162,61 @@ def _sections(lines: list[str]) -> list[Section]:
 # ---- 3. the header (name, title, contact) ---------------------------------------------------
 
 def _header_region(secs: list[Section]) -> list[str]:
-    """Take the name/title/contact block out of wherever it is; return it."""
+    """Take the name/title/contact block out of wherever it is; return it.
+    When that block has no name, a two-column layout may have left the
+    name and title at the end of the sidebar (`_main_column_head`)."""
+    region = _contact_region(secs)
+    first = next((x.strip() for x in region if x.strip()), "")
+    if not (first and _name_like(first)):
+        region = _main_column_head(secs) + region
+    return region
+
+
+def _person_name(s: str) -> bool:
+    """2-4 words of letters only, each capitalised (English) - how a
+    person's name is printed; a phrase like "Team Coaching" also passes, so
+    this is used only together with the position checks of the caller."""
+    w = s.split()
+    if not 2 <= len(w) <= 4:
+        return False
+    if P.ARABIC.search(s):
+        return bool(re.fullmatch(rf"{P.ARABIC_LETTER}+(?: {P.ARABIC_LETTER}+)+", s.strip()))
+    return all(re.fullmatch(r"[A-Z][A-Za-z.'\-]*", x) for x in w)
+
+
+def _has_level(s: str) -> bool:
+    return bool(_level_split(s, "skill", "en")[1] or _level_split(s, "language", "en")[1])
+
+
+def _main_column_head(secs: list[Section]) -> list[str]:
+    """TWO-COLUMN LAYOUTS (Stage 2c). The main column opens with the name and
+    the title, but the sidebar is printed first, so those two lines end up
+    as the LAST two lines of the last sidebar section, just before the main
+    column's first heading (Summary or Experience) - where they became two
+    junk "languages". They are taken back only when ALL of this holds:
+    exactly the two last lines of that section, the first one a person's
+    name, neither one carrying a level word or anything contact-like, and
+    the section a sidebar list (not Summary/Experience/Education/References).
+    Otherwise nothing moves (the reader never guesses a name)."""
+    i = next((k for k, s in enumerate(secs) if s.key in ("summary", "experience")), None)
+    if i is None or i < 2:
+        return []
+    prev = secs[i - 1]
+    if prev.key in ("header", "summary", "experience", "education", "references"):
+        return []
+    rows = [k for k, x in enumerate(prev.lines) if x.strip()]
+    if len(rows) < 3:                         # the section must keep entries of its own
+        return []
+    a, b = rows[-2], rows[-1]
+    name, title = prev.lines[a].strip(), prev.lines[b].strip()
+    if not (_person_name(name) and _name_like(name) and _name_like(title)) \
+            or _has_level(name) or _has_level(title) or _words(title) > 6:
+        return []
+    prev.lines = prev.lines[:a]
+    return [name, title]
+
+
+def _contact_region(secs: list[Section]) -> list[str]:
     region: list[str] = []
     for s in secs:
         if s.key == "contact":

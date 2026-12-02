@@ -64,16 +64,19 @@ def as_text(d: dict, lang: str) -> str:
 
 
 SAMPLES = ROOT / "tests" / "fixtures" / "cv_import_samples"
+# HELD OUT (Stage 2c): scored, never tuned against (tools/make_cv_import_blind.py)
+BLIND = ROOT / "tests" / "fixtures" / "cv_import_blind"
 
 
-def samples() -> list[tuple[str, str, bytes, dict]]:
+def samples(where: Path = SAMPLES) -> list[tuple[str, str, bytes, dict]]:
     """[(key, filename, bytes, expected fields)] - the fictional CVs in
-    layouts that are not CVStand's (tools/make_cv_import_samples.py)."""
-    expected = json.loads((SAMPLES / "expected.json").read_text(encoding="utf-8"))
+    layouts that are not CVStand's (tools/make_cv_import_samples.py; the
+    held-out set with `where=BLIND`)."""
+    expected = json.loads((where / "expected.json").read_text(encoding="utf-8"))
     out = []
     for key, d in expected.items():
         path = next(p for ext in ("pdf", "docx", "txt")
-                    if (p := SAMPLES / f"{key}.{ext}").exists())
+                    if (p := where / f"{key}.{ext}").exists())
         out.append((key, path.name, path.read_bytes(), {**d, "lang": key[:2]}))
     return out
 
@@ -175,3 +178,33 @@ def score(expected: dict, got: dict, text: str,
         for k in ("name", "title", "phone", "email"):
             check(f"ref.{k}", x.get(k, ""), g.get(k, ""))
     return ok, total, miss
+
+
+# list section -> the field an entry is recognised by
+_ENTRY_KEY = {"experience": "role", "education": "degree", "skills": "name", "tools": None,
+              "languages": "name", "recognition": "title", "achievements": "metric",
+              "references": "name"}
+
+
+def extras(expected: dict, got: dict) -> list[str]:
+    """WRONG EXTRA entries: what the user would have to DELETE. An entry in
+    a list section whose key field matches no expected entry of that section
+    (a name read as a language, a sentence read as a skill), and a contact
+    field or title filled when the CV has none. A garbled copy of a real
+    entry counts too: the reader missed the real one (a miss) AND put a
+    wrong one on the page (an extra)."""
+    out = []
+    for sec, k in _ENTRY_KEY.items():
+        want = [_key(x if k is None else x.get(k, "")) for x in expected.get(sec, [])]
+        for g in got.get(sec, []):
+            v = g if k is None else g.get(k, "")
+            if _key(v) not in want:
+                out.append(f"{sec}: {v!r}")
+    for f in ("email", "phone", "address", "site"):
+        v = got.get("contact", {}).get(f, "")
+        if v and not expected["contact"].get(f):
+            out.append(f"contact.{f}: {v!r}")
+    for f in ("name", "title", "summary"):
+        if got.get(f) and not expected.get(f):
+            out.append(f"{f}: {got[f]!r}")
+    return out

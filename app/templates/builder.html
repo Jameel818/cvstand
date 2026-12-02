@@ -174,15 +174,20 @@
     <p class="import-lead" id="import-summary"></p>
     <div class="import-fields" id="import-fields"></div>
     {# The lines the reader could not put in a field (2026-11-30). Shown only
-       when there are some; the Claude reader sends an empty list. #}
-    <div class="import-unplaced" id="import-unplaced" hidden>
-      <label class="import-unplaced-title" for="import-unplaced-text">{{ t('We could not place this text — copy anything you need') }}</label>
-      <textarea id="import-unplaced-text" rows="4" readonly dir="auto"></textarea>
-      <div class="import-unplaced-actions">
-        <span class="import-copied" id="import-copied" role="status"></span>
-        <button type="button" class="btn btn-sm" id="import-unplaced-copy">{{ t('Copy') }}</button>
+       when there are some; the Claude reader sends an empty list. A
+       disclosure since 2026-12-02: builder.js opens it on wide screens and
+       leaves it closed on phones, where it took the room of the found fields. #}
+    <details class="import-unplaced" id="import-unplaced" hidden>
+      <summary class="import-unplaced-toggle" id="import-unplaced-toggle"></summary>
+      <div class="import-unplaced-body">
+        <label class="import-unplaced-title" for="import-unplaced-text">{{ t('We could not place this text — copy anything you need') }}</label>
+        <textarea id="import-unplaced-text" rows="4" readonly dir="auto"></textarea>
+        <div class="import-unplaced-actions">
+          <span class="import-copied" id="import-copied" role="status"></span>
+          <button type="button" class="btn btn-sm" id="import-unplaced-copy">{{ t('Copy') }}</button>
+        </div>
       </div>
-    </div>
+    </details>
     <p class="import-error" id="import-review-error" role="alert" hidden></p>
     <div class="import-actions">
       <button type="button" class="btn btn-ghost btn-sm" data-import="cancel">{{ t('Cancel') }}</button>

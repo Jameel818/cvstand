@@ -16,12 +16,22 @@ Arabic exports (2026-11-29), and what is repaired here:
   * leading number  "— مصمم بقيادتها14"               -> "14 — مصمم بقيادتها"
   * trailing year   "2023 جائزة ... للتصميم،"          -> "جائزة ... للتصميم، 2023"
   * glued boxes     "...البصريماجستير ..."             -> split before a degree word
+  (2c, 2026-12-02)
+  * Arabic digits   "٠٠٢"  (pypdf prepends them like letters) -> "٢٠٠"
+  * stat strip      "مشروع٢٠٠+ سنة خبرة١٢+"            -> "+٢٠٠ مشروع" / "+١٢ سنة خبرة"
+  * final mark      ".قادت تصميم ..."                   -> "قادت تصميم ....": a sentence's
+                    last "." is its own drawn run; once it lands first, line-wrap joining
+                    glued the next bullet on (unmarked bullets merged)
+  * label last      "+962 7 ... :الهاتف"                -> "الهاتف: +962 7 ..."
+  * "·" list        "دبي· ديوان للتصميم"                -> "ديوان للتصميم · دبي" (the glued
+                    dot shows the runs came last-to-first; only all-Arabic items)
+  The "+" and the ":" themselves were DROPPED by pypdf until importer._page_text.
 
 What CANNOT be repaired (stated, not guessed at): two Arabic text boxes glued
 with no space and no known word at the seam ("الاتجاه الفنيخبير" is split only
 because "خبير" is a known level word, by the skills reader); the order of
-items in a reversed list (a "·" list comes out last-to-first - the items are
-right, the order is not); a number in the middle of a sentence that has more
+a reversed list whose items are not all Arabic (a "·" list comes out
+last-to-first); a number in the middle of a sentence that has more
 than one embedded number run.
 
 Only PDF text gets these repairs: in Word or typed text "2021م" is correct as
@@ -69,11 +79,65 @@ def _swap_range(m: re.Match) -> str:
     return m.group(0)
 
 
+_AR_DIGITS = re.compile(r"[٠-٩۰-۹](?:[٠-٩۰-۹٫٬.,]*[٠-٩۰-۹])?")
+# a stat strip: "label" glued to its figure and the figure's mark, several
+# per line ("مشروع٢٠٠+ سنة خبرة١٢+") - see repair_rtl_line
+_STRIP_CHUNK = re.compile(rf"\s*((?:{_A}+ ?){{1,4}}?)(\d[\d.,٫٬]*|[٠-٩][٠-٩.,٫٬]*)([+%٪])")
+
+
+def _fix_ar_digits(s: str) -> str:
+    """pypdf files Arabic-Indic digits as right-to-left letters and PREPENDS
+    each one, so a run drawn "٢٠٠" comes out "٠٠٢". Always in PDF text
+    (measured 2026-12-02); never in Word or typed text."""
+    return _AR_DIGITS.sub(lambda m: m.group(0)[::-1], s)
+
+
+def _split_stat_strip(s: str) -> str:
+    """A row of figures ("+٢٠٠ مشروع", "+١٢ سنة خبرة") printed side by side
+    comes out as one glued line, each label FIRST and its "+" LAST (a
+    leading "+" is drawn to the right of the number). Only when the WHOLE
+    line is such chunks and every figure carries a mark; one chip per line."""
+    pos, chunks = 0, []
+    for m in _STRIP_CHUNK.finditer(s):
+        if m.start() != pos or re.fullmatch(YEAR, m.group(2)):
+            return s
+        label, fig, mark = m.group(1).strip(), m.group(2), m.group(3)
+        # "label95%" alone is a skill bar (name, then its percent): only the
+        # "+" moves; a "%" stays after its figure and the label first
+        chunks.append(f"+{fig} {label}" if mark == "+" else f"{label} {fig}{mark}")
+        pos = m.end()
+    if not chunks or s[pos:].strip() or (len(chunks) == 1 and not chunks[0].startswith("+")):
+        return s
+    return "\n".join(chunks)
+
+
+def _unreverse_dot_list(s: str) -> str:
+    """"دبي· ديوان للتصميم": items joined by " · " are drawn as separate runs
+    and come out LAST-TO-FIRST; the tell is the dot glued to the item before
+    it. Put back as "ديوان للتصميم · دبي" (company · place, as printed)."""
+    items = re.split(r"(?<=\S)· ", s)
+    if len(items) < 2 or not all(re.search(_A, x) for x in items):
+        return s
+    return " · ".join(x.strip() for x in reversed(items))
+
+
 def repair_rtl_line(line: str) -> str:
-    """One PDF line with Arabic in it, runs put back in reading order."""
+    """One PDF line with Arabic in it, runs put back in reading order. May
+    return several lines joined by "\\n" (a stat strip)."""
     if not ARABIC.search(line):
         return line
-    s = line
+    s = _fix_ar_digits(line)
+    strip = _split_stat_strip(s)
+    if strip != s:
+        return strip
+    s = _unreverse_dot_list(s)
+    # ".الجملة" : a sentence's final mark drawn as its own run lands first
+    s = re.sub(rf"^([.!؟،:؛])\s*(?={_A})(.+)$", r"\2\1", s)
+    # "+962 7 5550 1234 :الهاتف" : a "label: value" line with a left-to-right
+    # value comes out value first, the colon stuck to the label
+    m = re.fullmatch(rf"([^{_A[1:-1]}]+?)\s*:\s*((?:{_A}+\s?){{1,3}})", s)
+    if m and re.search(r"[0-9A-Za-z]", m.group(1)):
+        s = f"{m.group(2).strip()}: {m.group(1).strip()}"
     # glued runs: Arabic letter|digit/Latin seams, and ".3.2" after a word
     s = re.sub(rf"(?<={_A})(?={_LTR})", " ", s)
     s = re.sub(rf"(?<=[0-9A-Za-z%×])(?={_A})", " ", s)
@@ -133,7 +197,7 @@ def clean_lines(text: str, source: str) -> list[str]:
     if source == "pdf":
         if not _NOT_ARABIC_TEXT.search(text):
             lines = [fold_persian_forms(ln) for ln in lines]
-        lines = [repair_rtl_line(ln) for ln in lines]
+        lines = [part for ln in lines for part in repair_rtl_line(ln).split("\n")]
         # a date-only line ("2015 – 2013") has no Arabic letter to trigger the
         # repair above, but in an Arabic PDF it is reversed all the same
         if len(re.findall(_A, text)) > len(re.findall(r"[A-Za-z]", text)):

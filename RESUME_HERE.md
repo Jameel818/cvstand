@@ -1,19 +1,20 @@
 <!-- CURRENT JOB -->
-CURRENT JOB (2026-11-30, feature/cv-import, base b844653) - CV Import — Stage 2b done
-DONE: "Could not place this" box + Copy (EN/AR) in the review step; longer EN/AR heading, level, month
-lists; stat lines -> achievements (max 4; verbatim_guard keeps them; Replace takes the imported ones);
-small rules (framed headings, more bullets, dates-first tables, lone level line, Persian-form fold in
-Arabic PDFs). tests/fixtures/cv_import_samples/ (8 fictional; tools/make_cv_import_samples.py;
-`tools/cv_import_accuracy.py --samples`): Stage 2a reader 39.3% -> 96.3% (287/298; tuned ON them, a
-stranger's CV will score lower). Own exports still 696/698. Fast suite + import e2e 27/27 pass.
-Screenshots 2b-* in Desktop/review-cv-import-2026-11-29.
-PROXY (checked, no code change): client_key = remote_addr; ProxyFix only if CVSTAND_TRUSTED_PROXIES>0
-(DEPLOY.md says 1). Unset on Railway = ONE shared bucket for everyone (free import, auth, pdf...).
-Railway value NOT verified, nor whether 1 is the right hop count. Test: tests/test_limits.py.
-NEXT (owner, before turning import on): check the Railway variable. Then OPUS jobs: (a) log one real
-request's X-Forwarded-For to confirm hop count / X-Real-IP; (b) two-column layouts: name/title after
-the sidebar becomes 2 junk "languages" (header detection, core). Also open: Arabic PDF figure strips
-come out digit-reversed and glued; Arabic PDF phone loses "+".
+CURRENT JOB (2026-12-02, feature/cv-import, base 2b57620) - CV Import — Stage 2c done
+BLIND (held out, 6 fictional, tests/fixtures/cv_import_blind/, tools/make_cv_import_blind.py; NEVER tune
+  on it; `tools/cv_import_accuracy.py --blind`): baseline 132/224 58.9%, 14 wrong extras, net 52.7% ->
+  after 2c (scored once) 135/224 60.3%, 13 extras, net 54.5%. Wrong-extra penalty = cv_import_fixtures.extras.
+TUNING: 8 samples 298/298, 0 extras (was 287/298, 4). Own exports 700/700 (was 696/698).
+FIXES: importer._page_text - pypdf 6.x DROPS the text before an RTL/LTR switch in a run ("+", ":", final
+  ".", even a word); visitor pieces joined. textfix: AR-Indic digits un-reversed, stat strip split,
+  final "." moved back (unmarked bullets no longer glued), "value :label", "·" list order.
+  rules._main_column_head: two-column name/title at the end of the sidebar go back to the header.
+PHONE: "Could not place" box is a <details>, closed on <=640px; 2c-* screenshots in
+  Desktop/review-cv-import-2026-11-29. LAUNCH TO-DO: CVSTAND_TRUSTED_PROXIES / X-Forwarded-For line added.
+CHECKS: full suite in 4 chunks 6800 passed 0 failed; import e2e 29/29; download lock 15 passed (unchanged).
+  ar4 + arb1 fixture phones moved to 555 blocks (privacy).
+NEXT: owner checks CVSTAND_TRUSTED_PROXIES on Railway (LAUNCH TO-DO). Then (Opus) a new round on NEW
+  fictional samples of the blind families (Europass tables, Arabic CV with English headings, numbered
+  jobs "1) ... (dates)", "Heading:" lines) - then a NEW blind set to measure it.
 TRAP: never type Arabic ranges as literals in regex classes - use \u escapes.
 OPEN: full-app CSRF before payments (LAUNCH TO-DO below).
 <!-- /CURRENT JOB -->
@@ -24,6 +25,8 @@ OPEN: full-app CSRF before payments (LAUNCH TO-DO below).
   /api/import only (routes._same_origin_request). Still open: every other state-changing POST/PUT
   (/api/resume, /api/photo, /api/template, /account/*, future payment routes) - apply the same check app-wide
   (before_request) or CSRF tokens on forms. Owner decision 2026-11-29.
+- Before CVSTAND_CV_IMPORT=1: owner confirms CVSTAND_TRUSTED_PROXIES=1 on Railway, then after deploy check one
+  real request's X-Forwarded-For so the per-IP limits use the visitor's address (Opus). (Added 2026-12-02.)
 
 # RESUME HERE - 2026-11-28 feature/photos (from feature/download-lock 2aeccb7; pushed; NOT merged; main untouched)
 TASK: the photo has the SAME size, shape and position in preview, PDF and Word, CV + letter, EN + AR, A4 + Letter.
