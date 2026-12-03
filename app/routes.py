@@ -21,13 +21,15 @@ Accounts (anonymous use needs none of these)
   POST     /account/sign-out end it
   POST /api/photo            upload + square-resize a photo -> its URL
   GET  /uploads/<name>       serve an uploaded photo
+
+Every POST/PUT/PATCH/DELETE above must come from a CVStand page: one
+before_request check in app/csrf.py, with a documented (empty) allow-list.
 """
 from __future__ import annotations
 
 import hashlib
 import io
 import json
-from urllib.parse import urlsplit
 
 from flask import (
     Blueprint,
@@ -749,29 +751,6 @@ def _import_error(message: str, code: int, reason: str):
     return jsonify({"ok": False, "error": message, "reason": reason}), code
 
 
-def _same_origin_request() -> bool:
-    """Did this POST come from a CVStand page? (CSRF guard, 2026-11-29.)
-
-    Browsers send `Origin` on every cross-origin POST, and modern ones
-    `Sec-Fetch-Site` too, so a request from another site's page is caught by
-    either. A request with NEITHER header is not a browser acting for a
-    signed-in user (curl, the test client) and has nothing to forge. Only
-    the host is compared, not the scheme: behind Railway's proxy the app can
-    see http while the browser says https.
-    """
-    site = request.headers.get("Sec-Fetch-Site")
-    if site and site not in ("same-origin", "none"):
-        return False
-    host = (request.host or "").lower()
-    origin = request.headers.get("Origin")
-    if origin is not None:
-        return origin != "null" and urlsplit(origin).netloc.lower() == host
-    ref = request.headers.get("Referer")
-    if ref:
-        return urlsplit(ref).netloc.lower() == host
-    return True
-
-
 def _import_mode() -> str | None:
     """"ai" | "rules" | None, and the error to give when None."""
     ai_on = cv_import.ai_enabled() and assist_configured()
@@ -812,8 +791,8 @@ def api_import():
     swapped for memory, read once, and dropped. Reading has a 10-second limit.
     Nothing is logged but sizes, counts and the outcome.
     """
-    if not _same_origin_request():
-        return _import_error("This request did not come from CVStand.", 403, "origin")
+    # Same-origin is checked for EVERY unsafe request before any view runs
+    # (app/csrf.py); a refusal here arrives as 403 {"reason": "origin"}.
     mode = _import_mode()
     if mode is None:
         if cv_import.ai_enabled() and assist_configured():

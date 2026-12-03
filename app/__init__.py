@@ -71,6 +71,10 @@ def create_app(config_object: type = Config) -> Flask:
     # Accounts, sessions and (Phase 2) entitlement. Creating the schema at
     # startup rather than lazily means a broken data directory is a boot
     # failure, not a 500 on somebody's first sign-in.
+    # CSRF: every unsafe request must come from a CVStand page. Registered
+    # FIRST so it runs before any other hook or view (app/csrf.py).
+    from . import csrf
+    csrf.register(app)
     _db.register(app)
     from . import compress
     compress.register(app)

@@ -929,6 +929,7 @@ _UI_AR: dict[str, str] = {
     "This file took too long to read. Try the Word file, or paste the text.":
         "استغرقت قراءة هذا الملف وقتاً طويلاً. جرّب ملف Word، أو الصق النص.",
     "The reader is busy. Try again in a minute.": "القارئ مشغول. حاول مرة أخرى بعد دقيقة.",
+    "Request refused": "تم رفض الطلب",
     "This request did not come from CVStand. Reload the page and try again.":
         "لم يصدر هذا الطلب من CVStand. أعد تحميل الصفحة وحاول مرة أخرى.",
     "You have imported several CVs this hour. Try again later.":

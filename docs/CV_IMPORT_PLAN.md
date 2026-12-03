@@ -50,7 +50,7 @@ F. Touches importer/routes/builder.js/builder.html/css/labels/config only; no te
 - Rules reader FREE (no sign-in, no pass): `LIMITS["import_free"]` 10/hour per client address (a session
   cookie is free to drop, so per-session would be no limit). Claude reader: `CVSTAND_CV_IMPORT_AI` + key + pass.
 - CSRF now: same-origin check on /api/import + `SESSION_COOKIE_SAMESITE=Lax` (no third-party sign-in or
-  payment callback exists, so Lax breaks nothing; sign-up/in/out tested). Whole app = RESUME_HERE LAUNCH TO-DO.
+  payment callback exists, so Lax breaks nothing; sign-up/in/out tested). Whole app since 2026-12-03: app/csrf.py (docs/CSRF.md).
 - Accuracy (tools/cv_import_accuracy.py; test floor 95% per fixture): 696/698 on OUR OWN exports, which the
   rules were tuned on - real CVs will score lower; Stage 2b needs varied fictional samples.
 - NOT repairable (documented in app/cv_import/textfix.py): two Arabic text boxes glued with no known word at the

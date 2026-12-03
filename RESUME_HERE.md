@@ -1,29 +1,28 @@
 <!-- CURRENT JOB -->
-CURRENT JOB (2026-12-02, feature/cv-import, base 081a22a) - CV Import — Stage 2d done (LAST rule round)
-TUNING (6 new fictional samples ar5 ar6 en5 ar7 en6 ar8; families: Arabic w/ English/bilingual headings,
-  Europass label|value tables, numbered jobs + "Heading:"): 95/214 44.4%, 13 extras, net 38.3% -> 214/214,
-  0 extras. Old 8 samples 298/298; own exports 700/700.
-BLIND2 (tests/fixtures/cv_import_blind2/, tools/make_cv_import_blind2.py, written AFTER the fixes, scored
-  ONCE, `tools/cv_import_accuracy.py --blind2`): **106/200 53.0%, 22 wrong extras, net 42.0%** = headline.
-  OLD BLIND (targeted, partly contaminated): 179/224 79.9%, 9 extras, net 75.9% (was net 54.5%).
-FIXES: importer._digits_one_way (pypdf: Arabic-Indic digits NEUTRAL); rules._bilingual_heading,
-  _europass (patterns.EUROPASS/CEFR), _NUM_HEAD numbered entries, "في" split, "Title, YEAR", _take_tiles,
-  labelled address whole; textfix mirrored brackets + repair_rtl_value. Details: docs/CV_IMPORT_PLAN.md.
-CHECKS: suite 5 chunks 6816 passed 0 failed; import e2e 29/29; download lock via pre-commit hook.
-RECOMMENDATION: do NOT switch rules on as a general free beta (net 42% on fresh layouts); launch waits
-  for the AI path; rules stay the free fallback behind CVSTAND_CV_IMPORT (default off).
-WEAK LEFT: Europass 2020 (inline labels, CEFR grid); Arabic PDF lines mixing digits/brackets/month names;
-  "NAME:" label headers; employer-first entries; CEFR codes in ordinary language lists.
-NEXT (owner): decide AI-path launch; CVSTAND_TRUSTED_PROXIES on Railway (LAUNCH TO-DO). No more rule rounds.
-TRAP: never type Arabic ranges as literals in regex classes - use \u escapes.
+CURRENT JOB (2026-12-03, feature/csrf from feature/cv-import 98dca71) - **Full-app CSRF done** (pushed, NOT merged)
+WHAT: app/csrf.py = ONE before_request same-origin check on every POST/PUT/PATCH/DELETE (11 routes today:
+  account sign-up/in/out forms; /api/resume PUT, /api/template, /api/render, /api/photo, /api/assist,
+  /api/import, /export/pdf, /export/docx). Sec-Fetch-Site same-origin = accept outright (no Host dependency);
+  cross-site/same-site refuse; else Origin host == Host ("null" refused), else Referer; no headers = allow.
+  Moved from routes._same_origin_request (import's own check removed). 403 EN/AR: JSON {reason:"origin"} for
+  /api/ /export/, shell error page "Request refused" for forms. Allow-list EMPTY; @csrf.allow_cross_site(reason).
+  No tokens (docs/CSRF.md). No password-change / account-delete routes exist yet (guard covers them when added).
+TESTS: tests/test_csrf.py 51 + tests/e2e/test_csrf_browser.py 2 (real Chromium: own forms/fetch pass, evil.test
+  form -> 403); mutation (guard off) -> 30 fail. Fast suite 6865 passed 0 failed (5 chunks); e2e all passed
+  except 2 PRE-EXISTING on base 98dca71 (verified by stash): test_stat_chips_centred[ar] (22<23, modern-t14 AR)
+  and test_word_layouts_current (word_layouts.json STALE). pdf_bounds sweep 392/392 clean (run in 2 halves:
+  the single test is ~12 min, over the chunk cap). Download lock via pre-commit hook.
+NEXT: owner reviews/merges feature/csrf; LAUNCH TO-DO live Host check on Railway (with X-Forwarded-For).
+  Separately (Sonnet/Opus): the 2 pre-existing e2e failures above.
 <!-- /CURRENT JOB -->
 
 ## LAUNCH TO-DO (things that MUST happen before the named switch goes live)
-- CSRF, whole app - MUST be done before payments go live (CVSTAND_PAYMENTS_LIVE=1). Today (2026-11-30):
-  SESSION_COOKIE_SAMESITE=Lax (app/config.py) + a same-origin Origin/Referer/Sec-Fetch-Site check on
-  /api/import only (routes._same_origin_request). Still open: every other state-changing POST/PUT
-  (/api/resume, /api/photo, /api/template, /account/*, future payment routes) - apply the same check app-wide
-  (before_request) or CSRF tokens on forms. Owner decision 2026-11-29.
+- CSRF, whole app - DONE on feature/csrf (2026-12-03; not merged): app/csrf.py, one before_request same-origin
+  check on every POST/PUT/PATCH/DELETE, empty allow-list, no tokens (docs/CSRF.md). Still before payments:
+  (a) merge feature/csrf; (b) the payment webhook joins the allow-list ONLY via @csrf.allow_cross_site and
+  verifies the provider's signature itself; (c) LIVE CHECK after deploy (Opus): the check compares the Host
+  header (X-Forwarded-Host when CVSTAND_TRUSTED_PROXIES is set) - one real export + one sign-in from a browser
+  succeed, and the logs show no "csrf: refused" for real traffic. Do together with the X-Forwarded-For check below.
 - Before CVSTAND_CV_IMPORT=1: owner confirms CVSTAND_TRUSTED_PROXIES=1 on Railway, then after deploy check one
   real request's X-Forwarded-For so the per-IP limits use the visitor's address (Opus). (Added 2026-12-02.)
 
