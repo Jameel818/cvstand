@@ -26,7 +26,9 @@ from app import create_app, pricing, registry
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ["/", "/templates", "/templates?cat=modern", "/templates?cat=ats",
-         "/builder", "/account/sign-in", "/account/sign-up"]
+         "/builder", "/account/sign-in", "/account/sign-up",
+         # feature/legal (2026-12-05): the legal pages and the after-delete page
+         "/privacy", "/terms", "/cookies", "/contact", "/account/deleted"]
 LANGS = ("en", "ar")
 
 
@@ -251,7 +253,7 @@ def test_on_the_sitemap_lists_pricing():
 
 
 @pytest.mark.parametrize("lang", LANGS)
-@pytest.mark.parametrize("path", PAGES + ["/pricing"])
+@pytest.mark.parametrize("path", PAGES + ["/pricing", "/refunds"])
 def test_on_no_free_download_or_no_sign_up_claim(path, lang):
     """Only "build and preview for free" may remain, which stays true."""
     html = _visible(_get(_client(True), path, lang).get_data(as_text=True))

@@ -147,7 +147,9 @@ PRICING_PAGE = ("/pricing", {})
 
 
 def sitemap_pages() -> tuple:
-    return SITEMAP_PAGES + ((PRICING_PAGE,) if pricing.payments_live() else ())
+    from . import legal  # the legal pages join once no owner fact is missing
+    return (SITEMAP_PAGES + ((PRICING_PAGE,) if pricing.payments_live() else ())
+            + legal.sitemap_pages())
 
 
 def sitemap_xml() -> str:

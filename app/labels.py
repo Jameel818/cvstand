@@ -934,6 +934,50 @@ _UI_AR: dict[str, str] = {
         "لم يصدر هذا الطلب من CVStand. أعد تحميل الصفحة وحاول مرة أخرى.",
     "You have imported several CVs this hour. Try again later.":
         "استوردت عدة سير ذاتية خلال هذه الساعة. حاول مرة أخرى لاحقاً.",
+    # account settings: your data, clear this browser, delete (2026-12-05)
+    "Your account": "حسابك",
+    "Delete my account": "حذف حسابي",
+    "Your account has been deleted": "تم حذف حسابك",
+    "Your CVs and settings have been cleared from this browser.":
+        "تم مسح سيرك الذاتية وإعداداتك من هذا المتصفح.",
+    "Clear every CV CVStand saved in this browser? This cannot be undone.":
+        "هل تريد مسح كل السير الذاتية التي حفظها CVStand في هذا المتصفح؟ لا يمكن التراجع عن ذلك.",
+    "Signed in as": "مسجّل الدخول باسم",
+    "Your data": "بياناتك",
+    "On our server we keep your email address, a scrambled form of your password and the date you joined. If you use AI import, we also keep a daily count of uses. Your CVs are stored in your browser, not on our server.":
+        "نحتفظ على خادمنا ببريدك الإلكتروني، وبكلمة المرور في صورة مُعمّاة، وبتاريخ انضمامك. وإذا استخدمت الاستيراد بالذكاء الاصطناعي نحتفظ أيضاً بعدد يومي لمرات الاستخدام. أما سيرك الذاتية فمحفوظة في متصفحك، لا على خادمنا.",
+    "Download my data": "تنزيل بياناتي",
+    "This browser": "هذا المتصفح",
+    "Remove the CVs and settings CVStand saved in this browser. Other browsers and devices are not affected.":
+        "أزل السير الذاتية والإعدادات التي حفظها CVStand في هذا المتصفح. لا يتأثر أي متصفح أو جهاز آخر.",
+    "Clear my CVs from this browser": "مسح سيري الذاتية من هذا المتصفح",
+    "Permanently delete your account and everything our server keeps under it.":
+        "احذف حسابك نهائياً مع كل ما يحتفظ به خادمنا تحته.",
+    "Privacy Policy": "سياسة الخصوصية",
+    "This permanently deletes your account: your email address, your password and every record our server keeps under it. You will be signed out. This cannot be undone.":
+        "سيؤدي هذا إلى حذف حسابك نهائياً: بريدك الإلكتروني وكلمة المرور وكل سجل يحتفظ به خادمنا تحته، وسيتم تسجيل خروجك. لا يمكن التراجع عن ذلك.",
+    "Your CVs are stored in your browser, not on our server. Leave the box below ticked to clear them from this browser too and to remove their photos from our server.":
+        "سيرك الذاتية محفوظة في متصفحك، لا على خادمنا. أبقِ الخيار أدناه محدَّداً لمسحها من هذا المتصفح أيضاً وإزالة صورها من خادمنا.",
+    "If you have paid us, the payment provider keeps the payment record for as long as the law requires, and any time left on your pass is lost.":
+        "إذا كنت قد دفعت لنا، فإن مزوّد الدفع يحتفظ بسجل الدفع للمدة التي يفرضها القانون، وتضيع أي مدة متبقية من باقتك.",
+    "Type the email address of this account to confirm.":
+        "اكتب البريد الإلكتروني لهذا الحساب للتأكيد.",
+    "To confirm, type your email address": "للتأكيد، اكتب بريدك الإلكتروني",
+    "Also clear my CVs from this browser and remove their photos from our server":
+        "امسح أيضاً سيري الذاتية من هذا المتصفح وأزل صورها من خادمكم",
+    "Delete my account permanently": "حذف حسابي نهائياً",
+    "Your account and its records have been removed from our server, and you have been signed out.":
+        "أُزيل حسابك وسجلاته من خادمنا، وتم تسجيل خروجك.",
+    "Your CVs are still saved in this browser. You can clear them now.":
+        "ما زالت سيرك الذاتية محفوظة في هذا المتصفح، ويمكنك مسحها الآن.",
+    "Back to the home page": "العودة إلى الصفحة الرئيسية",
+    # legal pages (app/legal.py)
+    "Legal": "معلومات قانونية",
+    "Last updated": "آخر تحديث",
+    "Terms of Use": "شروط الاستخدام",
+    "Refund Policy": "سياسة الاسترداد",
+    "Cookie notice": "ملفات تعريف الارتباط",
+    "Contact": "تواصل معنا",
     # font groups (registry.GROUP_LABEL)
     "Sans": "بلا زوائد",
     "Serif": "بزوائد",

@@ -1,0 +1,60 @@
+{# Privacy Policy, English. Facts: docs/PRIVACY_DATA_INVENTORY.md. Arabic twin: privacy_ar.html. #}
+<h2>Who we are</h2>
+<p>{{ brand_name }} ({{ brand_domain }}) is a CV builder run by {{ owner('legal_name') }}, based in {{ owner('country_city') }}. In this policy "we" means them. Questions about your data go to <a href="mailto:{{ brand_email }}" dir="ltr">{{ brand_email }}</a>.</p>
+
+<h2>The short version</h2>
+<ul>
+  <li>You can build and download a CV without an account.</li>
+  <li>Your CV is saved in your own browser, not on our server.</li>
+  <li>We do not sell your data, show ads, or use analytics or tracking tools.</li>
+  <li>You can download what our server holds about your account, or delete the account, at any time.</li>
+</ul>
+
+<h2>What we keep, where, and why</h2>
+<h3>Your CV</h3>
+<p>Everything you type into the builder is saved in your browser's storage on your device. When you preview or download, your browser sends the CV to our server, which builds the PDF or Word file and keeps nothing once the file is sent back.</p>
+
+<h3>Your photo</h3>
+<p>If you add a photo, our server stores a small square copy (at most 512 × 512 pixels). Its file name is a code made from the image itself, and anyone who has the exact link can open it. The photo is not linked to your name or your account on our server. We do not yet delete photos automatically. To remove yours, delete your account with the "clear this browser" box ticked, or email us the photo's link.</p>
+
+<h3>Your account (optional)</h3>
+<p>If you make an account we keep your email address, your password in scrambled form (a one-way hash that cannot be turned back into the password) and the date you joined. We keep these until you delete your account. We do not send you marketing email.</p>
+
+<h3>Server logs</h3>
+<p>Like most websites, our server records each request: your IP address, the time, the page asked for, and your browser type. If a photo upload is refused, the log also records the file's name. We use logs to keep the service working and secure. Our hosting provider keeps them for {{ owner('log_retention') }}.</p>
+
+<h3>Limits on use</h3>
+<p>To stop abuse, we count requests per IP address for a short time in the server's memory. If you use AI import, we also keep a daily count of uses, linked to your account if you are signed in or to your IP address if not.</p>
+
+<h3>Import my CV</h3>
+<p>When this feature is available, the file you choose is read in the server's memory and discarded; we do not store it. If you use the AI version, the text of your CV is sent to Anthropic, the company that makes the Claude AI model, to read it and return the result. Anthropic handles it under its own commercial terms and privacy policy. We do not send your photo or your account details.</p>
+
+{% if payments_live %}
+<h3>Payments</h3>
+<p>Payments are handled by our payment provider. We do not see or store your card number. We keep the date your pass ends. The payment provider keeps the payment records the law requires, even after you delete your account.</p>
+{% endif %}
+
+<h2>Who else handles your data</h2>
+<ul>
+  <li><strong>Railway</strong> hosts our server, database and logs ({{ owner('hosting_region') }}).</li>
+  <li><strong>Anthropic</strong>, only if you use AI import and only while it is switched on.</li>
+  {% if payments_live %}<li><strong>Our payment provider</strong>, when you buy a pass.</li>{% endif %}
+</ul>
+<p>Fonts and scripts are served from our own server; no other company sees your visit. Because these providers are outside Jordan, your data may be processed in other countries.</p>
+
+<h2>Your choices and rights</h2>
+<ul>
+  <li><strong>See your data:</strong> signed in, open <a href="{{ url_for('main.account_home') }}">your account</a> and choose "Download my data".</li>
+  <li><strong>Delete your account:</strong> on the same page. This removes your account from our server at once.</li>
+  <li><strong>Clear your browser:</strong> the account page has a button that removes the CVs saved in that browser. You can also clear your browser's site data.</li>
+  <li><strong>Anything else</strong>, such as correcting your email or removing a photo: email us. We answer within 30 days.</li>
+</ul>
+
+<h2>Security</h2>
+<p>The site uses HTTPS. Passwords are stored only as one-way hashes. Our server refuses requests that do not come from our own pages. No system is perfectly secure, so we keep as little about you as we can.</p>
+
+<h2>Children</h2>
+<p>{{ brand_name }} is for people looking for work. It is not meant for children under 16, and we do not knowingly keep data about them.</p>
+
+<h2>Changes to this policy</h2>
+<p>When we change this policy we update the date at the top of this page. If a change affects what we keep about you, we will say so on the site before it takes effect.</p>

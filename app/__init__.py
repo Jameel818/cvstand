@@ -91,6 +91,9 @@ def create_app(config_object: type = Config) -> Flask:
     from . import pricing
     pricing.register(app)
     app.register_blueprint(bp)
+    # Privacy, Terms, Refunds, Cookies, Contact (app/legal.py).
+    from . import legal
+    legal.register(app)
     from .routes import register_error_pages
     register_error_pages(app)
     from .dev_typography import bp as dev_typography_bp   # 404 unless debug

@@ -1,19 +1,20 @@
 <!-- CURRENT JOB -->
-CURRENT JOB (2026-12-05, feature/test-fixes from feature/csrf 08d414d) - **Pre-existing test fixes done** (pushed, NOT merged)
-1 test_stat_chips_centred[ar]: the miss is modern-t20 (t14 has NO chips by design; floor 23 right). NOT a
-  defect (3x screenshot clean). IBM Plex Sans Arabic text box ~1.47em: the line-height:1 number's TEXT box
-  overflowed its own box 0.6px past the 2px tolerance. Started 38cc9c0 (Photos): t20 AR now auto-fits
-  (density .85, type .90), tighter gap (was a 1px margin before). Instrument now also accepts label BOX
-  below number BOX (same thing for inline spans) + self-test, mutation-checked (fails on old rule).
-2 word_layouts.json: only modern-t20 ar name.pt 31.5 -> 28.5. Same commit 38cc9c0. Tool raced: measured
-  before fonts.ready / ResumeAutofit.ready (42 vs 37.8px by run ORDER). Tool waits like pdf.py; json rebuilt.
-  All 24 Modern export via docx_design, which never reads name.pt: download lock passes unchanged.
-3 test_pdf_bounds: NOT reproduced - 3 rounds x 2 halves, 1176 docs, 0 problems, 0 blind, rows identical.
-  Likely cause of the old failure: the single ~11 min test over the 10-min cap. Now one test per template
-  (49 x 8 docs, ~17 s each) + coverage test (49) + can_fail; 51 passed in 2 chunks of ~6.8 min.
-CHECKS: fast suite 6867 passed 0 failed (10 chunks; chunk c01 ~9.7 min - split it further next time);
-  download lock 15 passed; layout-reading tests 428 passed.
-NEXT: owner reviews/merges feature/csrf then feature/test-fixes. No lock update needed.
+CURRENT JOB (2026-12-05, feature/legal from feature/test-fixes eb198fb) - **Legal pages + account deletion done**
+(pushed, NOT merged; main untouched)
+BUILT: docs/PRIVACY_DATA_INVENTORY.md (16 rows = source of truth for /privacy). /account (signed in): Download my
+  data (JSON, never the hash), clear this browser, Delete my account (type the email; deletes users row +
+  user:<id> ai_usage + the photos THIS browser's CVs name; signs out; /account/deleted clears cvstand:* keys).
+  app/legal.py + templates/legal.html + legal/<page>_<en|ar>.html: Privacy, Terms, Refunds (only PAYMENTS_LIVE),
+  Cookies (with a clear-browser button for anonymous visitors), Contact; footer "Legal" column.
+OWNER FACTS: app/legal.py OWNER (legal_name, country_city, governing_law, hosting_region, log_retention,
+  refund_rule). While any is None: visible [OWNER: ...] markers, pages noindex, not in sitemap.
+CHECKS: fast suite 6911 passed 0 failed (3 chunks; chunk 1 took 13 min -> split it in 2 next time); e2e
+  account_delete EN+AR + shell e2e (mobile, rtl geometry, offline, csrf, brand, language switch, cairo) pass
+  in small batches (one big batch crashed Chromium mid-run: memory, not code); download lock 15 passed.
+DECISIONS: pricing.py NOT changed: owner's $2/$5/$10/$20 adds a 4th (two-week) plan + AR hero rebuild +
+  test_the_plans_are_what_the_user_set = a separate small job. Legal pages read PLANS, so they follow.
+NEXT: owner fills OWNER facts + confirms refund rule; lawyer in Jordan reviews; decide photo retention (R1),
+  ai_usage IP clean-up (R2), photo filename in logs (R3); pricing change as its own task.
 <!-- /CURRENT JOB -->
 
 ## LAUNCH TO-DO (things that MUST happen before the named switch goes live)

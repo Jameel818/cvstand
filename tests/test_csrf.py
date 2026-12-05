@@ -19,6 +19,7 @@ CROSS = {"Sec-Fetch-Site": "cross-site", "Origin": "https://evil.example"}
 #: here so whoever adds it also decides, on purpose, that it needs no
 #: allow-list entry (a payment webhook WOULD - see app/csrf.py).
 UNSAFE_ROUTES = {
+    ("/account/delete", "POST"),  # feature/legal 2026-12-05: same-origin only
     ("/account/sign-in", "POST"), ("/account/sign-out", "POST"), ("/account/sign-up", "POST"),
     ("/api/assist", "POST"), ("/api/import", "POST"), ("/api/photo", "POST"),
     ("/api/render", "POST"), ("/api/resume", "PUT"), ("/api/template", "POST"),

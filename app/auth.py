@@ -168,6 +168,50 @@ def change_password(user_id: int, new_password: str) -> None:
     )
 
 
+def delete_user(user_id: int) -> None:
+    """Erase an account and every server row tied to it (2026-12-05).
+
+    The rows are `users` and its `ai_usage` counts (`who = "user:<id>"`).
+    `ip:<address>` counts cannot be tied to an account and stay until
+    their own clean-up exists (docs/PRIVACY_DATA_INVENTORY.md, R2). Photos
+    are not linked to an account on the server; the route removes the ones
+    the browser names. Sessions are cookies, not rows: with the row gone,
+    `current_user()` drops any copy of the cookie on its next request.
+    """
+    db.execute("DELETE FROM ai_usage WHERE who = ?", (f"user:{int(user_id)}",))
+    db.execute("DELETE FROM users WHERE id = ?", (int(user_id),))
+
+
+def export_user(user_id: int) -> dict:
+    """Everything the server holds for this account, for "Download my data".
+
+    Never the password hash or session_version: the first is a secret even
+    in its owner's hands (a leaked file becomes an offline guessing target),
+    the second is an internal counter, not information about the person.
+    """
+    row = db.query_one(
+        "SELECT email, created_at, pass_expires_at FROM users WHERE id = ?",
+        (int(user_id),))
+    if row is None:
+        return {}
+    usage = db.query(
+        "SELECT day, action, count FROM ai_usage WHERE who = ? ORDER BY day",
+        (f"user:{int(user_id)}",))
+    return {
+        "account": {
+            "email": row["email"],
+            "created_at": row["created_at"],
+            "pass_expires_at": row["pass_expires_at"],
+        },
+        "ai_usage": [dict(r) for r in usage],
+        "not_included": [
+            "Your CVs: they are stored in your browser, not on our server.",
+            "Your password: only a one-way hash is stored, and it is never exported.",
+        ],
+        "exported_at": _now(),
+    }
+
+
 def current_user():
     """The signed-in user row, or None. Cached per request.
 

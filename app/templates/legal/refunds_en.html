@@ -1,0 +1,22 @@
+{# Refund Policy, English. Arabic twin: refunds_ar.html. The page exists only while PAYMENTS_LIVE is on (app/legal.py). #}
+<p class="legal-note">{{ owner('refund_rule') }}</p>
+
+<h2>How passes are paid</h2>
+<p>Every pass is a single payment. Nothing renews automatically, so there is never a later charge to stop. The passes are:</p>
+<ul>
+  {% for p in plans %}<li>{{ plan_duration(p) }}: <bdi dir="ltr">{{ plan_price(p) }}</bdi>, paid once</li>{% endfor %}
+</ul>
+
+<h2>When you get your money back</h2>
+<p>We refund the full price of a pass if:</p>
+<ul>
+  <li>you ask within <strong>48 hours</strong> of paying and you have <strong>not downloaded</strong> any PDF or Word file with that pass; or</li>
+  <li>a <strong>fault on our side</strong> stopped you from downloading during the pass, and we could not fix it within 48 hours of your report.</li>
+</ul>
+<p>Once a file has been downloaded with a pass, we do not refund it for a change of mind, because the product has been delivered.</p>
+
+<h2>How to ask</h2>
+<p>Email <a href="mailto:{{ brand_email }}" dir="ltr">{{ brand_email }}</a> from the address you paid with, and tell us the date of payment. We answer within 3 working days. Approved refunds go back to the original payment method through our payment provider; your bank may take a few more days to show it.</p>
+
+<h2>Your legal rights</h2>
+<p>This policy does not limit any right you have under the consumer law that applies to you.</p>

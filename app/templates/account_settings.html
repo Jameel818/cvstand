@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{#
+  The signed-in account page and its two actions (2026-12-05):
+    home     what we hold, "Download my data", clear this browser, delete
+    delete   the confirmation: type the account's email address
+    deleted  after the delete; no sign-in, the account is gone
+
+  What the server holds is docs/PRIVACY_DATA_INVENTORY.md; change the copy
+  here and that file together. Payment wording only while PAYMENTS_LIVE is on
+  (app/pricing.py): switch off means no pass wording anywhere.
+
+  The browser part (clearing localStorage, naming this browser's photos) is
+  static/js/account.js. Its messages come from data- attributes rendered here,
+  so the script carries no reader text and the label gate stays whole.
+#}
+{% set headings = {
+  'home': t('Your account'),
+  'delete': t('Delete my account'),
+  'deleted': t('Your account has been deleted'),
+} %}
+{% block title %}{{ headings[mode] }} · {{ brand_name }}{% endblock %}
+{% set page_noindex = true %}
+
+{% block content %}
+<div class="container account-page account-settings" data-clear-root
+     data-cleared="{{ t('Your CVs and settings have been cleared from this browser.') }}"
+     data-confirm-clear="{{ t('Clear every CV CVStand saved in this browser? This cannot be undone.') }}">
+  <h1>{{ headings[mode] }}</h1>
+
+  {% if mode == 'home' %}
+    <p class="account-intro">{{ t('Signed in as') }} <bdi dir="ltr">{{ current_user['email'] }}</bdi></p>
+
+    <section class="account-block">
+      <h2>{{ t('Your data') }}</h2>
+      <p>{{ t('On our server we keep your email address, a scrambled form of your password and the date you joined. If you use AI import, we also keep a daily count of uses. Your CVs are stored in your browser, not on our server.') }}</p>
+      <a class="btn btn-ghost" href="{{ url_for('main.account_data') }}" download>{{ t('Download my data') }}</a>
+    </section>
+
+    <section class="account-block">
+      <h2>{{ t('This browser') }}</h2>
+      <p>{{ t('Remove the CVs and settings CVStand saved in this browser. Other browsers and devices are not affected.') }}</p>
+      <button class="btn btn-ghost" type="button" data-clear-browser>{{ t('Clear my CVs from this browser') }}</button>
+      <p class="account-status" role="status" hidden></p>
+    </section>
+
+    <section class="account-block">
+      <h2>{{ t('Delete my account') }}</h2>
+      <p>{{ t('Permanently delete your account and everything our server keeps under it.') }}</p>
+      <a class="btn btn-danger" href="{{ url_for('main.account_delete') }}">{{ t('Delete my account') }}</a>
+    </section>
+
+    <p class="account-fineprint"><a href="{{ url_for('legal.privacy') }}">{{ t('Privacy Policy') }}</a></p>
+
+  {% elif mode == 'delete' %}
+    <p class="account-intro">{{ t('This permanently deletes your account: your email address, your password and every record our server keeps under it. You will be signed out. This cannot be undone.') }}</p>
+    <p class="account-intro">{{ t('Your CVs are stored in your browser, not on our server. Leave the box below ticked to clear them from this browser too and to remove their photos from our server.') }}</p>
+    {% if payments_live %}
+      <p class="account-intro">{{ t('If you have paid us, the payment provider keeps the payment record for as long as the law requires, and any time left on your pass is lost.') }}</p>
+    {% endif %}
+
+    {% if error %}
+      <div class="form-errors show" role="alert">{{ t(error) }}</div>
+    {% endif %}
+
+    <form method="post" id="delete-account-form" novalidate>
+      <div class="field">
+        <label for="confirm_email">{{ t('To confirm, type your email address') }}</label>
+        <small class="field-hint"><bdi dir="ltr">{{ current_user['email'] }}</bdi></small>
+        <input id="confirm_email" name="confirm_email" type="email" autocomplete="off"
+               required dir="ltr">
+      </div>
+      <label class="account-check">
+        <input type="checkbox" name="clear_browser" value="1" checked>
+        <span>{{ t('Also clear my CVs from this browser and remove their photos from our server') }}</span>
+      </label>
+      {# Filled by account.js with this browser's photo links. With scripting
+         off it stays empty and no photo is removed. #}
+      <input type="hidden" name="photos" value="">
+      <button class="btn btn-danger btn-lg account-submit" type="submit">{{ t('Delete my account permanently') }}</button>
+    </form>
+    <p class="account-alt"><a href="{{ url_for('main.account_home') }}">{{ t('Cancel') }}</a></p>
+
+  {% else %}
+    <p class="account-intro">{{ t('Your account and its records have been removed from our server, and you have been signed out.') }}</p>
+    {% if request.args.get('clear') == '1' %}
+      <p class="account-status" role="status" data-clear-browser-now hidden></p>
+    {% else %}
+      <p class="account-intro">{{ t('Your CVs are still saved in this browser. You can clear them now.') }}</p>
+      <button class="btn btn-ghost" type="button" data-clear-browser>{{ t('Clear my CVs from this browser') }}</button>
+      <p class="account-status" role="status" hidden></p>
+    {% endif %}
+    <p class="account-alt"><a href="{{ url_for('main.landing') }}">{{ t('Back to the home page') }}</a></p>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/account.js') }}"></script>
+{% endblock %}

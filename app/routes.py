@@ -30,6 +30,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import re
 
 from flask import (
     Blueprint,
@@ -969,3 +970,86 @@ def sign_out_page():
     """
     auth.sign_out()
     return redirect(url_for("main.landing"))
+
+
+# ------------------------------------------------- your data (2026-12-05)
+#
+# What the server holds is listed in docs/PRIVACY_DATA_INVENTORY.md, and the
+# privacy page is written from it. POST /account/delete is covered by the
+# app-wide same-origin guard (app/csrf.py) like every other unsafe request.
+
+#: A stored photo's name: 16 hex digits of the SHA-1 of its bytes, as
+#: `upload_photo` writes it. Anything else in the form is ignored, so the
+#: field can never name a file outside UPLOADS_DIR or one we did not write.
+_PHOTO_URL = re.compile(r"^/uploads/([0-9a-f]{16}\.jpg)$")
+_MAX_PHOTOS_PER_DELETE = 20
+
+
+def _delete_named_photos(raw: str) -> int:
+    """Remove the uploaded photos this browser's CVs point at.
+
+    On the server a photo belongs to nobody: its name is a hash and anyone
+    with the link can fetch it. Knowing the link is therefore the only claim
+    there is, and the person deleting is the one whose browser holds it.
+    """
+    gone = 0
+    for line in (raw or "").splitlines()[:_MAX_PHOTOS_PER_DELETE]:
+        m = _PHOTO_URL.match(line.strip())
+        if not m:
+            continue
+        path = (UPLOADS_DIR / m.group(1)).resolve()
+        if path.parent != UPLOADS_DIR.resolve() or not path.is_file():
+            continue
+        path.unlink(missing_ok=True)
+        gone += 1
+    return gone
+
+
+def _account_settings(mode: str, *, error: str = "", status: int = 200):
+    body = render_template("account_settings.html", mode=mode, error=error)
+    return (body, status) if status != 200 else body
+
+
+@bp.get("/account")
+@auth.login_required
+def account_home():
+    return _account_settings("home")
+
+
+@bp.get("/account/data")
+@rate_limited("account")
+@auth.login_required
+def account_data():
+    """"Download my data": the account's rows as one JSON file."""
+    user = auth.current_user()
+    payload = json.dumps(auth.export_user(user["id"]), ensure_ascii=False, indent=2)
+    resp = Response(payload, mimetype="application/json")
+    resp.headers["Content-Disposition"] = 'attachment; filename="cvstand-my-data.json"'
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+@bp.route("/account/delete", methods=["GET", "POST"])
+@rate_limited("account")
+@auth.login_required
+def account_delete():
+    if request.method == "GET":
+        return _account_settings("delete")
+    user = auth.current_user()
+    typed = auth.normalise_email(request.form.get("confirm_email", ""))
+    if typed != user["email"]:
+        return _account_settings(
+            "delete", status=400,
+            error="Type the email address of this account to confirm.")
+    photos = _delete_named_photos(request.form.get("photos", ""))
+    auth.delete_user(user["id"])
+    auth.sign_out()
+    current_app.logger.info("account deleted (%d photo(s) removed)", photos)
+    clear = "1" if request.form.get("clear_browser") else "0"
+    return redirect(url_for("main.account_deleted", clear=clear))
+
+
+@bp.get("/account/deleted")
+def account_deleted():
+    """After the delete. No sign-in: the account no longer exists."""
+    return _account_settings("deleted")

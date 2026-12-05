@@ -176,6 +176,10 @@ LIMITS = {
     # anyone lock anyone out, which trades a guessing problem for a denial-of-
     # service one. 10/min is far above a human retyping a password.
     "auth": RateLimit("auth", _env_int("CVSTAND_LIMIT_AUTH", 10), 60),
+    # The account page's own actions: "Download my data" and "Delete my
+    # account" (2026-12-05). Cheap SQL, but deleting files and answering
+    # with a person's data is not something a script should hammer.
+    "account": RateLimit("account", _env_int("CVSTAND_LIMIT_ACCOUNT", 10), 60),
 }
 
 

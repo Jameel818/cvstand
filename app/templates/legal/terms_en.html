@@ -1,0 +1,49 @@
+{# Terms of Use, English. Arabic twin: terms_ar.html. Payment section only while PAYMENTS_LIVE is on. #}
+<h2>Agreement</h2>
+<p>These terms are an agreement between you and {{ owner('legal_name') }} ("we"), who run {{ brand_name }} at {{ brand_domain }}. By using the site you accept them. If you do not accept them, please do not use the site.</p>
+
+<h2>The service</h2>
+<p>{{ brand_name }} lets you write a CV in English or Arabic, choose a template, and download it as a PDF or Word file. We may add, change or remove features. We will try to give notice of a change that takes away something you rely on.</p>
+
+<h2>Your account</h2>
+<p>You do not need an account to build a CV. If you make one, use an email address you control and keep your password private; you are responsible for what happens under your account. Password reset is not available yet. If you lose access, email us.</p>
+
+<h2>Your content</h2>
+<p>Your CV is yours. You are responsible for making it accurate and lawful and for having the right to use any photo you add. We use your content only to show it to you and to build the files you ask for. We do not claim any ownership of it.</p>
+
+<h2>Our templates and site</h2>
+<p>The templates, designs, code, text and the {{ brand_name }} name and logo belong to us or our licensors. You may use the files you download for your own job search, including sending them to employers and recruiters and printing them. You may not resell or share our templates as templates, copy the site, or present our designs as your own product.</p>
+
+<h2>Acceptable use</h2>
+<ul>
+  <li>Do not use the site for anything unlawful, or to make a CV that pretends to be someone else.</li>
+  <li>Do not try to break, overload or get around the security or usage limits of the site.</li>
+  <li>Do not collect content from the site with automated tools.</li>
+</ul>
+
+{% if payments_live %}
+<h2>Paid passes</h2>
+<p>Some features need a pass. A pass is a one-time payment for a fixed period. It does not renew automatically and there is nothing to cancel: when the period ends, the paid features stop until you buy another pass. The passes and prices are:</p>
+<ul>
+  {% for p in plans %}<li>{{ plan_duration(p) }}: <bdi dir="ltr">{{ plan_price(p) }}</bdi>, paid once</li>{% endfor %}
+</ul>
+<p>The price you pay is the one shown when you pay. Refunds follow our <a href="{{ url_for('legal.refunds') }}">Refund Policy</a>.</p>
+{% endif %}
+
+<h2>AI features</h2>
+<p>When AI import is available, it reads your existing CV and fills in the builder. It can make mistakes. Check every field before you use the result.</p>
+
+<h2>No guarantees</h2>
+<p>We work to keep the site available and the files correct, but we provide it "as is". We do not promise that it will always be available or without errors, or that using it will get you an interview or a job, or that any applicant tracking system will read your CV in a particular way.</p>
+
+<h2>Limits of our liability</h2>
+<p>As far as the law allows, we are not liable for indirect losses, such as lost opportunities or lost income, and our total liability to you is limited to the amount you paid us in the 12 months before the claim. Nothing in these terms removes rights that the law does not allow us to remove.</p>
+
+<h2>Ending</h2>
+<p>You can stop using the site and delete your account at any time from <a href="{{ url_for('main.account_home') }}">your account</a>. We may suspend or close an account that breaks these terms. Where possible we will tell you why first.</p>
+
+<h2>Law</h2>
+<p>These terms are governed by {{ owner('governing_law') }}. Disputes go to the courts of {{ owner('country_city') }}.</p>
+
+<h2>Changes and contact</h2>
+<p>When we change these terms we update the date at the top of this page. Questions: <a href="mailto:{{ brand_email }}" dir="ltr">{{ brand_email }}</a>.</p>

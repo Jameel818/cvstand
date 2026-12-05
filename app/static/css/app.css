@@ -1158,3 +1158,51 @@ html { overflow-x: hidden; }
 .site-account { display: flex; align-items: center; gap: 10px; font-size: 13px; }
 .site-account .who { color: var(--muted); max-inline-size: 16ch; overflow: hidden;
   text-overflow: ellipsis; white-space: nowrap; }
+
+/* ------------------------------------------------- account settings + legal
+   2026-12-05: /account (your data, clear this browser, delete) and the legal
+   pages (app/legal.py). Logical properties only, as everywhere in this file. */
+.btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.btn-danger:hover { background: #991b1b; border-color: #991b1b; }
+.account-settings { max-width: 560px; }
+.account-block { padding-block: 18px; border-block-start: 1px solid var(--line); }
+.account-block h2 { font-size: 16px; margin: 0 0 6px; }
+.account-block p { color: var(--ink-2); font-size: 14px; line-height: 1.6; margin: 0 0 12px; }
+.account-block .btn-ghost, .legal-clear .btn-ghost { border-color: var(--line-strong); }
+.account-status { color: var(--ok); font-size: 13.5px; margin-block: 10px 0; }
+.account-check { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px;
+  line-height: 1.5; color: var(--ink-2); margin-block-start: 16px; }
+.account-check input { margin-block-start: 3px; flex: none; }
+
+.footer-cols { flex-wrap: wrap; row-gap: 24px; }
+.legal-page { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px;
+  padding-block: 48px 72px; }
+.legal-nav { display: flex; flex-direction: column; gap: 2px; align-self: start;
+  position: sticky; inset-block-start: 24px; }
+.legal-nav a { color: var(--ink-2); font-size: 14px; padding: 7px 12px; border-radius: 8px; }
+.legal-nav a:hover { background: var(--bg-alt); }
+.legal-nav a[aria-current="page"] { background: var(--brand-50); color: var(--brand-700); font-weight: 600; }
+.legal-body { max-width: 72ch; color: var(--ink-2); font-size: 15px; line-height: 1.7; }
+.legal-body h1 { font-size: 32px; color: var(--ink); margin: 0 0 4px; }
+.legal-body h2 { font-size: 19px; color: var(--ink); margin-block: 30px 8px; }
+.legal-body h3 { font-size: 15.5px; color: var(--ink); margin-block: 18px 4px; }
+.legal-body p, .legal-body ul { margin-block: 0 12px; }
+.legal-body ul { padding-inline-start: 22px; }
+.legal-body li { margin-block-end: 6px; }
+.legal-updated { color: var(--muted); font-size: 13px; }
+.legal-note { padding: 10px 14px; background: var(--bg-alt); border-radius: 8px; }
+.legal-clear { margin-block-start: 8px; }
+.legal-table-wrap { overflow-x: auto; margin-block-end: 14px; }
+.legal-table { border-collapse: collapse; inline-size: 100%; font-size: 14px; }
+.legal-table th, .legal-table td { text-align: start; vertical-align: top; padding: 8px 10px;
+  border-block-end: 1px solid var(--line); }
+.legal-table th { color: var(--ink); font-weight: 600; }
+.legal-table td[dir="ltr"] { font-size: 13px;
+  white-space: nowrap; }
+/* A fact only the owner can supply (app/legal.py OWNER). Loud on purpose. */
+.owner-todo { background: #fef3c7; color: #92400e; padding: 0 4px; border-radius: 3px; }
+@media (max-width: 760px) {
+  .legal-page { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 28px 56px; }
+  .legal-nav { position: static; flex-direction: row; flex-wrap: wrap; }
+  .legal-body h1 { font-size: 26px; }
+}

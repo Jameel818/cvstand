@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{#
+  The frame of every legal page (app/legal.py). The body is one whole-document
+  file per language, legal/<page>_<lang>.html: see app/legal.py for why the
+  bodies do not go through the t() catalogue while this frame does. This frame
+  sits in templates/ itself so the label gates in tests/test_labels.py see it.
+
+  Noindex while any owner fact is still a "[OWNER: ...]" marker; after that,
+  the launch switch (app/seo.py) decides like on every other page.
+#}
+{% block title %}{{ t(page_title) }} · {{ brand_name }}{% endblock %}
+{% block meta_description %}{{ t(page_title) }} · {{ brand_name }}{% endblock %}
+{% set page_noindex = not legal_complete() %}
+
+{% block content %}
+<div class="container legal-page">
+  <nav class="legal-nav" aria-label="{{ t('Legal') }}">
+    {% for ep, path, title, live in legal_pages() %}
+      <a href="{{ url_for('legal.' ~ ep) }}"{% if ep == page %} aria-current="page"{% endif %}>{{ t(title) }}</a>
+    {% endfor %}
+  </nav>
+  <article class="legal-body">
+    <h1>{{ t(page_title) }}</h1>
+    <p class="legal-updated">{{ t('Last updated') }}: <bdi dir="ltr">{{ legal_updated }}</bdi></p>
+    {% include "legal/" ~ page ~ "_" ~ ui_lang ~ ".html" %}
+    {% if page == 'cookies' %}
+      {# The same button as the account page, for the visitor with no account,
+         who is most visitors. static/js/account.js does the clearing. #}
+      <div class="legal-clear" data-clear-root
+           data-cleared="{{ t('Your CVs and settings have been cleared from this browser.') }}"
+           data-confirm-clear="{{ t('Clear every CV CVStand saved in this browser? This cannot be undone.') }}">
+        <button class="btn btn-ghost" type="button" data-clear-browser>{{ t('Clear my CVs from this browser') }}</button>
+        <p class="account-status" role="status" hidden></p>
+      </div>
+    {% endif %}
+  </article>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if page == 'cookies' %}<script src="{{ url_for('static', filename='js/account.js') }}"></script>{% endif %}
+{% endblock %}

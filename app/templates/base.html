@@ -92,7 +92,8 @@
      the app factory's context processor. #}
   <div class="site-account">
     {% if current_user %}
-      <span class="who" dir="ltr">{{ current_user['email'] }}</span>
+      {# A link to the account page: download your data, delete the account. #}
+      <a class="who" dir="ltr" href="{{ url_for('main.account_home') }}">{{ current_user['email'] }}</a>
       {# POST, because a GET sign-out is CSRF-able and gets link-prefetched. #}
       <form method="post" action="{{ url_for('main.sign_out_page') }}">
         <button class="btn btn-sm btn-ghost" type="submit">{{ t('Sign out') }}</button>
@@ -128,6 +129,15 @@
       {% if payments_live %}<a href="{{ url_for('main.pricing_page') }}">{{ t('Pricing') }}</a>{% endif %}
       <a href="{{ url_for('main.landing') }}#faq">{{ t('FAQ') }}</a>
       <a href="mailto:{{ brand_email }}" dir="ltr">{{ brand_email }}</a>
+    </div>
+    {# app/legal.py. The refund page joins only while PAYMENTS_LIVE is on. #}
+    <div>
+      <h4>{{ t('Legal') }}</h4>
+      {% for ep, path, title, live in legal_pages() %}
+        <a href="{{ url_for('legal.' ~ ep) }}">{{ t(title) }}</a>
+      {% endfor %}
+      {# The header hides the account link on phones; this one always shows. #}
+      {% if current_user %}<a href="{{ url_for('main.account_home') }}">{{ t('Your account') }}</a>{% endif %}
     </div>
   </div>
   <p class="footer-fine">{% if server_store %}{{ t('Built as a single-user tool. Your résumé stays on this machine.') }}{% else %}{{ t('Your résumé stays in your browser. It is never stored on our server.') }}{% endif %}</p>
