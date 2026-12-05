@@ -34,7 +34,13 @@ JS = r"""(ach) => {
     const range = (el) => { const r = document.createRange(); r.selectNodeContents(el); const b = r.getBoundingClientRect(); return b; };
     const im = range(m), il = range(l);   // the TEXT's own box, not the element's
     const cx = rc.left + rc.width / 2;
-    out.push({metric: a.metric, stacked: il.top >= im.bottom - 2,
+    // Stacked: the label's text starts below the number's text, OR the label's
+    // box starts below the number's box. The second test is needed in Arabic:
+    // IBM Plex Sans Arabic's text box is ~1.47em tall, so a line-height:1
+    // number's TEXT box overflows its own box into the label's (modern-t20 AR
+    // after auto-fit: 2.6px, glyphs nowhere near). For an inline span the two
+    // boxes are the same, so an inline chip still never counts.
+    out.push({metric: a.metric, stacked: il.top >= im.bottom - 2 || rl.top >= rm.bottom - 2,
               dm: +((im.left + im.width / 2) - cx).toFixed(1), dl: +((il.left + il.width / 2) - cx).toFixed(1),
               chipW: Math.round(rc.width), mAlign: getComputedStyle(m).textAlign, lAlign: getComputedStyle(l).textAlign,
               chip: c.tagName + '.' + (c.className || '').toString().slice(0, 20)});
@@ -59,3 +65,22 @@ def test_stacked_stat_chips_are_centred(page, deployed_server, lang):
             off[key] = bad
     assert len(stacked_templates) >= 23, f"the instrument found too few stacked chips: {stacked_templates}"
     assert not off, f"stacked stat chips not centred: {off}"
+
+
+def test_the_instrument_tells_stacked_from_inline(page):
+    """The instrument itself (2026-12-05): a stacked Arabic chip whose number's
+    TEXT box overflows its line-height:1 box still counts as stacked, and an
+    inline chip ("14 - designers led", the ATS shape) still does not."""
+    # line-height:0.4 forces the overflow the real font causes: the number's
+    # TEXT box (measured -1..26) reaches past the label's top (17), while the
+    # number's own box (8..18) ends where the label's box begins (18).
+    page.set_content(
+        '<div class="tpl" dir="rtl">'
+        '<div style="width:120px;text-align:center">'
+        '<div style="font-size:25px;line-height:0.4">14</div>'
+        '<div style="font-size:9px;line-height:1">مصمم بقيادتها</div></div>'
+        '<div style="width:300px"><span style="font-size:25px">4</span> '
+        '<span style="font-size:9px">أنظمة هوية</span></div></div>')
+    got = {r["metric"]: r["stacked"] for r in page.evaluate(
+        JS, [{"metric": "14", "label": "مصمم بقيادتها"}, {"metric": "4", "label": "أنظمة هوية"}])}
+    assert got == {"14": True, "4": False}, got

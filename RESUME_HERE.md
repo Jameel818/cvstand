@@ -1,19 +1,19 @@
 <!-- CURRENT JOB -->
-CURRENT JOB (2026-12-03, feature/csrf from feature/cv-import 98dca71) - **Full-app CSRF done** (pushed, NOT merged)
-WHAT: app/csrf.py = ONE before_request same-origin check on every POST/PUT/PATCH/DELETE (11 routes today:
-  account sign-up/in/out forms; /api/resume PUT, /api/template, /api/render, /api/photo, /api/assist,
-  /api/import, /export/pdf, /export/docx). Sec-Fetch-Site same-origin = accept outright (no Host dependency);
-  cross-site/same-site refuse; else Origin host == Host ("null" refused), else Referer; no headers = allow.
-  Moved from routes._same_origin_request (import's own check removed). 403 EN/AR: JSON {reason:"origin"} for
-  /api/ /export/, shell error page "Request refused" for forms. Allow-list EMPTY; @csrf.allow_cross_site(reason).
-  No tokens (docs/CSRF.md). No password-change / account-delete routes exist yet (guard covers them when added).
-TESTS: tests/test_csrf.py 51 + tests/e2e/test_csrf_browser.py 2 (real Chromium: own forms/fetch pass, evil.test
-  form -> 403); mutation (guard off) -> 30 fail. Fast suite 6865 passed 0 failed (5 chunks); e2e all passed
-  except 2 PRE-EXISTING on base 98dca71 (verified by stash): test_stat_chips_centred[ar] (22<23, modern-t14 AR)
-  and test_word_layouts_current (word_layouts.json STALE). pdf_bounds sweep 392/392 clean (run in 2 halves:
-  the single test is ~12 min, over the chunk cap). Download lock via pre-commit hook.
-NEXT: owner reviews/merges feature/csrf; LAUNCH TO-DO live Host check on Railway (with X-Forwarded-For).
-  Separately (Sonnet/Opus): the 2 pre-existing e2e failures above.
+CURRENT JOB (2026-12-05, feature/test-fixes from feature/csrf 08d414d) - **Pre-existing test fixes done** (pushed, NOT merged)
+1 test_stat_chips_centred[ar]: the miss is modern-t20 (t14 has NO chips by design; floor 23 right). NOT a
+  defect (3x screenshot clean). IBM Plex Sans Arabic text box ~1.47em: the line-height:1 number's TEXT box
+  overflowed its own box 0.6px past the 2px tolerance. Started 38cc9c0 (Photos): t20 AR now auto-fits
+  (density .85, type .90), tighter gap (was a 1px margin before). Instrument now also accepts label BOX
+  below number BOX (same thing for inline spans) + self-test, mutation-checked (fails on old rule).
+2 word_layouts.json: only modern-t20 ar name.pt 31.5 -> 28.5. Same commit 38cc9c0. Tool raced: measured
+  before fonts.ready / ResumeAutofit.ready (42 vs 37.8px by run ORDER). Tool waits like pdf.py; json rebuilt.
+  All 24 Modern export via docx_design, which never reads name.pt: download lock passes unchanged.
+3 test_pdf_bounds: NOT reproduced - 3 rounds x 2 halves, 1176 docs, 0 problems, 0 blind, rows identical.
+  Likely cause of the old failure: the single ~11 min test over the 10-min cap. Now one test per template
+  (49 x 8 docs, ~17 s each) + coverage test (49) + can_fail; 51 passed in 2 chunks of ~6.8 min.
+CHECKS: fast suite 6867 passed 0 failed (10 chunks; chunk c01 ~9.7 min - split it further next time);
+  download lock 15 passed; layout-reading tests 428 passed.
+NEXT: owner reviews/merges feature/csrf then feature/test-fixes. No lock update needed.
 <!-- /CURRENT JOB -->
 
 ## LAUNCH TO-DO (things that MUST happen before the named switch goes live)

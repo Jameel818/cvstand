@@ -340,6 +340,13 @@ def measure_one(page, key: str, lang: str, data: dict) -> dict:
     split = 0.34 if side == "left" else 0.66
     data = dict(data, photo_url=_photo_uri())
     page.set_content(document_html(data, key, for_pdf=True))
+    # Measure the layout the PDF PRINTS: the same two waits as
+    # app/exporters/pdf.py. Without them the first render on a fresh page was
+    # measured before its fonts loaded (no auto-fit), every later one after
+    # the auto-fit's 0.90 type scale - modern-t20 Arabic's name read 42px or
+    # 37.8px by run ORDER, and the e2e --check failed on a full run.
+    page.evaluate("document.fonts && document.fonts.ready")
+    page.evaluate("window.ResumeAutofit ? window.ResumeAutofit.ready : null")
     m = page.evaluate(_MEASURE, {"needles": _needles(data), "side": side, "split": split,
                                  "gutter": arche == "gutter", "rtl": lang == "ar"})
     # Instrument check: every section the template's SOURCE uses must be

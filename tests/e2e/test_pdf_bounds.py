@@ -9,7 +9,9 @@ happens in the print step, after layout. So this reads the real PDFs.
 tools/pdf_bounds.py --sweep prints the CV AND the cover letter of all 49
 templates, English and Arabic, Letter and A4 (392 documents), through the
 exporter's own `_print`, and checks every page: page-wide fills must span
-exactly the page, and every text origin must be inside it. It runs in a
+exactly the page, and every text origin must be inside it. One test per
+template (all 8 of its documents), so any chunk of the suite fits the
+10-minute cap. It runs in a
 subprocess because this process may enter sync_playwright() only once
 (tests/conftest.py; tests/test_suite_invariants.py).
 
@@ -27,6 +29,8 @@ from pathlib import Path
 
 import pytest
 
+from app import registry
+
 pytestmark = pytest.mark.e2e
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -42,9 +46,25 @@ def _sweep(tmp_path, *keys) -> list[dict]:
     return json.loads(out.read_text(encoding="utf-8"))
 
 
-def test_every_template_pdf_stays_on_the_page(tmp_path):
-    rows = _sweep(tmp_path)
-    assert len(rows) == 49 * 2 * 2 * 2, len(rows)
+KEYS = sorted(registry.ported_keys())
+DOCS = {(lang, paper, part) for lang in ("en", "ar") for paper in ("letter", "a4")
+        for part in ("cv", "letter")}
+
+
+def test_the_sweep_covers_every_template():
+    # One test per template below (2026-12-05: the single 392-document test
+    # ran ~11 min, over the 10-minute chunk cap). Coverage must stay all 49.
+    assert len(KEYS) == 49, KEYS
+
+
+@pytest.mark.parametrize("key", KEYS)
+def test_every_template_pdf_stays_on_the_page(tmp_path, key):
+    """The CV AND the cover letter of `key`, English and Arabic, Letter and A4:
+    the same 8 documents, printed the same way (the letter after its own CV,
+    with that CV's fit), as the template's share of the old single sweep."""
+    rows = _sweep(tmp_path, key)
+    got = {(r["lang"], r["paper"], r["part"]) for r in rows if r["key"] == key}
+    assert len(rows) == 8 and got == DOCS, sorted((r["key"], *got) for r in rows)
     # the walk must have SEEN content, or "no problems" proves nothing
     blind = [(r["key"], r["lang"], r["paper"], r["part"]) for r in rows
              if r["counts"][0] < 1 or r["counts"][1] < 20]
